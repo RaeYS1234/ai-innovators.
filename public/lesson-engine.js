@@ -301,6 +301,8 @@
 
     function renderMC(s, c) {
       total++;
+      // Shuffle answers every time so the right one isn't always in the same spot
+      s.options = shuffle(s.options);
       c.innerHTML = `
         <div class="question-block">
           <div class="question-text">${s.question}</div>

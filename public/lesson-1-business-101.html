@@ -1627,6 +1627,8 @@ function renderVocab(step, container) {
 
 function renderMC(step, container) {
   total++;
+  // Shuffle answers every time so the right one isn't always in the same spot
+  step.options = shuffle(step.options);
   container.innerHTML = `
     <div class="question-block">
       <div class="question-text">${step.question}</div>
@@ -1648,6 +1650,8 @@ function renderMC(step, container) {
 
 function renderMCEmoji(step, container) {
   total++;
+  // Shuffle answers every time so the right one isn't always in the same spot
+  step.options = shuffle(step.options);
   container.innerHTML = `
     <div class="question-block">
       <div class="question-text">${step.question}</div>
