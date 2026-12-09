@@ -89,10 +89,10 @@ runLesson({
       question: "Which prompt uses ALL THREE parts of the formula?",
       hint: "Look for subject + details + style together.",
       options: [
-        { text: "\"a dog\"", correct: false },
+        { text: "\"a fluffy brown dog wearing a big pink bow on its head\"", correct: false },
         { text: "\"a fluffy brown dog wearing a bow, watercolor style\"", correct: true },
-        { text: "\"cute\"", correct: false },
-        { text: "\"a picture\"", correct: false }
+        { text: "\"watercolor style, very cute and soft colors\"", correct: false },
+        { text: "\"a picture of an animal, make it look good\"", correct: false }
       ],
       correctMsg: "Yes! Subject (dog), details (fluffy, brown, bow), and style (watercolor), all three!",
       wrongMsg: "That prompt is missing pieces. A full prompt needs a subject, details, AND a style."
@@ -102,10 +102,10 @@ runLesson({
       question: "You're making a logo for your lemonade stand. Which prompt gives AI the MOST to work with?",
       hint: "More specific details = more useful for AI.",
       options: [
-        { text: "\"lemonade\"", correct: false },
-        { text: "\"a simple round logo with a lemon and blue swirls, flat cartoon style, for a lemonade stand called Sunny Sips\"", correct: true },
-        { text: "\"yellow thing\"", correct: false },
-        { text: "\"business\"", correct: false }
+        { text: "\"lemonade, lemons, yellow, summer, sunny, a cup, ice, fun, cool, tasty, cheap\"", correct: false },
+        { text: "\"round logo, lemon and blue swirls, flat cartoon, for 'Sunny Sips'\"", correct: true },
+        { text: "\"a really amazing and super awesome logo that everyone will love so much\"", correct: false },
+        { text: "\"a photo of a real lemon on a kitchen table next to a glass of water\"", correct: false }
       ],
       correctMsg: "That's it! Naming the business, shape, colors, and style gives AI a clear picture to draw.",
       wrongMsg: "Vague prompts get vague pictures. Name your business, the shape, colors, and style you want."
@@ -115,10 +115,10 @@ runLesson({
       question: "What does adding a STYLE word (like \"cartoon\" or \"watercolor\") do to your prompt?",
       hint: "Think about how the picture would look different.",
       options: [
-        { text: "It changes the LOOK of the whole picture", correct: true },
-        { text: "It makes the picture bigger", correct: false },
-        { text: "It deletes the subject", correct: false },
-        { text: "Nothing, style doesn't matter", correct: false }
+        { text: "It changes the LOOK of the picture", correct: true },
+        { text: "It makes the picture bigger and sharper", correct: false },
+        { text: "It replaces the subject with a new one", correct: false },
+        { text: "Nothing, AI ignores style words", correct: false }
       ],
       correctMsg: "Right! The same subject can look totally different in cartoon vs. realistic vs. watercolor style.",
       wrongMsg: "Style changes the whole LOOK of a picture, a cartoon dog and a realistic dog look very different!"
@@ -128,10 +128,10 @@ runLesson({
       question: "FINAL: Someone typed just \"cake.\" What's the BEST advice to help them?",
       hint: "What's missing from a one-word prompt?",
       options: [
-        { text: "Add details AND a style, like \"a chocolate cake with sprinkles, cartoon style\"", correct: true },
-        { text: "Type it again exactly the same", correct: false },
-        { text: "Nothing, one word is perfect", correct: false },
-        { text: "Just add more exclamation points", correct: false }
+        { text: "Add details and a style, like \"chocolate cake, cartoon\"", correct: true },
+        { text: "Type it again the same way until it looks better", correct: false },
+        { text: "Nothing, short prompts always give the best results", correct: false },
+        { text: "Add lots of exclamation points, like \"CAKE!!!!!\" so AI tries harder", correct: false }
       ],
       correctMsg: "PERFECT! Details + style turn a boring prompt into a great one every time.",
       wrongMsg: "One word rarely makes a great picture. Add details (what it looks like) and a style."

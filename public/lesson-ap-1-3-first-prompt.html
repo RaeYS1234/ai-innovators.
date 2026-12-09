@@ -79,10 +79,10 @@ runLesson({
       question: "You typed \"a cat.\" The picture came out blurry and boring. What should you add?",
       hint: "Think formula: subject, details, style.",
       options: [
-        { text: "Details and a style, like \"a fluffy orange cat wearing sunglasses, cartoon style\"", correct: true },
-        { text: "Type \"a cat\" again exactly", correct: false },
-        { text: "Nothing, blurry is fine", correct: false },
-        { text: "Just add more exclamation points", correct: false }
+        { text: "Details and a style, like \"orange cat in sunglasses, cartoon\"", correct: true },
+        { text: "Type \"a cat\" again exactly the same and hope it changes", correct: false },
+        { text: "Nothing, a blurry picture is fine for a project", correct: false },
+        { text: "Add lots of exclamation points, like \"A CAT!!!!!\" so AI tries harder", correct: false }
       ],
       correctMsg: "Yes! Details + style level up almost any prompt.",
       wrongMsg: "Adding details and a style is the fix for a vague, blurry result."
@@ -92,10 +92,10 @@ runLesson({
       question: "Which prompt is BEST for a birthday party flyer?",
       hint: "Look for the most complete one.",
       options: [
-        { text: "\"party\"", correct: false },
-        { text: "\"a colorful birthday party flyer with balloons and confetti, bold friendly cartoon style\"", correct: true },
-        { text: "\"fun\"", correct: false },
-        { text: "\"flyer thing\"", correct: false }
+        { text: "\"party, balloons, cake, fun, friends, music, games, presents, happy, yay\"", correct: false },
+        { text: "\"birthday party flyer, balloons and confetti, bold cartoon style\"", correct: true },
+        { text: "\"a photo of a real birthday cake on a plate in a dark empty kitchen\"", correct: false },
+        { text: "\"the best flyer ever made that will make everyone want to come party\"", correct: false }
       ],
       correctMsg: "That's the one! Subject, details, and style all together.",
       wrongMsg: "The best prompt names the subject, adds details, and picks a style."
@@ -105,10 +105,10 @@ runLesson({
       question: "FINAL: If your first picture doesn't look right, what's the smartest move?",
       hint: "AI art is a back-and-forth.",
       options: [
-        { text: "Give up on AI art completely", correct: false },
-        { text: "Tweak the prompt with more details and try again", correct: true },
-        { text: "Never change the prompt", correct: false },
-        { text: "Just use the blurry one anyway", correct: false }
+        { text: "Give up on AI art and draw it all by hand", correct: false },
+        { text: "Add more details to the prompt and try again", correct: true },
+        { text: "Keep the same prompt and just click again", correct: false },
+        { text: "Just use the first one anyway, it's good enough", correct: false }
       ],
       correctMsg: "PERFECT! Great prompts often take a few tries, that's totally normal.",
       wrongMsg: "Tweaking the prompt and trying again is exactly how AI artists get great results."

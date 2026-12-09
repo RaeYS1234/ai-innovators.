@@ -80,9 +80,9 @@ runLesson({
       hint: "It's the opposite of revenue.",
       options: [
         { text: "Money customers give you", correct: false },
-        { text: "Money you spend on supplies and stuff", correct: true },
-        { text: "Money in the bank", correct: false },
-        { text: "Free money", correct: false }
+        { text: "Money you spend on supplies", correct: true },
+        { text: "Money you keep in the bank", correct: false },
+        { text: "Money left over after sales", correct: false }
       ],
       correctMsg: "Yes! Cost = money OUT.",
       wrongMsg: "Cost is the money you SPEND to run your business."
@@ -92,10 +92,10 @@ runLesson({
       question: "💰 Profit is money a business gets to keep. What can it be used for?",
       hint: "Think about what helps a business grow.",
       options: [
-        { text: "Buying more supplies and growing the business", correct: true },
-        { text: "Nothing at all", correct: false },
+        { text: "Growing the business", correct: true },
+        { text: "Nothing, it has to stay in the bank", correct: false },
         { text: "Making the business smaller", correct: false },
-        { text: "Losing customers", correct: false }
+        { text: "Paying customers to come back", correct: false }
       ],
       correctMsg: "Yes! Profit lets a business grow, more supplies, more stuff to sell, or savings for later.",
       wrongMsg: "Profit is money you keep. Smart owners use it to GROW their business!"
@@ -105,10 +105,10 @@ runLesson({
       question: "🍪 A cookie shop has TONS of customers but still loses money. How?",
       hint: "Selling a lot doesn't help if you spend even more.",
       options: [
-        { text: "Its costs are higher than what it earns", correct: true },
-        { text: "It has too many customers", correct: false },
-        { text: "That's impossible", correct: false },
-        { text: "The cookies are too tasty", correct: false }
+        { text: "Its costs are higher than its sales", correct: true },
+        { text: "It has way too many customers", correct: false },
+        { text: "Its cookies are priced way too high", correct: false },
+        { text: "The cookies are just too tasty", correct: false }
       ],
       correctMsg: "Right! If costs are HIGHER than revenue, you lose money, even with lots of sales.",
       wrongMsg: "You can sell a lot and still lose money if your costs are bigger than your revenue."
@@ -120,7 +120,7 @@ runLesson({
       options: [
         { text: "You made extra profit", correct: false },
         { text: "You broke even", correct: false },
-        { text: "You had a loss, you lost money", correct: true },
+        { text: "You had a loss", correct: true },
         { text: "Nothing changed", correct: false }
       ],
       correctMsg: "Right! When costs are bigger than revenue, you have a LOSS.",
