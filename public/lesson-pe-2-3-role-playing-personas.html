@@ -83,7 +83,7 @@ runLesson({
       question: "What is a \"persona\" in prompting?",
       hint: "Think about assigning a role.",
       options: [
-        { text: "A role or character assigned to the AI that shapes its tone and expertise", correct: true },
+        { text: "A role you give the AI", correct: true },
         { text: "A password needed to use any AI tool", correct: false },
         { text: "The exact number of words allowed in a response", correct: false },
         { text: "A type of image file", correct: false }
@@ -96,7 +96,7 @@ runLesson({
       question: "A student wants an answer explained VERY simply. What persona instruction could help?",
       hint: "Think about a simple explainer role.",
       options: [
-        { text: "\"You are explaining this to a curious 8-year-old, use simple words.\"", correct: true },
+        { text: "\"Explain it to an 8-year-old.\"", correct: true },
         { text: "\"You are a PhD researcher writing for other PhDs.\"", correct: false },
         { text: "\"You are a legal contract generator.\"", correct: false },
         { text: "\"You only respond in numbers.\"", correct: false }
@@ -109,10 +109,10 @@ runLesson({
       question: "Why can the SAME question get very different useful answers with different personas?",
       hint: "Think about how expertise shapes the answer.",
       options: [
-        { text: "Each persona shifts the vocabulary, depth, and focus toward that role's expertise", correct: true },
+        { text: "Each role changes the words and focus", correct: true },
         { text: "The AI secretly ignores personas and always answers identically", correct: false },
         { text: "Personas only change the color of the text, not the content", correct: false },
-        { text: "Personas are purely decorative and change nothing", correct: false }
+        { text: "They change nothing", correct: false }
       ],
       correctMsg: "Correct! Different personas genuinely shift tone, vocabulary, and focus in the response.",
       wrongMsg: "A persona shifts the vocabulary, depth, and focus of the response toward that role's expertise and style."

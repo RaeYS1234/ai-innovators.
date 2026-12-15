@@ -68,9 +68,9 @@ runLesson({
       hint: "Think about power-law thinking, investors aren't betting on certainty, they're betting on huge asymmetric upside.",
       options: [
         { text: "Because Airbnb already had millions of users and guaranteed profits", correct: false },
-        { text: "Because early-stage VCs aren't betting on certainty, they're betting on founders and a market opportunity big enough that even a small chance of a massive outcome is worth the risk, exactly how power-law portfolio math works", correct: true },
+        { text: "A small chance of a huge win was worth it", correct: true },
         { text: "Because Sequoia was legally required to invest in every YC company", correct: false },
-        { text: "Because the founders paid Sequoia to invest", correct: false }
+        { text: "The founders paid Sequoia", correct: false }
       ],
       correctMsg: "Exactly. Early-stage investing is a bet on founders and a potentially massive market, not a bet on current traction, Airbnb went on to be one of the biggest power-law outcomes in venture history.",
       wrongMsg: "Airbnb had almost no traction in 2009, three founders, air mattresses, and a scrappy cereal-box fundraising stunt. Sequoia's ~$600K bet reflected classic power-law thinking: at the earliest stage, investors are betting on the FOUNDERS and the SIZE of the opportunity, not on proof the business already works. A small check into a company with a real shot at becoming enormous can outperform dozens of 'safer' bets that never break out."
@@ -81,8 +81,8 @@ runLesson({
       hint: "Think about the tradeoff between a guaranteed, certain outcome now versus a much larger, uncertain outcome later.",
       options: [
         { text: "Founders should always take the largest offer on the table immediately, no matter what", correct: false },
-        { text: "Founders sometimes bet on their own long-term vision over a guaranteed, certain payout, a high-conviction, high-risk decision that can pay off enormously or turn out to be a costly mistake, but reflects real founder conviction", correct: true },
-        { text: "It proves acquisition offers are always fake and never worth considering", correct: false },
+        { text: "Founders may bet on their vision over sure money", correct: true },
+        { text: "Offers are fake", correct: false },
         { text: "It shows that $3 billion was an insultingly low number with no real value", correct: false }
       ],
       correctMsg: "Right. Rejecting a guaranteed $3B for a shot at a bigger independent future is exactly the kind of high-conviction, asymmetric bet founders (and the investors who back them) sometimes make.",
@@ -94,8 +94,8 @@ runLesson({
       hint: "Compare the $5M preference to what 10% of $20M would be, then take the larger number.",
       options: [
         { text: "$2M, their 10% as-converted share of the $20M sale", correct: false },
-        { text: "$5M, because their 10% as-converted share ($2M) is LESS than their $5M liquidation preference, so they take the preference instead", correct: true },
-        { text: "$20M, the entire sale price", correct: false },
+        { text: "$5M, their preference is bigger than 10%", correct: true },
+        { text: "$20M, the whole sale", correct: false },
         { text: "$7M, adding the preference and the as-converted share together", correct: false }
       ],
       correctMsg: "Correct! 10% of $20M is only $2M, which is less than their $5M preference, so the investor takes the $5M preference, the greater of the two options.",
@@ -107,9 +107,9 @@ runLesson({
       hint: "Multiply the remaining percentages after each round, dilution compounds.",
       options: [
         { text: "65%, from subtracting 20% and 15% from 100%", correct: false },
-        { text: "68%, from multiplying remaining stakes: 80% × 85% = 68%", correct: true },
+        { text: "68%, from 80% × 85%", correct: true },
         { text: "80%, counting only the most recent round", correct: false },
-        { text: "35%, an unrelated guess", correct: false }
+        { text: "35%, a guess", correct: false }
       ],
       correctMsg: "Right! After the seed round, the founder holds 80%. Selling 15% of the company at Series A leaves them with 85% of that 80%: 80% × 85% = 68%.",
       wrongMsg: "Dilution compounds, it multiplies remaining ownership, it doesn't simply subtract percentages. After the seed round (selling 20%), the founder holds 80%. After Series A (selling another 15% of the now-larger company), the founder retains 85% of that 80% stake: 80% × 85% = 68%. Subtracting 20% and 15% directly from 100% (getting 65%) understates the founder's true remaining ownership."
@@ -120,8 +120,8 @@ runLesson({
       hint: "The investor gets whichever term produces the LOWER effective valuation (and therefore more shares) for their money.",
       options: [
         { text: "The 15% discount, since discounts are always used over caps", correct: false },
-        { text: "The $6M cap, it produces a far lower effective valuation than the discount would (15% off a $15M round is still $12.75M, well above the $6M cap), so the cap is more favorable to the investor and is what they'll use", correct: true },
-        { text: "Neither, SAFEs cannot have both a cap and a discount at the same time", correct: false },
+        { text: "The $6M cap, since it's lower", correct: true },
+        { text: "Neither", correct: false },
         { text: "The full $15M round price, ignoring both the cap and the discount", correct: false }
       ],
       correctMsg: "Exactly. The cap wins here because $6M is dramatically lower than the discount-adjusted $12.75M, the SAFE investor always converts under whichever term is more favorable to them.",
@@ -133,9 +133,9 @@ runLesson({
       hint: "Pro rata rights are about participating further, not blocking the round.",
       options: [
         { text: "Block the Series A round entirely until their terms are met", correct: false },
-        { text: "Invest additional money into the Series A round specifically to buy back toward their original ownership percentage instead of being diluted down to 6%", correct: true },
+        { text: "Invest more to keep their percentage", correct: true },
         { text: "Automatically receive free extra shares with no additional investment", correct: false },
-        { text: "Force the founder to buy back their shares at a premium", correct: false }
+        { text: "Force a buyback", correct: false }
       ],
       correctMsg: "Right. Pro rata rights let the investor put in more money at the new round's price to maintain closer to their prior ownership percentage, they have to pay for it, but they get the option to.",
       wrongMsg: "Pro rata rights give an existing investor the OPTION to invest additional money in a new round, specifically to avoid being diluted as much as they otherwise would be. It doesn't give them free shares or the power to block the round, it simply lets them pay to maintain more of their original ownership percentage as the company raises more capital."
@@ -145,8 +145,8 @@ runLesson({
       question: "Sequoia's early bet on Airbnb, Snapchat's founders rejecting a guaranteed $3B offer, and the advice to never rush a term sheet decision all share a common thread. What is it?",
       hint: "Think about certainty versus uncertain, asymmetric upside, on both sides of the table.",
       options: [
-        { text: "They all show that bigger, faster decisions are always better in venture capital", correct: false },
-        { text: "High-stakes venture outcomes are shaped by deliberate, conviction-driven decisions that weigh guaranteed near-term certainty against larger, uncertain long-term upside, for investors backing early founders, for founders weighing a buyout, and for founders being pressured to sign fast", correct: true },
+        { text: "Faster is better", correct: false },
+        { text: "Weighing sure things now against bigger, risky wins later", correct: true },
         { text: "They prove that Facebook, Sequoia, and YC always made the correct decision in every case", correct: false },
         { text: "They show that venture capital outcomes are entirely random and unrelated to decision-making", correct: false }
       ],

@@ -73,8 +73,8 @@ runLesson({
       question: "Which prompt best requests a specific OUTPUT FORMAT?",
       hint: "Look for structure instructions.",
       options: [
-        { text: "\"List 5 marketing ideas as a numbered list, one sentence each.\"", correct: true },
-        { text: "\"Give me marketing ideas.\"", correct: false },
+        { text: "\"List 5 ideas as a numbered list.\"", correct: true },
+        { text: "\"Give me marketing ideas, any kind is fine, whatever you think.\"", correct: false },
         { text: "\"Marketing please.\"", correct: false },
         { text: "\"Help.\"", correct: false }
       ],
@@ -86,9 +86,9 @@ runLesson({
       question: "A founder needs to compare 3 competitors side by side. What output format should they request?",
       hint: "Think about side-by-side comparisons.",
       options: [
-        { text: "A table with rows for each competitor and columns for key details", correct: true },
+        { text: "A comparison table", correct: true },
         { text: "A single run-on sentence combining everything", correct: false },
-        { text: "A single emoji", correct: false },
+        { text: "A single emoji for each competitor", correct: false },
         { text: "No format at all, just guess randomly", correct: false }
       ],
       correctMsg: "Correct! A table is ideal for clear, side-by-side comparisons.",
@@ -99,8 +99,8 @@ runLesson({
       question: "Why is it helpful to specify output format UPFRONT in your prompt, rather than reformatting the answer yourself afterward?",
       hint: "Think about saving effort.",
       options: [
-        { text: "It saves time and gets you a usable result immediately", correct: true },
-        { text: "It has zero effect on the final result", correct: false },
+        { text: "It saves time", correct: true },
+        { text: "It has zero effect on the final result at all", correct: false },
         { text: "AI is incapable of following format instructions", correct: false },
         { text: "It always makes responses factually incorrect", correct: false }
       ],
@@ -112,8 +112,8 @@ runLesson({
       question: "Which phrase would help you get a response formatted as clean, structured data (like for a spreadsheet)?",
       hint: "Think about data formats.",
       options: [
-        { text: "\"Format the response as JSON with fields for name, price, and category.\"", correct: true },
-        { text: "\"Write me a poem about spreadsheets.\"", correct: false },
+        { text: "\"Format it as JSON with name and price.\"", correct: true },
+        { text: "\"Write me a long poem all about spreadsheets and data.\"", correct: false },
         { text: "\"Just say yes or no.\"", correct: false },
         { text: "\"Respond only in emojis.\"", correct: false }
       ],

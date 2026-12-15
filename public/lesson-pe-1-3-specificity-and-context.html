@@ -73,10 +73,10 @@ runLesson({
       question: "Which prompt is more likely to get a great result?",
       hint: "Look for specific details.",
       options: [
-        { text: "\"Write a 100-word email to a customer apologizing for a late shipment, in a warm and professional tone.\"", correct: true },
+        { text: "\"Write a short, warm apology email for a late shipment.\"", correct: true },
         { text: "\"Write an email.\"", correct: false },
-        { text: "\"Help me with a business thing.\"", correct: false },
-        { text: "\"Say something nice.\"", correct: false }
+        { text: "\"Help me with a business thing I have going on, you know what I mean.\"", correct: false },
+        { text: "\"Say something nice and good to someone about something.\"", correct: false }
       ],
       correctMsg: "Yes! Specific details about length, topic, and tone lead to a much better result.",
       wrongMsg: "The prompt with specific length, topic, and tone details will produce a far more useful result."
@@ -86,8 +86,8 @@ runLesson({
       question: "A prompt says: \"Give me marketing ideas.\" What's missing that would make it much stronger?",
       hint: "Think about what business, audience, or budget.",
       options: [
-        { text: "Context like what the business is, who the audience is, and any budget or constraints", correct: true },
-        { text: "Nothing, this prompt is already perfect", correct: false },
+        { text: "The business, audience, and budget", correct: true },
+        { text: "Nothing, it's perfect", correct: false },
         { text: "It needs to be written in all capital letters", correct: false },
         { text: "It needs to be exactly one word long", correct: false }
       ],
@@ -99,9 +99,9 @@ runLesson({
       question: "Someone rewrites \"write about dogs\" into \"write a 3-paragraph article comparing the energy levels of Border Collies vs Bulldogs for new dog owners.\" What did they improve?",
       hint: "Think about how much clearer the goal became.",
       options: [
-        { text: "They added specific topic, structure, and audience, giving the AI a much clearer target", correct: true },
+        { text: "They made it specific", correct: true },
         { text: "They made the prompt confusing and harder to understand", correct: false },
-        { text: "They removed all useful information", correct: false },
+        { text: "They removed all useful information from it", correct: false },
         { text: "Nothing changed, both prompts are equally vague", correct: false }
       ],
       correctMsg: "Exactly! Specific topic, structure, and audience make prompts far more effective.",
@@ -112,8 +112,8 @@ runLesson({
       question: "Why might TOO MUCH irrelevant detail in a prompt sometimes hurt the result?",
       hint: "Think about signal vs. noise.",
       options: [
-        { text: "It can bury the important information in noise, making the real goal less clear", correct: true },
-        { text: "AI can only read prompts under 5 words total", correct: false },
+        { text: "It buries the real goal", correct: true },
+        { text: "AI only reads 5 words", correct: false },
         { text: "Extra detail always improves results with no downside", correct: false },
         { text: "It's technically impossible for a prompt to be too long", correct: false }
       ],

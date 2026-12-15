@@ -73,9 +73,9 @@ runLesson({
       question: "Which prompt is most likely to get correct, useful code?",
       hint: "Look for language + exact behavior.",
       options: [
-        { text: "\"Write a Python function that takes a list of prices and returns the average, rounded to 2 decimal places.\"", correct: true },
+        { text: "\"Write a Python function that averages a list of prices.\"", correct: true },
         { text: "\"Write code.\"", correct: false },
-        { text: "\"Make a program.\"", correct: false },
+        { text: "\"Make a program that does something cool with my stuff, please and thank you.\"", correct: false },
         { text: "\"Fix my thing.\"", correct: false }
       ],
       correctMsg: "Yes! It specifies the language, the exact task, and the output format.",
@@ -86,9 +86,9 @@ runLesson({
       question: "A student pastes broken code and says \"fix it.\" What's missing that would help the AI fix it correctly?",
       hint: "Think about what info a helper would need.",
       options: [
-        { text: "A description of the error message and what the code was SUPPOSED to do", correct: true },
+        { text: "The error and what it should do", correct: true },
         { text: "Nothing, \"fix it\" always contains all needed information", correct: false },
-        { text: "The code needs to be deleted first", correct: false },
+        { text: "Delete the code first", correct: false },
         { text: "It should be rewritten in a different human language, not code", correct: false }
       ],
       correctMsg: "Correct! The error message and intended behavior are key missing context.",
@@ -99,10 +99,10 @@ runLesson({
       question: "Why is it helpful to ask the AI to add COMMENTS explaining tricky parts of generated code?",
       hint: "Think about learning and reviewing.",
       options: [
-        { text: "It helps you understand and verify what the code is actually doing", correct: true },
+        { text: "You can understand the code", correct: true },
         { text: "Comments make code run faster", correct: false },
         { text: "Comments are required by every programming language", correct: false },
-        { text: "It has no real benefit at all", correct: false }
+        { text: "No benefit", correct: false }
       ],
       correctMsg: "Exactly! Comments help you understand and double-check the code's logic.",
       wrongMsg: "Comments help you understand and verify what the generated code is actually doing."
@@ -112,9 +112,9 @@ runLesson({
       question: "A founder wants a JavaScript function but forgets to mention the language. What's the risk?",
       hint: "Think about ambiguity.",
       options: [
-        { text: "The AI might guess the wrong language or ask for clarification, wasting time", correct: true },
+        { text: "The AI might pick the wrong language", correct: true },
         { text: "No risk, AI can only ever write JavaScript", correct: false },
-        { text: "The prompt becomes illegal to submit", correct: false },
+        { text: "It's illegal", correct: false },
         { text: "The code will always be written in French", correct: false }
       ],
       correctMsg: "Right! Leaving out the language creates ambiguity that can lead to wasted back-and-forth.",

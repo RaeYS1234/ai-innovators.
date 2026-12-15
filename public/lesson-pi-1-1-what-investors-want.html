@@ -89,10 +89,10 @@ runLesson({
       question: "Why do VCs need their winning investments to return 10x or more?",
       hint: "Think about what happens to all the OTHER investments in the same fund.",
       options: [
-        { text: "Because most other investments in the fund fail or return little, so the few winners have to cover those losses AND hit the fund's overall return target", correct: true },
+        { text: "Because the few winners must cover all the losers", correct: true },
         { text: "Because VCs are simply greedy and want more money than anyone else", correct: false },
         { text: "Because every single startup a VC funds is expected to succeed", correct: false },
-        { text: "Because 10x is a random number with no real reason behind it", correct: false }
+        { text: "10x is random", correct: false }
       ],
       correctMsg: "Exactly. The power law means most bets lose, so the few winners have to be huge to make the whole fund's math work for its LPs.",
       wrongMsg: "VCs aren't expecting every company to succeed, most fail. Because of that, the handful of winners in a fund's portfolio have to return 10x or more just to cover all the losses from failed bets AND still hit the fund's overall return target for its LPs. This is why VCs actively look for businesses with a real shot at being huge, not just safe and steady."
@@ -102,10 +102,10 @@ runLesson({
       question: "What does 'LP' stand for in venture capital, and what do they want?",
       hint: "LPs are the ones who actually put money INTO the VC fund.",
       options: [
-        { text: "Limited Partner, the investors (pensions, endowments) who fund the VC fund and expect strong returns to justify the risk", correct: true },
+        { text: "Limited Partner, who funds the VC and wants big returns", correct: true },
         { text: "Lead Product, the main product a startup is building", correct: false },
         { text: "Late Payment, a penalty fee startups pay investors", correct: false },
-        { text: "Local Partner, a VC's assistant based in the same city", correct: false }
+        { text: "Local Partner, a VC's assistant who works in the same city", correct: false }
       ],
       correctMsg: "Right. LPs are the source of a VC fund's money, and their return expectations are exactly why VCs chase big, power-law outcomes instead of safe, modest ones.",
       wrongMsg: "LP stands for Limited Partner, the pensions, endowments, and wealthy individuals whose money actually fills a VC fund. Because LPs are taking on real risk by investing in a risky asset class, they expect returns that beat safer options like the stock market, which is the root reason VCs need power-law-sized wins."
@@ -116,7 +116,7 @@ runLesson({
       hint: "Think 'most fail, a couple carry the whole fund', not an even spread.",
       options: [
         { text: "All 20 return roughly the same modest 2x profit", correct: false },
-        { text: "Most of the 20 fail or return little, while just 1-2 breakout winners generate the large majority of the fund's total returns", correct: true },
+        { text: "Most fail, and 1-2 big winners make most of the money", correct: true },
         { text: "Exactly half succeed hugely and half fail, a perfect 50/50 split", correct: false },
         { text: "None of them matter, only the fund's marketing matters", correct: false }
       ],
@@ -129,8 +129,8 @@ runLesson({
       hint: "Series A comes after proven traction, so checks are bigger than seed or pre-seed.",
       options: [
         { text: "A check in the low hundreds of thousands, similar to pre-seed", correct: false },
-        { text: "A check typically starting around $5M or more, since Series A requires proven product-market fit and repeatable revenue", correct: true },
-        { text: "No check at all, Series A rounds don't involve VCs", correct: false },
+        { text: "Usually around $5M or more", correct: true },
+        { text: "No check at all", correct: false },
         { text: "A check exactly equal to whatever the founder personally saved", correct: false }
       ],
       correctMsg: "Correct. Series A checks are larger because they come with a higher bar: real, repeatable traction, not just an idea.",
@@ -142,9 +142,9 @@ runLesson({
       hint: "Think about portfolio construction, a VC's decision isn't only about your company in isolation.",
       options: [
         { text: "It definitely means the business idea is fundamentally bad and should be abandoned", correct: false },
-        { text: "It can genuinely mean the deal doesn't fit that fund's specific portfolio strategy, check size, or stage, not necessarily a verdict on the business itself", correct: true },
+        { text: "It may just not fit their fund right now", correct: true },
         { text: "It means the founder should never pitch that VC again under any circumstances", correct: false },
-        { text: "It has nothing to do with the VC's fund size or portfolio construction at all", correct: false }
+        { text: "The VC is lying", correct: false }
       ],
       correctMsg: "Exactly right. VCs build portfolios deliberately around their fund's size, stage focus, and return math, a 'no' is often about fit, not a verdict on your business.",
       wrongMsg: "Because VCs construct portfolios deliberately, around fund size, stage focus, check size, and how many power-law-sized winners they need, a single rejection often reflects fit with THAT fund's strategy, not a final judgment on the business. Founders who've been through fundraising know: you pitch dozens of investors because the math means most will pass, even on companies that go on to become huge successes."

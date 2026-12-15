@@ -67,8 +67,8 @@ runLesson({
       question: "Airbnb's early unit economics were attractive to investors mainly because:",
       hint: "Think about who owns the asset (the home) and what that does to Airbnb's own COGS.",
       options: [
-        { text: "Airbnb charged hosts nothing to list their homes", correct: false },
-        { text: "Hosts already owned the real estate, so Airbnb's variable costs per booking were low and gross margins stayed high, unlike a hotel chain that has to build and staff a building", correct: true },
+        { text: "Airbnb charged hosts nothing to list homes", correct: false },
+        { text: "Hosts owned the homes, so costs stayed low", correct: true },
         { text: "Airbnb owned every property listed on the platform", correct: false },
         { text: "Hotels and Airbnb have essentially identical cost structures", correct: false }
       ],
@@ -80,10 +80,10 @@ runLesson({
       question: "Why did WeWork's financial model become a widely cited cautionary tale?",
       hint: "Think about the timing mismatch between what WeWork owed long-term and what it could actually count on collecting.",
       options: [
-        { text: "It had no fixed costs at all", correct: false },
-        { text: "It locked in long-term fixed costs (leases) while its revenue depended on short-term, flexible tenant commitments, a dangerous mismatch when demand dropped", correct: true },
+        { text: "It had no fixed costs at all, so it grew too fast", correct: false },
+        { text: "Long leases, but short-term tenants", correct: true },
         { text: "It only sold a physical product with extremely high COGS", correct: false },
-        { text: "Its break-even point was too low to matter", correct: false }
+        { text: "Its break-even was too low", correct: false }
       ],
       correctMsg: "Right. WeWork signed decade-long leases (fixed costs it owed no matter what) but rented space out on short, flexible terms, so when demand dropped, the fixed obligations didn't go away, but the revenue did.",
       wrongMsg: "WeWork's core problem was a structural mismatch: it signed long-term leases, creating large FIXED costs it was obligated to pay for years, while its tenants could leave on short notice, making its REVENUE unpredictable. When demand softened, WeWork was still on the hook for the leases with far less income to cover them, exactly the kind of fixed-cost/revenue mismatch a real financial model is supposed to catch."
@@ -93,8 +93,8 @@ runLesson({
       question: "Duolingo converts roughly 9% of its free monthly active users into paying subscribers. Why can a business still be highly profitable with such a low conversion rate?",
       hint: "Think about how expensive it is to acquire each free user in the first place.",
       options: [
-        { text: "Because 9% actually signals the product is failing", correct: false },
-        { text: "Because acquiring free users costs almost nothing (app stores, word of mouth), so even a small % of a massive free user base converts into large, high-margin subscription revenue", correct: true },
+        { text: "Because 9% actually means the product is failing", correct: false },
+        { text: "Free users are cheap, and 9% of a huge number is a lot", correct: true },
         { text: "Because free users generate the same revenue as paid subscribers", correct: false },
         { text: "Because paid subscribers cost more to acquire than free users", correct: false }
       ],
@@ -107,9 +107,9 @@ runLesson({
       hint: "For a sustainable business, LTV needs to clear CAC by a healthy margin, not fall short of it.",
       options: [
         { text: "This is a perfectly healthy, sustainable ratio", correct: false },
-        { text: "They're losing money on every customer acquired, LTV must exceed CAC by a healthy multiple for the business to be sustainable", correct: true },
+        { text: "They lose money on each customer", correct: true },
         { text: "CAC and LTV don't need to be compared to each other", correct: false },
-        { text: "They should immediately double their marketing budget", correct: false }
+        { text: "Double the ad budget", correct: false }
       ],
       correctMsg: "Correct. Spending $200 to earn back only $150 means every new customer makes the business poorer, not richer, that's a broken model, not just a slow one.",
       wrongMsg: "If it costs $200 to acquire a customer who only generates $150 in lifetime profit, the company loses $50 on every single customer, the more it 'grows,' the more money it loses. A healthy business typically wants LTV to be 3x CAC or more. If you miscalculate this relationship, you'll spend real marketing dollars acquiring customers who make the business worse off, not better."
@@ -132,10 +132,10 @@ runLesson({
       question: "A DTC (direct-to-consumer) brand's break-even point is 50,000 units per year, but realistic year-1 demand is only 8,000 units. What should the founder do BEFORE scaling marketing spend?",
       hint: "Scaling spend doesn't fix broken unit economics, it usually just loses money faster.",
       options: [
-        { text: "Fix the underlying unit economics, raise price, cut costs, or both, before spending more on growth", correct: true },
-        { text: "Immediately increase the marketing budget to try to hit 50,000 units faster", correct: false },
-        { text: "Ignore the break-even number since the product is good", correct: false },
-        { text: "Take on more fixed costs to look bigger to investors", correct: false }
+        { text: "Fix price and costs before growing", correct: true },
+        { text: "Spend more on ads to hit 50,000 units faster", correct: false },
+        { text: "Ignore break-even since the product is good", correct: false },
+        { text: "Add more fixed costs to look bigger", correct: false }
       ],
       correctMsg: "Exactly. Pouring marketing dollars into a model that can't reach break-even just accelerates the losses. Fix the price and cost structure first, then scale.",
       wrongMsg: "When break-even is far above realistic demand, the problem is the model itself, the price and cost structure, not a lack of marketing spend. Scaling ad spend on broken unit economics doesn't fix the gap; it just burns cash faster while chasing a target you were never structurally able to hit. Fix the contribution margin first, THEN scale."
@@ -145,10 +145,10 @@ runLesson({
       question: "Across Airbnb, WeWork, and Duolingo, what's the common thread in why some of these models worked well and one famously didn't?",
       hint: "Think about whether costs stayed aligned with predictable, matching revenue.",
       options: [
-        { text: "It came down to how much total money each company raised from investors", correct: false },
-        { text: "Sustainable models keep costs aligned with predictable revenue; WeWork's failure came from locking in long-term fixed costs against short-term, uncertain revenue", correct: true },
-        { text: "It was simply a matter of which company was founded first", correct: false },
-        { text: "The number of employees each company had determined success", correct: false }
+        { text: "How much money each one raised from investors", correct: false },
+        { text: "Costs must match predictable revenue", correct: true },
+        { text: "Which company was founded first", correct: false },
+        { text: "How many employees each company had", correct: false }
       ],
       correctMsg: "Yes, that's the throughline. Airbnb and Duolingo both kept variable costs low and revenue predictable relative to their cost base. WeWork broke that alignment by locking in fixed, long-term obligations against revenue it couldn't count on.",
       wrongMsg: "The real pattern isn't about funding size, founding date, or headcount, it's whether costs stayed matched to predictable revenue. Airbnb kept variable costs low (hosts own the real estate) and Duolingo built a near-free acquisition funnel with predictable subscription revenue. WeWork broke the pattern by locking in massive long-term fixed costs (leases) against revenue that could vanish on short notice, exactly the mismatch a financial model is built to catch before it happens."

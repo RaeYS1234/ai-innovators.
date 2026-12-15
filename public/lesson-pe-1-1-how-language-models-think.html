@@ -83,10 +83,10 @@ runLesson({
       question: "What does an LLM actually do when it generates a response?",
       hint: "Think about predicting, not \"knowing.\"",
       options: [
-        { text: "Predicts the most likely next word, over and over, based on learned patterns", correct: true },
+        { text: "Predicts the next word, over and over", correct: true },
         { text: "Looks up the exact answer in a fixed database of facts", correct: false },
         { text: "Randomly generates letters with no pattern at all", correct: false },
-        { text: "Calls a human to type the response", correct: false }
+        { text: "Calls a human to type it", correct: false }
       ],
       correctMsg: "Right! LLMs generate text by predicting the next word, again and again.",
       wrongMsg: "An LLM predicts the most likely next word repeatedly, based on patterns learned from training text."
@@ -96,9 +96,9 @@ runLesson({
       question: "Why does the QUALITY of your prompt matter so much?",
       hint: "Think about what guides the prediction.",
       options: [
-        { text: "Your prompt is the main signal the model uses to predict a good response", correct: true },
+        { text: "The AI predicts from your prompt", correct: true },
         { text: "Prompt quality has no effect on the AI's answer at all", correct: false },
-        { text: "Only very long prompts ever work", correct: false },
+        { text: "Only long prompts work", correct: false },
         { text: "The AI ignores your prompt and always gives the same answer", correct: false }
       ],
       correctMsg: "Exactly! A clearer prompt gives the model a much better signal to predict from.",
@@ -109,9 +109,9 @@ runLesson({
       question: "A student types a vague prompt: \"write something.\" What's the most likely result?",
       hint: "Think about vague inputs leading to vague outputs.",
       options: [
-        { text: "A generic, unfocused response since there's little guidance to predict from", correct: true },
+        { text: "A generic, unfocused answer", correct: true },
         { text: "A perfectly tailored essay exactly matching their hidden intentions", correct: false },
-        { text: "An error message that crashes the AI", correct: false },
+        { text: "An error", correct: false },
         { text: "The exact same result no matter what they typed", correct: false }
       ],
       correctMsg: "Correct! Vague prompts tend to produce vague, generic results.",

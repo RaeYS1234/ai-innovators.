@@ -90,8 +90,8 @@ runLesson({
       hint: "Think about AI being confidently... wrong.",
       options: [
         { text: "The AI sees real ghosts", correct: false },
-        { text: "The AI confidently states something that is actually false", correct: true },
-        { text: "The AI shuts down completely", correct: false },
+        { text: "It says something false like it's true", correct: true },
+        { text: "The AI shuts down completely and won't restart", correct: false },
         { text: "The AI asks you a question", correct: false }
       ],
       correctMsg: "Right! Hallucinating means the AI sounds sure but is actually wrong.",
@@ -103,8 +103,8 @@ runLesson({
       hint: "Trust, but verify.",
       options: [
         { text: "Use it right away without checking", correct: false },
-        { text: "Double-check it with a search or a trusted adult before using it", correct: true },
-        { text: "Delete your whole report", correct: false },
+        { text: "Double-check it first", correct: true },
+        { text: "Delete your whole report and start over", correct: false },
         { text: "Assume all AI facts are always correct", correct: false }
       ],
       correctMsg: "Yes! Fact-checking before you use a claim keeps your work honest and accurate.",
@@ -115,9 +115,9 @@ runLesson({
       question: "Which is a SAFE thing to type into an AI prompt?",
       hint: "Think business idea vs. personal details.",
       options: [
-        { text: "Your home address and phone number", correct: false },
-        { text: "Details about your business idea, like the name and what it sells", correct: true },
-        { text: "Your school's exact name and grade", correct: false },
+        { text: "Your home address and your phone number", correct: false },
+        { text: "Your business name and what it sells", correct: true },
+        { text: "Your school's name and grade", correct: false },
         { text: "A parent's bank account number", correct: false }
       ],
       correctMsg: "Right! Business details are safe, personal info like your address is not.",
@@ -128,7 +128,7 @@ runLesson({
       question: "AI helps you write a product description in seconds. What should you do BEFORE using it?",
       hint: "Don't just copy-paste blindly.",
       options: [
-        { text: "Read it all the way through and check it sounds right", correct: true },
+        { text: "Read it and check it", correct: true },
         { text: "Publish it immediately without reading it", correct: false },
         { text: "Assume it's perfect since AI wrote it", correct: false },
         { text: "Never use AI-written text at all", correct: false }
@@ -142,9 +142,9 @@ runLesson({
       hint: "AI is a helper, not a replacement for YOU.",
       options: [
         { text: "AI does 100% of the work, I don't need to think at all", correct: false },
-        { text: "AI helps me move faster, but the ideas and final decisions are still mine", correct: true },
+        { text: "AI helps, but I make the decisions", correct: true },
         { text: "I should never use AI for anything", correct: false },
-        { text: "I should copy AI's answers exactly, word for word, always", correct: false }
+        { text: "I should copy AI's answers word for word", correct: false }
       ],
       correctMsg: "Yes! AI is a helper, the ideas, judgment, and final product should still be truly yours.",
       wrongMsg: "AI should help you move faster and think bigger, but the real ideas, decisions, and effort should still come from YOU."

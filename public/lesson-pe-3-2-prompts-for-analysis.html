@@ -73,10 +73,10 @@ runLesson({
       question: "Which prompt gives the SHARPEST analytical request?",
       hint: "Look for a specific analytical angle.",
       options: [
-        { text: "\"Analyze this sales data and identify the 3 months with the biggest drop, and possible reasons why.\"", correct: true },
+        { text: "\"Find the 3 months with the biggest sales drop and why.\"", correct: true },
         { text: "\"Analyze this.\"", correct: false },
         { text: "\"Numbers, thoughts?\"", correct: false },
-        { text: "\"Tell me stuff about this data.\"", correct: false }
+        { text: "\"Tell me stuff about this data and whatever else you notice in it, thanks.\"", correct: false }
       ],
       correctMsg: "Yes! It specifies exactly what pattern to find and asks for reasoning.",
       wrongMsg: "The strongest analytical prompt names a specific pattern to look for and asks for reasoning."
@@ -86,9 +86,9 @@ runLesson({
       question: "A founder shares customer feedback and just says \"thoughts?\" What's the risk of this vague prompt?",
       hint: "Think about unfocused results.",
       options: [
-        { text: "The response may be too broad and miss the specific insight the founder actually needs", correct: true },
+        { text: "The answer may be too broad", correct: true },
         { text: "The AI will always find the exact same answer no matter what", correct: false },
-        { text: "It's technically impossible for AI to read feedback", correct: false },
+        { text: "AI can't read feedback", correct: false },
         { text: "There's no risk at all, vague prompts are just as effective", correct: false }
       ],
       correctMsg: "Correct! Vague analytical prompts risk missing the actual insight needed.",
@@ -99,8 +99,8 @@ runLesson({
       question: "What's a good way to get AI to compare two pricing plans?",
       hint: "Think about naming clear comparison points.",
       options: [
-        { text: "\"Compare Plan A and Plan B on price, features, and target customer, list pros and cons of each.\"", correct: true },
-        { text: "\"Which plan is better, I guess?\"", correct: false },
+        { text: "\"Compare Plan A and B: price, features, pros and cons.\"", correct: true },
+        { text: "\"Which plan is better, I guess? Just tell me which one you like more.\"", correct: false },
         { text: "\"Plans.\"", correct: false },
         { text: "\"Say something about pricing.\"", correct: false }
       ],
@@ -112,9 +112,9 @@ runLesson({
       question: "Why is it helpful to ask AI to explain its REASONING when analyzing data, not just give a conclusion?",
       hint: "Think about trust and double-checking.",
       options: [
-        { text: "It lets you check the logic and catch mistakes, rather than blindly trusting a conclusion", correct: true },
+        { text: "You can check its logic", correct: true },
         { text: "Reasoning makes the AI's answer factually impossible to be wrong", correct: false },
-        { text: "It has no benefit and just wastes time", correct: false },
+        { text: "It just wastes time", correct: false },
         { text: "Reasoning is only useful for math homework", correct: false }
       ],
       correctMsg: "Right! Seeing the reasoning lets you verify the logic yourself.",

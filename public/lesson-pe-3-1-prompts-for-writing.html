@@ -73,10 +73,10 @@ runLesson({
       question: "Which prompt is best for getting a well-targeted piece of writing?",
       hint: "Look for audience + tone + length.",
       options: [
-        { text: "\"Write a 150-word blog intro for teenage entrepreneurs, in an upbeat, motivating tone.\"", correct: true },
+        { text: "\"Write an upbeat blog intro for teen entrepreneurs.\"", correct: true },
         { text: "\"Write a blog.\"", correct: false },
         { text: "\"Words please.\"", correct: false },
-        { text: "\"Blog thing, whatever.\"", correct: false }
+        { text: "\"Blog thing, whatever you feel like writing about is fine with me.\"", correct: false }
       ],
       correctMsg: "Yes! It specifies length, audience, and tone.",
       wrongMsg: "The strongest prompt specifies length, audience, and tone, all key writing details."
@@ -86,9 +86,9 @@ runLesson({
       question: "A founder wants a formal investor email but keeps getting overly casual results. What's likely missing from their prompt?",
       hint: "Think about tone instructions.",
       options: [
-        { text: "A clear tone instruction, like \"formal and professional\"", correct: true },
+        { text: "A tone instruction", correct: true },
         { text: "The word \"email\" was never used", correct: false },
-        { text: "The prompt was far too long", correct: false },
+        { text: "The prompt was far too long for the AI to read", correct: false },
         { text: "Nothing, tone can't be controlled by prompting", correct: false }
       ],
       correctMsg: "Correct! Without a tone instruction, the AI guesses, often defaulting to casual.",
@@ -99,8 +99,8 @@ runLesson({
       question: "Why is specifying the AUDIENCE important in a writing prompt?",
       hint: "Think about vocabulary and complexity.",
       options: [
-        { text: "It shapes vocabulary, complexity, and examples to match who's actually reading", correct: true },
-        { text: "It has no effect on the writing at all", correct: false },
+        { text: "It matches the words to the reader", correct: true },
+        { text: "No effect", correct: false },
         { text: "It only matters for scientific papers", correct: false },
         { text: "Audience can only be specified using numbers", correct: false }
       ],
@@ -112,10 +112,10 @@ runLesson({
       question: "A student wants a short poem about persistence for a school project. Which detail would sharpen the prompt MOST?",
       hint: "Think about length and style specifics.",
       options: [
-        { text: "\"8 lines, rhyming, upbeat tone, appropriate for a middle school assembly\"", correct: true },
+        { text: "\"8 rhyming, upbeat lines for a school assembly\"", correct: true },
         { text: "\"Poem please, thanks\"", correct: false },
         { text: "\"Make it about anything\"", correct: false },
-        { text: "\"I don't know what I want\"", correct: false }
+        { text: "\"I don't know what I want, so just write whatever comes to mind\"", correct: false }
       ],
       correctMsg: "Right! Specific length, style, tone, and context sharpen the request a lot.",
       wrongMsg: "Adding specific length, rhyme style, tone, and context creates a much sharper, more useful prompt."

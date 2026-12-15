@@ -95,7 +95,7 @@ runLesson({
       question: "What is the PRIMARY purpose of a financial model for a founder?",
       hint: "Think about what problem it solves for decision-making.",
       options: [
-        { text: "To turn assumptions into a forecast so decisions are based on math instead of guesswork", correct: true },
+        { text: "To base decisions on math, not guesses", correct: true },
         { text: "To make the pitch deck look longer", correct: false },
         { text: "To replace the need for a business plan entirely", correct: false },
         { text: "To calculate exactly how much tax is owed this year", correct: false }
@@ -108,9 +108,9 @@ runLesson({
       question: "Which financial statement shows whether a company was PROFITABLE over a period, like a quarter?",
       hint: "Think 'profit over time,' not 'snapshot.'",
       options: [
-        { text: "The Balance Sheet", correct: false },
-        { text: "The Income Statement (P&L)", correct: true },
-        { text: "The Cap Table", correct: false },
+        { text: "The Balance Sheet only", correct: false },
+        { text: "The Income Statement", correct: true },
+        { text: "The Cap Table of owners", correct: false },
         { text: "The Employee Handbook", correct: false }
       ],
       correctMsg: "Right! The Income Statement (Profit & Loss) shows revenue minus expenses over a stretch of time.",
@@ -121,8 +121,8 @@ runLesson({
       question: "A company's income statement shows $50,000 profit for the quarter, but the bank account only has $5,000 in it. What's the most likely explanation?",
       hint: "Think about the difference between EARNING revenue and COLLECTING cash.",
       options: [
-        { text: "The income statement must be wrong", correct: false },
-        { text: "Customers have been billed but haven't paid yet, revenue was earned, but the cash hasn't arrived", correct: true },
+        { text: "It's a typo", correct: false },
+        { text: "Customers haven't paid their bills yet", correct: true },
         { text: "Profit and cash are always identical numbers", correct: false },
         { text: "They must have spent their profit on the balance sheet", correct: false }
       ],
@@ -134,7 +134,7 @@ runLesson({
       question: "In a financial model, what's the real difference between an 'assumption' and a 'formula'?",
       hint: "One is something you estimate; the other is math that runs on what you estimated.",
       options: [
-        { text: "An assumption is an estimated input you choose (like growth rate); a formula calculates outputs from those inputs", correct: true },
+        { text: "Assumptions are inputs; formulas calculate outputs", correct: true },
         { text: "There's no real difference, they're the same thing", correct: false },
         { text: "A formula is always more accurate than an assumption", correct: false },
         { text: "Assumptions only matter for the Balance Sheet", correct: false }
@@ -147,10 +147,10 @@ runLesson({
       question: "Why do serious financial models include 'best case, base case, and worst case' scenarios instead of just one number?",
       hint: "Think about how confident anyone can really be in a single estimate of the future.",
       options: [
-        { text: "To make the spreadsheet look more impressive to investors", correct: false },
-        { text: "Because assumptions are uncertain, and scenario planning shows how sensitive the business is to being wrong", correct: true },
-        { text: "Because investors legally require exactly three scenarios", correct: false },
-        { text: "Because showing only one number is against accounting rules", correct: false }
+        { text: "To make the spreadsheet look more impressive", correct: false },
+        { text: "Because assumptions could be wrong", correct: true },
+        { text: "Because the law requires exactly three scenarios", correct: false },
+        { text: "One number breaks the rules", correct: false }
       ],
       correctMsg: "Exactly, this is called sensitivity analysis. It shows how much the forecast changes if your growth rate or costs come in different than expected.",
       wrongMsg: "No assumption about the future is ever certain. Scenario planning (best/base/worst case) exists so a founder can see how sensitive the whole business is if growth is slower, costs are higher, or churn is worse than hoped, and plan cash needs accordingly instead of getting blindsided."

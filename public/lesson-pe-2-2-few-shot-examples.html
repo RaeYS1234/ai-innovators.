@@ -83,9 +83,9 @@ runLesson({
       question: "What is \"few-shot prompting\"?",
       hint: "Think about showing examples.",
       options: [
-        { text: "Including a few examples of the pattern you want in the prompt itself", correct: true },
+        { text: "Giving a few examples in the prompt", correct: true },
         { text: "Asking the AI exactly one question with zero context", correct: false },
-        { text: "Sending the same prompt many times in a row", correct: false },
+        { text: "Sending it many times", correct: false },
         { text: "A setting that limits how long the AI's answer can be", correct: false }
       ],
       correctMsg: "Right! Few-shot means showing a few examples right in the prompt.",
@@ -96,9 +96,9 @@ runLesson({
       question: "Why might few-shot prompting work better than just describing a style in words?",
       hint: "Think about how hard tone is to describe.",
       options: [
-        { text: "Some styles or formats are hard to describe precisely, but easy to demonstrate", correct: true },
+        { text: "Some styles are easier to show", correct: true },
         { text: "It always makes the response ten times longer", correct: false },
-        { text: "Words can never describe any style at all", correct: false },
+        { text: "Words can't describe style", correct: false },
         { text: "It removes the need to write any prompt at all", correct: false }
       ],
       correctMsg: "Exactly! Demonstrating a pattern is often clearer than describing it.",
@@ -109,10 +109,10 @@ runLesson({
       question: "A founder wants product taglines that all match a punchy, one-line style. What's a smart few-shot approach?",
       hint: "Think about giving sample taglines first.",
       options: [
-        { text: "Show 3 example punchy taglines, then ask for a new one in that same style", correct: true },
+        { text: "Show 3 examples, then ask for one more", correct: true },
         { text: "Just say \"make it punchy\" with no examples at all", correct: false },
         { text: "Ask for a 500-word essay instead of a tagline", correct: false },
-        { text: "Give zero information and hope for the best", correct: false }
+        { text: "Give zero information", correct: false }
       ],
       correctMsg: "Correct! Showing examples of the exact style is the core of few-shot prompting.",
       wrongMsg: "Giving a few example taglines in the desired style helps the AI match that exact pattern."

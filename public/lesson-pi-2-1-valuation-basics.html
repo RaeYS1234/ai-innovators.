@@ -90,9 +90,9 @@ runLesson({
       hint: "The cap is a MAXIMUM the SAFE investor pays, it protects them from the higher price.",
       options: [
         { text: "$10M, the same as the new investors", correct: false },
-        { text: "$4M, the cap protects the earlier SAFE investor by letting them convert at the lower, capped valuation instead of the higher round price", correct: true },
+        { text: "$4M, because of the cap", correct: true },
         { text: "$14M, adding both numbers together", correct: false },
-        { text: "$6M, the difference between the two numbers", correct: false }
+        { text: "$6M", correct: false }
       ],
       correctMsg: "Right! The valuation cap guarantees the SAFE investor converts at $4M, giving them more equity per dollar than the new Series investors get.",
       wrongMsg: "The valuation cap is a MAXIMUM valuation for conversion purposes, it exists specifically to reward the earlier investor for taking risk before the company was proven. Even though the company later raised at $10M, the SAFE still converts as if the company were worth only $4M, meaning the earlier investor ends up with more shares per dollar invested than the new round's investors."
@@ -105,7 +105,7 @@ runLesson({
         { text: "Post-money = $12M; investor owns 25%", correct: true },
         { text: "Post-money = $9M; investor owns 33%", correct: false },
         { text: "Post-money = $6M; investor owns 50%", correct: false },
-        { text: "Post-money = $12M; investor owns 9%", correct: false }
+        { text: "Post-money = $12M; investor owns 9.0%", correct: false }
       ],
       correctMsg: "Correct! $9M + $3M = $12M post-money. $3M ÷ $12M = 25% ownership for the new investor.",
       wrongMsg: "Post-money valuation = pre-money + new money raised = $9M + $3M = $12M. The new investor's ownership % = money invested ÷ post-money valuation = $3M ÷ $12M = 25%. A common mistake is dividing by the PRE-money number instead of post-money, which overstates the investor's stake."
@@ -116,9 +116,9 @@ runLesson({
       hint: "Dilution compounds, multiply the remaining percentages together, don't just subtract 25% and 20% from 100%.",
       options: [
         { text: "55%, from subtracting 25% and 20% directly from 100%", correct: false },
-        { text: "60%, from multiplying the founder's remaining share after each round: 75% × 80% = 60%", correct: true },
-        { text: "45%, an arbitrary guess", correct: false },
-        { text: "80%, using only the most recent round", correct: false }
+        { text: "60%, from 75% × 80%", correct: true },
+        { text: "45%", correct: false },
+        { text: "80%, using only the last round", correct: false }
       ],
       correctMsg: "Exactly! After selling 25%, the founder holds 75%. Selling another 20% of the company multiplies that remaining stake: 75% × 80% = 60%.",
       wrongMsg: "Dilution compounds across rounds rather than simply subtracting. After the first round, the founder retains 75% (100% − 25%). Selling another 20% of the company in the next round means the founder retains 80% of whatever they had left: 75% × 80% = 60%. Simply subtracting 25% + 20% from 100% (getting 55%) understates the founder's true remaining ownership."
@@ -129,7 +129,7 @@ runLesson({
       hint: "20% discount means they pay 80% of the round price. Shares = investment ÷ discounted price.",
       options: [
         { text: "$1.00/share, 100,000 shares, the discount doesn't change the price", correct: false },
-        { text: "$0.80/share, roughly 125,000 shares, the 20% discount lowers their effective price per share, so their money buys more shares", correct: true },
+        { text: "$0.80/share, about 125,000 shares", correct: true },
         { text: "$1.20/share, roughly 83,000 shares", correct: false },
         { text: "$0.20/share, 500,000 shares", correct: false }
       ],
@@ -142,8 +142,8 @@ runLesson({
       hint: "Think about what happens to the founder's ownership when the investor converts at the most favorable possible terms.",
       options: [
         { text: "It doesn't matter, caps and discounts never actually affect how much equity investors end up with", correct: false },
-        { text: "Stacking a low cap with a large discount maximizes the investor's share count at conversion, causing significantly more dilution to the founder and other shareholders than either term alone would", correct: true },
-        { text: "Because SAFEs with both terms are illegal", correct: false },
+        { text: "Both together give the investor many more shares", correct: true },
+        { text: "SAFEs with both are illegal", correct: false },
         { text: "Because investors are legally required to choose only one term, never both", correct: false }
       ],
       correctMsg: "Exactly. A low cap paired with a big discount can compound in the investor's favor, smart founders negotiate these terms carefully because they directly determine future dilution.",

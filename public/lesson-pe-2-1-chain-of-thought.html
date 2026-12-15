@@ -83,7 +83,7 @@ runLesson({
       question: "What does chain-of-thought prompting ask the AI to do?",
       hint: "Think about \"showing work.\"",
       options: [
-        { text: "Explain its reasoning step by step before the final answer", correct: true },
+        { text: "Explain its thinking step by step", correct: true },
         { text: "Answer in the fewest words possible with no explanation", correct: false },
         { text: "Only respond using emojis", correct: false },
         { text: "Skip straight to a random guess", correct: false }
@@ -96,10 +96,10 @@ runLesson({
       question: "For which type of task is chain-of-thought prompting MOST helpful?",
       hint: "Think about multi-step problems.",
       options: [
-        { text: "A tricky multi-step math or logic problem", correct: true },
-        { text: "Asking what color the sky is", correct: false },
+        { text: "A tricky multi-step problem", correct: true },
+        { text: "Asking what color the sky is on a sunny day", correct: false },
         { text: "Saying hello to the AI", correct: false },
-        { text: "Asking for the current date", correct: false }
+        { text: "Asking for the date", correct: false }
       ],
       correctMsg: "Correct! Multi-step reasoning tasks benefit the most from thinking step by step.",
       wrongMsg: "Chain-of-thought helps most with multi-step reasoning tasks like tricky math or logic problems."
