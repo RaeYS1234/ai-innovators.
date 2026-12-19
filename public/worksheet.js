@@ -51,6 +51,22 @@
       #aiiWorksheet .ws-foot { margin-top: 22px; border-top: 1px solid #d1d5db; padding-top: 6px; font-size: 11px; color: #6b7280; display: flex; justify-content: space-between; }
       #aiiWorksheet .ws-key .ws-q { margin-bottom: 6px; }
       #aiiWorksheet .ws-key .ok { color: #15803d; font-weight: 900; }
+      /* Phone screens: stack the header, smaller margins, one-column matching */
+      @media screen and (max-width: 640px) {
+        #aiiWorksheet { padding: max(10px, env(safe-area-inset-top)) 6px 30px; }
+        #aiiWorksheet .ws-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; background: #e2e8f0; padding: 6px 0; margin-bottom: 8px; }
+        #aiiWorksheet .ws-bar button { padding: 10px 14px; font-size: 15px; }
+        #aiiWorksheet .ws-page { padding: 20px 16px; margin-bottom: 10px; }
+        #aiiWorksheet .ws-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+        #aiiWorksheet .ws-title { font-size: 21px; line-height: 1.2; }
+        #aiiWorksheet .ws-namebox { white-space: normal; width: 100%; line-height: 2; }
+        #aiiWorksheet .ws-namebox span { width: calc(100% - 60px); }
+        #aiiWorksheet .ws-namebox span.short { width: 140px; }
+        #aiiWorksheet .ws-match { grid-template-columns: 1fr; margin-left: 10px; }
+        #aiiWorksheet .ws-section { font-size: 15px; }
+        #aiiWorksheet .ws-box, #aiiWorksheet .ws-q { font-size: 14px; }
+        #aiiWorksheet .ws-foot { flex-direction: column; gap: 2px; }
+      }
       @media print {
         @page { size: letter portrait; margin: 0.5in; }
         html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; background: white !important; display: block !important; }
