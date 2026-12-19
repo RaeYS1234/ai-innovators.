@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="hearts.js"></script>
 <script src="badges.js" defer></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -105,6 +106,9 @@
     align-items: center;
     justify-content: center;
   }
+  .badge-card.pro-badge.earned { background: linear-gradient(135deg, #ede9fe, #fde68a); border-color: #a78bfa; box-shadow: 0 4px 0 #6d28d9; }
+  .pro-pill { position: absolute; top: 8px; left: 8px; background: linear-gradient(135deg,#7c3aed,#f59e0b); color: white; font-size: 10px; font-weight: 900; border-radius: 100px; padding: 2px 7px; letter-spacing: .5px; }
+  .pro-cta { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 800; color: white; background: #f59e0b; padding: 3px 10px; border-radius: 100px; text-decoration: none; }
   .empty-hint { text-align: center; color: #64748b; font-size: 14px; margin: 40px 0; }
 </style>
 </head>
@@ -150,26 +154,37 @@ function render() {
     return;
   }
 
+  // Award anything earned that hasn't been saved yet (like "Pro Member")
+  if (window.AII_checkAndSaveBadges && window.AII_checkAndSaveBadges().length) {
+    try { user = JSON.parse(localStorage.getItem("aii_user")) || user; } catch (e) {}
+  }
+  const pro = window.AII_isPro ? window.AII_isPro() : false;
+  const proLaunched = !!(window.AIIHearts && window.AIIHearts.enabled());
+  // Hide the Pro badges completely until Pro launches
+  const list = window.AII_BADGES.filter(b => !b.proOnly || proLaunched);
   const earned = user.earnedBadgeIds || [];
-  const total = window.AII_BADGES.length;
+  const total = list.length;
   document.getElementById("progressCount").textContent = earned.length + " / " + total;
   document.getElementById("progressBar").style.width = Math.round((earned.length / total) * 100) + "%";
 
   // Group badges by category, preserving registry order
   const categories = [];
-  window.AII_BADGES.forEach(b => {
+  list.forEach(b => {
     let cat = categories.find(c => c.name === b.category);
     if (!cat) { cat = { name: b.category, badges: [] }; categories.push(cat); }
     cat.badges.push(b);
   });
 
+  // Pro badges go last
+  categories.sort((a, b) => (a.name === "Pro") - (b.name === "Pro"));
   const html = categories.map(cat => {
     const earnedInCat = cat.badges.filter(b => earned.includes(b.id)).length;
     const cards = cat.badges.map(b => {
       const isEarned = earned.includes(b.id);
       const icon = window.AII_BADGE_ICONS[b.icon] || "";
       return `
-        <div class="badge-card ${isEarned ? "earned" : "locked"}">
+        <div class="badge-card ${isEarned ? "earned" : "locked"} ${b.proOnly ? "pro-badge" : ""}">
+          ${b.proOnly ? `<div class="pro-pill">PRO</div>` : ""}
           ${!isEarned ? `<div class="lock-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>` : ""}
           <div class="badge-icon-svg">${icon}</div>
           <div class="badge-card-name">${b.name}</div>
@@ -177,7 +192,7 @@ function render() {
         </div>`;
     }).join("");
     return `
-      <div class="category-title">${cat.name} <span class="category-count">${earnedInCat}/${cat.badges.length}</span></div>
+      <div class="category-title">${cat.name === "Pro" ? "&#128081; Pro" : cat.name} <span class="category-count">${earnedInCat}/${cat.badges.length}</span>${cat.name === "Pro" && !pro ? `<a class="pro-cta" href="pro.html?from=/badges.html">Get Pro</a>` : ""}</div>
       <div class="badge-grid">${cards}</div>`;
   }).join("");
 

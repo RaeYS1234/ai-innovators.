@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify a Certificate | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Fredoka", sans-serif; background: linear-gradient(180deg,#e0f2fe,#fef3c7); min-height: 100vh; color: #0c4a6e; }
+  .panel { background: white; border-radius: 22px; padding: 26px; box-shadow: 0 6px 0 #e2e8f0; max-width: 520px; margin: 50px auto; text-align: center; }
+  h1 { font-family: "Nunito", sans-serif; font-weight: 900; font-size: 26px; margin-bottom: 10px; }
+  p { color: #475569; font-size: 17px; line-height: 1.5; margin-bottom: 12px; }
+  input { width: 100%; font-size: 20px; padding: 12px; border: 3px solid #e2e8f0; border-radius: 14px; font-family: inherit; text-align: center; text-transform: uppercase; margin-bottom: 12px; }
+  button { border: none; border-radius: 16px; padding: 14px 22px; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; color: white; background: #0ea5e9; box-shadow: 0 4px 0 #0284c7; }
+  .ok { background: #f0fdf4; border: 3px solid #22c55e; border-radius: 16px; padding: 16px; text-align: left; }
+  .bad { background: #fef2f2; border: 3px solid #ef4444; border-radius: 16px; padding: 16px; }
+  .ok div { margin: 4px 0; font-size: 17px; }
+  .brand { font-family: "Nunito", sans-serif; font-weight: 900; font-size: 20px; margin-bottom: 14px; }
+  .brand b { color: #f59e0b; }
+  .small { font-size: 13px; color: #64748b; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="brand">AI <b>Innovators</b></div>
+  <h1>Verify a Certificate</h1>
+  <p>Type the Certificate ID printed at the bottom right of the certificate.</p>
+  <input id="cid" placeholder="AII-XXXX-XXXX" maxlength="13">
+  <button id="go">Check</button>
+  <div id="out" style="margin-top:16px;"></div>
+  <p class="small">An AI Innovators Certificate of Mastery shows that a student finished every lesson in a course and scored 80% or higher on its final challenge. They are not a school grade or an official accreditation.</p>
+</div>
+<script src="sync.js"></script>
+<script>
+function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+const LEVEL_NAMES = { 1: "Beginner", 2: "Explorer", 3: "Builder", 4: "Pro", 5: "Master" };
+async function check() {
+  const id = document.getElementById("cid").value.trim().toUpperCase();
+  const out = document.getElementById("out");
+  if (!/^AII-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id)) { out.innerHTML = '<div class="bad">That doesn\'t look like a certificate ID. It should look like <b>AII-XXXX-XXXX</b>.</div>'; return; }
+  out.textContent = "Checking...";
+  try {
+    const c = await window.aiiGetCertificate(id);
+    if (!c) { out.innerHTML = '<div class="bad">&#10060; No certificate found with ID <b>' + esc(id) + '</b>.</div>'; return; }
+    const d = new Date(c.completedOn).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    out.innerHTML = '<div class="ok"><div><b>&#9989; This Certificate of Mastery is real.</b></div>' +
+      '<div>Student: <b>' + esc(c.publicName) + '</b></div>' +
+      '<div>Course: <b>' + esc(c.courseTitle) + '</b>' + (c.level ? ' (Level ' + c.level + ' \u00B7 ' + LEVEL_NAMES[c.level] + ')' : '') + '</div>' +
+      '<div>Completed: <b>' + esc(d) + '</b></div>' +
+      (c.score != null ? '<div>Final challenge score: <b>' + c.score + '%</b></div>' : '') +
+      '<div>ID: <b>' + esc(id) + '</b></div></div>';
+  } catch (e) {
+    out.innerHTML = '<div class="bad">Couldn\'t check right now. Please try again in a minute.</div>';
+  }
+}
+document.getElementById("go").onclick = check;
+document.getElementById("cid").onkeydown = e => { if (e.key === "Enter") check(); };
+const pre = new URLSearchParams(location.search).get("id");
+if (pre) { document.getElementById("cid").value = pre; check(); }
+</script>
+</body>
+</html>

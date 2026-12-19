@@ -18,6 +18,9 @@
     starter: `<svg viewBox="0 0 64 64"><path d="M32 6 C 22 14 16 24 16 36 L 16 46 L 22 42 L 22 50 L 32 46 L 42 50 L 42 42 L 48 46 L 48 36 C 48 24 42 14 32 6 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="28" r="6" fill="white" stroke="#d97706" stroke-width="2"/><circle cx="32" cy="28" r="3" fill="#0ea5e9"/></svg>`,
     bulb: `<svg viewBox="0 0 64 64"><path d="M32 6 C 22 6 14 14 14 24 C 14 30 18 34 20 38 L 20 44 L 44 44 L 44 38 C 46 34 50 30 50 24 C 50 14 42 6 32 6 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2.5"/><rect x="22" y="46" width="20" height="4" rx="2" fill="#475569"/><rect x="24" y="52" width="16" height="4" rx="2" fill="#475569"/></svg>`,
     money: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/><text x="32" y="42" font-size="32" fill="white" text-anchor="middle" font-weight="900" font-family="sans-serif">$</text></svg>`,
+    procrown: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#4c1d95" stroke="#fbbf24" stroke-width="3"/><path d="M 14 36 L 18 20 L 25 28 L 32 16 L 39 28 L 46 20 L 50 36 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/><rect x="14" y="36" width="36" height="7" rx="1.5" fill="#fbbf24" stroke="#d97706" stroke-width="2"/><text x="32" y="55" font-size="9" fill="#fde68a" text-anchor="middle" font-weight="900" font-family="sans-serif">PRO</text></svg>`,
+    scroll: `<svg viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="34" rx="3" fill="#fffdf7" stroke="#0c4a6e" stroke-width="2.5"/><rect x="14" y="16" width="36" height="26" fill="none" stroke="#f59e0b" stroke-width="1.5"/><line x1="20" y1="24" x2="44" y2="24" stroke="#0c4a6e" stroke-width="2"/><line x1="22" y1="30" x2="42" y2="30" stroke="#94a3b8" stroke-width="2"/><circle cx="44" cy="46" r="9" fill="#fbbf24" stroke="#d97706" stroke-width="2"/><path d="M39 53 L 37 62 L 44 58 L 51 62 L 49 53" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/></svg>`,
+    gem: `<svg viewBox="0 0 64 64"><path d="M 16 10 L 48 10 L 58 24 L 32 58 L 6 24 Z" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.5" stroke-linejoin="round"/><path d="M 6 24 L 58 24 M 22 10 L 18 24 L 32 58 L 46 24 L 42 10" fill="none" stroke="#6d28d9" stroke-width="1.5"/><path d="M 20 14 L 26 14 L 23 20 Z" fill="white" opacity=".7"/></svg>`,
     rocket: `<svg viewBox="0 0 64 64"><path d="M32 4 C 42 12 46 24 46 34 L 46 44 L 40 40 L 40 48 L 32 44 L 24 48 L 24 40 L 18 44 L 18 34 C 18 24 22 12 32 4 Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5"/><circle cx="32" cy="26" r="6" fill="white" stroke="#0369a1" stroke-width="2"/></svg>`
   };
 
@@ -58,6 +61,18 @@
     { id: "all_rounder", name: "All-Rounder", desc: "Try lessons in 3 different courses", icon: "brain", category: "Exploration",
       check: (u) => (u.coursesStarted || []).length >= 3 },
 
+    // Pro (only Pro members can earn these)
+    { id: "pro_member", name: "Pro Member", desc: "Join AI Innovators Pro", icon: "procrown", category: "Pro", proOnly: true,
+      check: (u) => true },
+    { id: "course_master", name: "Course Master", desc: "Earn your first Certificate of Mastery", icon: "scroll", category: "Pro", proOnly: true,
+      check: (u) => Object.keys(u.certificates || {}).length >= 1 },
+    { id: "triple_master", name: "Triple Master", desc: "Earn 3 Certificates of Mastery", icon: "trophy", category: "Pro", proOnly: true,
+      check: (u) => Object.keys(u.certificates || {}).length >= 3 },
+    { id: "flawless_final", name: "Flawless Final", desc: "Score 100% on a course's Final Challenge", icon: "gem", category: "Pro", proOnly: true,
+      check: (u) => Object.values(u.courseCompletions || {}).some(c => c && c.score === 100) },
+    { id: "level_master", name: "Level Master", desc: "Master every course in a level", icon: "crown", category: "Pro", proOnly: true,
+      check: (u) => Object.values(LEVELS).some(cs => cs.every(c => courseMastery(u, c).mastered)) },
+
     // Milestones
     { id: "first_lesson", name: "First Lesson", desc: "Complete your very first lesson", icon: "starter", category: "Milestones",
       check: (u) => (u.completedLessons || []).length >= 1 },
@@ -74,19 +89,86 @@
   // Derive a course's id from a lesson id like "financial-modeling-1-2" or "business-idea-challenge"
   function courseIdFromLessonId(lessonId) {
     if (!lessonId) return null;
-    return lessonId.replace(/-\d+-\d+$/, "").replace(/-challenge$/, "");
+    const id = lessonId.replace(/-\d+-\d+$/, "").replace(/-challenge$/, "");
+    // The AI Tools Workshop lessons use "ai-tools-..." ids, but the course id is "ai-tools-workshop"
+    return id === "ai-tools" ? "ai-tools-workshop" : id;
   }
 
   // Check all badges against the current user object, returning any newly-earned ids
   // (does NOT mutate user.earnedBadgeIds — caller decides when to save)
+  function isPro() {
+    try { return !!(window.AIIHearts && window.AIIHearts.enabled() && window.AIIHearts.isPro()); } catch (e) { return false; }
+  }
   function checkNewlyEarned(user) {
     const already = user.earnedBadgeIds || [];
-    return BADGES.filter(b => !already.includes(b.id) && b.check(user)).map(b => b.id);
+    const pro = isPro();
+    return BADGES.filter(b => !already.includes(b.id) && (!b.proOnly || pro) && b.check(user)).map(b => b.id);
   }
+  // Check + save badges right now (used by the profile and badges pages, e.g. for "Pro Member")
+  function checkAndSaveBadges() {
+    try {
+      const u = JSON.parse(localStorage.getItem("aii_user") || "null");
+      if (!u) return [];
+      const fresh = checkNewlyEarned(u);
+      if (fresh.length) {
+        u.earnedBadgeIds = (u.earnedBadgeIds || []).concat(fresh);
+        u.badges = u.earnedBadgeIds.length;
+        localStorage.setItem("aii_user", JSON.stringify(u));
+      }
+      return fresh;
+    } catch (e) { return []; }
+  }
+
+  // Every lesson in each course (from the course pages). Used for Certificates of Mastery.
+  const COURSE_LESSONS = {
+    "ai-pictures": ["ai-pictures-1-1", "ai-pictures-1-2", "ai-pictures-1-3", "ai-pictures-2-1", "ai-pictures-2-2", "ai-pictures-2-3", "ai-pictures-challenge"],
+    "ai-tools-workshop": ["ai-tools-1-1", "ai-tools-1-2", "ai-tools-1-3", "ai-tools-2-1", "ai-tools-2-2", "ai-tools-2-3", "ai-tools-3-1", "ai-tools-challenge"],
+    "build-mvps": ["build-mvps-1-1", "build-mvps-1-2", "build-mvps-1-3", "build-mvps-2-1", "build-mvps-2-2", "build-mvps-2-3", "build-mvps-3-1", "build-mvps-3-2", "build-mvps-3-3", "build-mvps-3-4", "build-mvps-challenge"],
+    "business-101": ["business-101-1-1", "business-101-1-2", "business-101-1-3", "business-101-2-1", "business-101-2-2", "business-101-2-3", "business-101-2-4", "business-101-3-1", "business-101-3-2", "business-101-4-1", "business-101-challenge"],
+    "business-idea": ["business-idea-1-1", "business-idea-1-2", "business-idea-1-3", "business-idea-2-1", "business-idea-2-2", "business-idea-challenge"],
+    "business-plan": ["business-plan-1-1", "business-plan-1-2", "business-plan-1-3", "business-plan-2-1", "business-plan-2-2", "business-plan-2-3", "business-plan-3-1", "business-plan-challenge"],
+    "financial-modeling": ["financial-modeling-1-1", "financial-modeling-1-2", "financial-modeling-1-3", "financial-modeling-2-1", "financial-modeling-2-2", "financial-modeling-challenge"],
+    "first-pitch": ["first-pitch-1-1", "first-pitch-1-2", "first-pitch-1-3", "first-pitch-2-1", "first-pitch-2-2", "first-pitch-challenge"],
+    "market-research": ["market-research-1-1", "market-research-1-2", "market-research-1-3", "market-research-2-1", "market-research-2-2", "market-research-2-3", "market-research-3-1", "market-research-3-2", "market-research-challenge"],
+    "marketing-branding": ["marketing-branding-1-1", "marketing-branding-1-2", "marketing-branding-1-3", "marketing-branding-1-4", "marketing-branding-2-1", "marketing-branding-2-2", "marketing-branding-2-3", "marketing-branding-3-1", "marketing-branding-3-2", "marketing-branding-challenge"],
+    "money-math": ["money-math-1-1", "money-math-1-2", "money-math-1-3", "money-math-2-1", "money-math-2-2", "money-math-2-3", "money-math-2-4", "money-math-3-1", "money-math-3-2", "money-math-challenge"],
+    "pitching-investors": ["pitching-investors-1-1", "pitching-investors-1-2", "pitching-investors-1-3", "pitching-investors-2-1", "pitching-investors-2-2", "pitching-investors-challenge"],
+    "pricing-strategy": ["pricing-strategy-1-1", "pricing-strategy-1-2", "pricing-strategy-1-3", "pricing-strategy-2-1", "pricing-strategy-2-2", "pricing-strategy-2-3", "pricing-strategy-challenge"],
+    "prompt-engineering": ["prompt-engineering-1-1", "prompt-engineering-1-2", "prompt-engineering-1-3", "prompt-engineering-2-1", "prompt-engineering-2-2", "prompt-engineering-2-3", "prompt-engineering-2-4", "prompt-engineering-3-1", "prompt-engineering-3-2", "prompt-engineering-3-3", "prompt-engineering-challenge"],
+    "startup-fundamentals": ["startup-fundamentals-1-1", "startup-fundamentals-1-2", "startup-fundamentals-1-3", "startup-fundamentals-2-1", "startup-fundamentals-2-2", "startup-fundamentals-2-3", "startup-fundamentals-2-4", "startup-fundamentals-3-1", "startup-fundamentals-3-2", "startup-fundamentals-3-3", "startup-fundamentals-4-1", "startup-fundamentals-4-2", "startup-fundamentals-challenge"],
+    "what-is-ai": ["what-is-ai-1-1", "what-is-ai-1-2", "what-is-ai-1-3", "what-is-ai-2-1", "what-is-ai-2-2", "what-is-ai-2-3", "what-is-ai-3-1", "what-is-ai-3-2", "what-is-ai-challenge"]
+  };
+  const MASTERY_SCORE = 80; // % needed on the Final Challenge
+
+  // Has this kid MASTERED the course? = every lesson done + 80%+ on the Final Challenge
+  function courseMastery(user, courseId) {
+    const lessons = COURSE_LESSONS[courseId] || [];
+    const done = user.completedLessons || [];
+    const missing = lessons.filter(l => !done.includes(l));
+    const comp = (user.courseCompletions || {})[courseId] || {};
+    const best = typeof comp.score === "number" ? comp.score : null;
+    return {
+      mastered: lessons.length > 0 && missing.length === 0 && best !== null && best >= MASTERY_SCORE,
+      total: lessons.length, missing: missing, bestScore: best, needed: MASTERY_SCORE
+    };
+  }
+  window.AII_COURSE_TITLES = {
+    "business-101": "Starting a Business 101", "money-math": "Money Math", "what-is-ai": "What is AI?",
+    "business-idea": "My First Business Idea", "ai-pictures": "Making Pictures with AI", "marketing-branding": "Marketing & Branding",
+    "business-plan": "Writing a Business Plan", "pricing-strategy": "Pricing & Profit Strategy", "ai-tools-workshop": "AI Tools Workshop",
+    "first-pitch": "Building Your First Pitch", "startup-fundamentals": "Startup Fundamentals", "prompt-engineering": "Prompt Engineering",
+    "financial-modeling": "Financial Modeling", "build-mvps": "Building MVPs with AI", "pitching-investors": "Pitching to Investors",
+    "market-research": "Market Research with AI"
+  };
+  window.AII_COURSE_LESSONS = COURSE_LESSONS;
+  window.AII_MASTERY_SCORE = MASTERY_SCORE;
+  window.AII_courseMastery = courseMastery;
 
   window.AII_BADGES = BADGES;
   window.AII_BADGE_ICONS = ICONS;
   window.AII_LEVELS = LEVELS;
   window.AII_courseIdFromLessonId = courseIdFromLessonId;
   window.AII_checkNewlyEarned = checkNewlyEarned;
+  window.AII_checkAndSaveBadges = checkAndSaveBadges;
+  window.AII_isPro = isPro;
 })();

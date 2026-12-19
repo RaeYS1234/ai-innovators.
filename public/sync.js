@@ -88,6 +88,21 @@
     }
   };
 
+  // ---- CERTIFICATES ----
+  // Saved in certificates/{id} so anyone (like a school) can check one is real.
+  // Rules: anyone can READ, only the signed-in kid can CREATE their own, nobody can change one.
+  window.aiiCreateCertificate = async function (cert) {
+    const { db, auth, doc, setDoc, serverTimestamp } = await init();
+    if (!auth.currentUser) throw new Error("Please log in again to make your certificate.");
+    await setDoc(doc(db, "certificates", cert.id), { ...cert, uid: auth.currentUser.uid, issuedAt: serverTimestamp() });
+    return true;
+  };
+  window.aiiGetCertificate = async function (id) {
+    const { db, doc, getDoc } = await init();
+    const snap = await getDoc(doc(db, "certificates", id));
+    return snap.exists() ? snap.data() : null;
+  };
+
   // ---- PRO STATUS ----
   // Pro lives in a separate database spot: entitlements/{uid}.
   // Kids can READ their own, but only the server (after a parent pays)

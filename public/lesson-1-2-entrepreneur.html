@@ -185,6 +185,7 @@
 </style>
 <!-- Sound effects module -->
 <script src="hearts.js"></script>
+<script src="worksheet.js"></script>
 <script src="sound.js" defer></script>
 <script src="badges.js" defer></script>
 <script src="sync.js" defer></script>
@@ -210,7 +211,7 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title">Meet the Entrepreneur</h1>
     <p class="welcome-subtitle">Some of the coolest entrepreneurs in the world are KIDS! Let's meet them and find out what makes them so amazing.</p>
-    <button class="btn go" onclick="startLesson()">Let's Meet Them!</button>
+    <button class="btn go" id="startBtnCustom" onclick="startLesson()">Let's Meet Them!</button>
   </div>
 
   <div class="screen" id="screen-lesson"></div>
@@ -1061,6 +1062,14 @@ function bigConfetti() { for (let i = 0; i < 4; i++) setTimeout(confettiBurst, i
 
 // init
 setMascot("welcomeMascot", "happy");
+</script>
+<script>
+// Printable worksheet button (Pro)
+window.addEventListener("load", function () {
+  if (window.AIIWorksheet && typeof STEPS !== "undefined")
+    window.AIIWorksheet.addButton(document.getElementById("startBtnCustom"), "wsBtnStart",
+      { steps: STEPS, title: 'Meet the Entrepreneur', tag: 'UNIT 1 · LESSON 1.2', lessonId: "business-101-1-2" });
+});
 </script>
 </body>
 </html>

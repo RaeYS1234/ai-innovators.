@@ -10,6 +10,15 @@
   }
 })();
 
+// Auto-load printable worksheets (Pro)
+(function() {
+  if (!window.AIIWorksheet && !document.querySelector('script[src*="worksheet.js"]')) {
+    var s = document.createElement("script");
+    s.src = "worksheet.js";
+    document.head.appendChild(s);
+  }
+})();
+
 // Auto-load the sound module so every lesson gets cute sound effects
 (function() {
   if (!window.AIISound && !document.querySelector('script[src*="sound.js"]')) {
@@ -295,6 +304,16 @@
     document.getElementById("closeBtn").onclick = function() {
       if (confirm("Leave the lesson? Your progress will be lost.")) goToCourse();
     };
+
+
+    // Printable worksheet (Pro) lives in worksheet.js
+    const wsCfg = { steps: STEPS, title: config.title, tag: config.tag, lessonId: lessonId };
+    function addWorksheetButton(afterEl, id) { if (window.AIIWorksheet) window.AIIWorksheet.addButton(afterEl, id, wsCfg); }
+    (function tryAddWs(n) {
+      // hearts.js loads in the background, so wait for it (up to ~5 seconds)
+      if (window.AIIHearts && window.AIIWorksheet) addWorksheetButton(document.getElementById("startBtn"), "wsBtnStart");
+      else if (n < 25) setTimeout(() => tryAddWs(n + 1), 200);
+    })(0);
 
     function startLesson() {
       if (!isLoggedIn()) {
@@ -761,6 +780,17 @@
             }
           }
 
+          // Course finished (final challenge passed) → remember the date and best score for certificates
+          if (/-challenge$/.test(lessonId) && window.AII_courseIdFromLessonId) {
+            const cid = window.AII_courseIdFromLessonId(lessonId);
+            user.courseCompletions = user.courseCompletions || {};
+            const prev = user.courseCompletions[cid];
+            if (!prev) user.courseCompletions[cid] = { date: new Date().toISOString(), score: score };
+            else if (score > (prev.score || 0)) prev.score = score;
+            user.completedCourses = user.completedCourses || [];
+            if (!user.completedCourses.includes(cid)) user.completedCourses.push(cid);
+          }
+
           // Check the real badge registry for anything newly unlocked
           if (window.AII_checkNewlyEarned) {
             newlyEarnedBadges = window.AII_checkNewlyEarned(user);
@@ -773,6 +803,33 @@
           localStorage.setItem("aii_user", JSON.stringify(user));
         }
       } catch(e) {}
+
+      addWorksheetButton(document.getElementById("playAgainBtn"), "wsBtnEnd");
+
+      // Finished a whole course? Offer the certificate.
+      if (lessonId && /-challenge$/.test(lessonId) && window.AII_courseIdFromLessonId && window.AII_courseMastery && !document.getElementById("certBtn")) {
+        const back = document.getElementById("backToCourseBtn");
+        let u = {}; try { u = JSON.parse(localStorage.getItem("aii_user")) || {}; } catch (e) {}
+        const cid = window.AII_courseIdFromLessonId(lessonId);
+        const m = window.AII_courseMastery(u, cid);
+        if (back) {
+          const box = document.createElement(m.mastered ? "a" : "div");
+          box.id = "certBtn";
+          if (m.mastered) {
+            box.className = "btn go";
+            box.href = "certificate.html?course=" + encodeURIComponent(cid);
+            box.style.cssText = "display:inline-block;text-decoration:none;margin-bottom:12px;background:#f59e0b;box-shadow:0 4px 0 #d97706;";
+            box.innerHTML = "&#127891; You Mastered This Course! Get Your Certificate";
+          } else {
+            box.style.cssText = "margin:0 auto 14px;max-width:420px;background:#fffbeb;border:2px dashed #f59e0b;border-radius:14px;padding:10px 14px;color:#92400e;font-weight:700;font-size:15px;";
+            const tips = [];
+            if (m.bestScore === null || m.bestScore < m.needed) tips.push("score " + m.needed + "% or higher on this Final Challenge");
+            if (m.missing.filter(l => l !== lessonId).length) tips.push("finish the " + m.missing.filter(l => l !== lessonId).length + " lesson(s) you haven't done yet");
+            box.innerHTML = "&#127891; To earn your Certificate of Mastery: " + tips.join(" and ") + "!";
+          }
+          back.parentNode.insertBefore(box, back);
+        }
+      }
 
       // Show newly unlocked badges (most lessons won't have any — that's the point!)
       const trophyHeading = document.getElementById("badgeGrid") ? document.getElementById("badgeGrid").previousElementSibling : null;

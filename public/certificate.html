@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Fredoka", "Nunito", sans-serif; background: linear-gradient(180deg,#e0f2fe,#fef3c7); min-height: 100vh; color: #0c4a6e; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 40px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+  .back { background: none; border: none; font-size: 28px; color: #64748b; cursor: pointer; }
+  .btn { border: none; border-radius: 16px; padding: 14px 22px; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; color: white; background: #22c55e; box-shadow: 0 4px 0 #16a34a; text-decoration: none; display: inline-block; }
+  .btn.gold { background: #f59e0b; box-shadow: 0 4px 0 #d97706; }
+  .btn.ghost { background: white; color: #475569; box-shadow: 0 4px 0 #e2e8f0; }
+  .panel { background: white; border-radius: 22px; padding: 22px; box-shadow: 0 6px 0 #e2e8f0; max-width: 560px; margin: 30px auto; text-align: center; }
+  .panel h1 { font-family: "Nunito", sans-serif; font-weight: 900; font-size: 26px; margin-bottom: 8px; }
+  .panel p { color: #475569; font-size: 17px; margin-bottom: 14px; line-height: 1.45; }
+  .panel input { width: 100%; font-size: 22px; padding: 12px; border: 3px solid #e2e8f0; border-radius: 14px; font-family: inherit; text-align: center; margin: 6px 0 4px; }
+  .small { font-size: 13px !important; color: #64748b !important; }
+  .list a { display: block; text-align: left; padding: 14px 16px; border: 3px solid #e2e8f0; border-radius: 16px; margin: 10px 0; color: #0c4a6e; text-decoration: none; font-weight: 700; }
+  .list a:hover { border-color: #f59e0b; }
+  .err { color: #dc2626; font-weight: 700; min-height: 20px; }
+
+  /* ---------- The certificate ---------- */
+  .cert { background: #fffdf7; aspect-ratio: 11 / 8.5; width: 100%; position: relative; border-radius: 6px; box-shadow: 0 10px 30px rgba(12,74,110,.18); padding: 3.2%; }
+  .cert .frame { position: absolute; inset: 2.2%; border: 3px solid #0c4a6e; border-radius: 4px; }
+  .cert .frame2 { position: absolute; inset: 3.2%; border: 1.5px solid #f59e0b; border-radius: 2px; }
+  .cert .inner { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5% 7% 4%; text-align: center; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 46px; height: 46px; border-radius: 10px; }
+  .brand span { font-family: "Nunito", sans-serif; font-weight: 900; font-size: 22px; color: #0c4a6e; }
+  .brand span b { color: #f59e0b; }
+  .ctitle { font-family: "Playfair Display", serif; font-weight: 700; font-size: clamp(22px, 4.4vw, 44px); letter-spacing: 2px; color: #0c4a6e; text-transform: uppercase; }
+  .presented { font-size: clamp(12px, 1.6vw, 17px); color: #475569; letter-spacing: 1px; }
+  .name { font-family: "Playfair Display", serif; font-style: italic; font-weight: 600; font-size: clamp(26px, 5.4vw, 56px); color: #0f172a; border-bottom: 2px solid #f59e0b; padding: 0 30px 4px; }
+  .desc { font-size: clamp(12px, 1.7vw, 18px); color: #334155; max-width: 85%; line-height: 1.45; }
+  .course { font-family: "Nunito", sans-serif; font-weight: 900; color: #0c4a6e; font-size: clamp(16px, 2.6vw, 28px); }
+  .row { display: flex; width: 100%; justify-content: space-between; align-items: flex-end; gap: 10px; }
+  .sig { text-align: center; min-width: 28%; }
+  .sig .line { border-top: 1.5px solid #0c4a6e; padding-top: 4px; font-size: clamp(10px, 1.2vw, 13px); color: #475569; }
+  .sig .val { font-weight: 700; font-size: clamp(12px, 1.5vw, 16px); color: #0f172a; margin-bottom: 4px; }
+  .seal { width: clamp(60px, 11vw, 110px); height: clamp(60px, 11vw, 110px); border-radius: 50%; background: radial-gradient(circle,#fde68a 0 55%,#f59e0b 56% 100%); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #92400e; font-size: clamp(9px, 1.2vw, 13px); text-align: center; line-height: 1.1; box-shadow: 0 0 0 4px #fffdf7, 0 0 0 6px #f59e0b; }
+  .verify { font-size: clamp(9px, 1.05vw, 12px); color: #64748b; }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 18px 0 6px; }
+
+  /* Narrow screens (phones, small windows): let the certificate grow taller instead of overflowing */
+  @media screen and (max-width: 860px) {
+    .cert { aspect-ratio: auto; padding: 18px; }
+    .cert .frame { inset: 8px; } .cert .frame2 { inset: 13px; }
+    .cert .inner { gap: 14px; padding: 26px 16px 18px; justify-content: flex-start; }
+    .ctitle { font-size: clamp(20px, 6vw, 34px); letter-spacing: 1px; }
+    .name { font-size: clamp(26px, 8vw, 44px); padding: 0 12px 4px; }
+    .desc { font-size: 15px; max-width: 100%; }
+    .course { font-size: 21px; }
+    .presented { font-size: 13px; }
+    .row { flex-wrap: wrap; justify-content: center; gap: 16px 24px; }
+    .row .seal { order: -1; width: 84px; height: 84px; font-size: 11px; margin: 0 calc((100% - 84px) / 2); }
+    .sig { min-width: 40%; }
+    .sig .val { font-size: 15px; } .sig .line { font-size: 12px; }
+    .verify { font-size: 11px; word-break: break-all; }
+    .brand img { width: 38px; height: 38px; } .brand span { font-size: 19px; }
+  }
+
+  @media print {
+    @page { size: letter landscape; margin: 0; }
+    body { background: white; }
+    .wrap { max-width: none; padding: 0; }
+    .noprint { display: none !important; }
+    /* Sizes are based on the certificate's own width (cqw), so it fits a landscape
+       page from a computer AND a portrait page from the iPhone app. */
+    .cert { box-shadow: none; border-radius: 0; width: 100%; height: auto; aspect-ratio: 11 / 8.5; container-type: inline-size; padding: 3%; }
+    .cert .inner { padding: 5% 7% 4%; }
+    .ctitle { font-size: 4.2cqw; } .name { font-size: 5.2cqw; } .desc { font-size: 1.7cqw; } .course { font-size: 2.6cqw; }
+    .presented { font-size: 1.6cqw; } .sig .val { font-size: 1.5cqw; } .sig .line { font-size: 1.2cqw; } .verify { font-size: 1.1cqw; }
+    .seal { width: 10cqw; height: 10cqw; font-size: 1.2cqw; }
+    .brand img { width: 4.5cqw; height: 4.5cqw; } .brand span { font-size: 2.1cqw; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top noprint">
+    <button class="back" onclick="history.length > 1 ? history.back() : (location.href='/')" aria-label="Back">&larr;</button>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script src="badges.js"></script>
+<script src="hearts.js"></script>
+<script src="sync.js"></script>
+<script>
+function aiiPrint() {
+  // Inside the iPhone/iPad app: ask the app to open the iOS print screen (AirPrint / Save as PDF)
+  try {
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.print) {
+      window.webkit.messageHandlers.print.postMessage("print");
+      return;
+    }
+  } catch (e) {}
+  window.print(); // normal browsers
+}
+const COURSES = {
+  "business-101": "Starting a Business 101",
+  "money-math": "Money Math",
+  "what-is-ai": "What is AI?",
+  "business-idea": "My First Business Idea",
+  "ai-pictures": "Making Pictures with AI",
+  "marketing-branding": "Marketing & Branding",
+  "business-plan": "Writing a Business Plan",
+  "pricing-strategy": "Pricing & Profit Strategy",
+  "ai-tools-workshop": "AI Tools Workshop",
+  "first-pitch": "Building Your First Pitch",
+  "startup-fundamentals": "Startup Fundamentals",
+  "prompt-engineering": "Prompt Engineering",
+  "financial-modeling": "Financial Modeling",
+  "build-mvps": "Building MVPs with AI",
+  "pitching-investors": "Pitching to Investors",
+  "market-research": "Market Research with AI"
+};
+const LEVEL_NAMES = { 1: "Beginner", 2: "Explorer", 3: "Builder", 4: "Pro", 5: "Master" };
+function levelOf(cid) {
+  const L = window.AII_LEVELS || {};
+  for (const n in L) if (L[n].includes(cid)) return Number(n);
+  return null;
+}
+function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function getUser() { try { return JSON.parse(localStorage.getItem("aii_user") || "null"); } catch (e) { return null; } }
+function saveUser(u) { localStorage.setItem("aii_user", JSON.stringify(u)); }
+function fmtDate(iso) { return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }); }
+function newId() {
+  const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no look-alike letters
+  const a = new Uint32Array(8); crypto.getRandomValues(a);
+  let s = ""; for (let i = 0; i < 8; i++) s += chars[a[i] % chars.length];
+  return "AII-" + s.slice(0, 4) + "-" + s.slice(4);
+}
+// What the PUBLIC verify page shows: first name + last initial only (privacy for kids)
+function publicName(full) {
+  const parts = full.trim().split(/\s+/);
+  if (parts.length < 2) return parts[0];
+  return parts[0] + " " + parts[parts.length - 1][0].toUpperCase() + ".";
+}
+function proAllowed() {
+  if (!window.AIIHearts) return false;
+  if (!window.AIIHearts.enabled()) return null; // Pro hasn't launched yet
+  return window.AIIHearts.isPro();
+}
+const app = document.getElementById("app");
+const courseId = new URLSearchParams(location.search).get("course");
+
+function panel(html) { app.innerHTML = '<div class="panel">' + html + '</div>'; }
+
+function render() {
+  const user = getUser();
+  if (!user) {
+    panel('<h1>Log in first</h1><p>Log in to see your certificates.</p><a class="btn" href="enroll.html">Log In</a>');
+    return;
+  }
+  const mastery = c => window.AII_courseMastery ? window.AII_courseMastery(user, c) : { mastered: false, missing: [], total: 0, bestScore: null, needed: 80 };
+  // A course shows up if it was mastered OR a certificate was already issued for it
+  const done = Object.keys(COURSES).filter(c => mastery(c).mastered || (user.certificates && user.certificates[c]));
+
+  // No course picked → list the kid's certificates
+  if (!courseId || !COURSES[courseId]) {
+    if (!done.length) { panel('<h1>&#127891; My Certificates</h1><p>Master a course to earn a <b>Certificate of Mastery</b>: finish <b>every lesson</b> and score <b>80% or higher</b> on its Final Challenge.</p><a class="btn" href="/">Keep Learning</a>'); return; }
+    panel('<h1>&#127891; My Certificates</h1><p>Pick a course to view or print its certificate.</p><div class="list">' +
+      done.map(c => '<a href="certificate.html?course=' + c + '">&#127891; ' + esc(COURSES[c]) + (user.certificates && user.certificates[c] ? ' <span class="small">(' + esc(user.certificates[c].id) + ')</span>' : '') + '</a>').join("") + '</div>');
+    return;
+  }
+
+  if (!done.includes(courseId)) {
+    const m = mastery(courseId);
+    const left = [];
+    if (m.missing.length) left.push('<li>Finish <b>' + m.missing.length + '</b> more lesson' + (m.missing.length === 1 ? '' : 's') + ' (' + (m.total - m.missing.length) + ' of ' + m.total + ' done)</li>');
+    if (m.bestScore === null || m.bestScore < m.needed) left.push('<li>Score <b>' + m.needed + '%+</b> on the Final Challenge' + (m.bestScore !== null ? ' (your best: ' + m.bestScore + '%)' : '') + '</li>');
+    panel('<h1>Almost there!</h1><p>To earn the <b>Certificate of Mastery</b> for <b>' + esc(COURSES[courseId]) + '</b>:</p><ul style="text-align:left;margin:0 auto 16px;max-width:380px;color:#475569;font-size:16px;line-height:1.7;">' + left.join("") + '</ul><a class="btn" href="course-' + courseId + '.html">Go to Course</a>');
+    return;
+  }
+
+  // Already issued → show it (anyone who earned it keeps it, even if Pro ends)
+  const existing = user.certificates && user.certificates[courseId];
+  if (existing) { showCert(existing); return; }
+
+  // New certificates are a Pro feature
+  const pro = proAllowed();
+  if (pro === null) { panel('<h1>&#127891; Certificates are coming soon!</h1><p>Certificates will be part of <b>AI Innovators Pro</b>. Great job finishing <b>' + esc(COURSES[courseId]) + '</b>!</p>'); return; }
+  if (!pro) { panel('<h1>&#127891; Get your certificate with Pro</h1><p>You finished <b>' + esc(COURSES[courseId]) + '</b>! Official, printable certificates are part of <b>AI Innovators Pro</b>.</p><a class="btn gold" href="pro.html?from=' + encodeURIComponent(location.pathname + location.search) + '">&#11088; See Pro</a>'); return; }
+
+  // Pro: ask for the name to print (only once — it can't be changed after)
+  panel('<h1>&#127891; Your Certificate</h1>' +
+    '<p>What name should go on your certificate for <b>' + esc(COURSES[courseId]) + '</b>?</p>' +
+    '<input id="nm" maxlength="40" value="' + esc(user.name && user.name !== "friend" ? user.name : "") + '" placeholder="First and last name">' +
+    '<p class="small">Check the spelling! The name can\'t be changed after you make the certificate.<br>The public check page only shows your first name and last initial.</p>' +
+    '<div class="err" id="err"></div><button class="btn gold" id="make">Make My Certificate</button>');
+  document.getElementById("make").onclick = async function () {
+    const name = document.getElementById("nm").value.trim().replace(/\s+/g, " ");
+    const err = document.getElementById("err");
+    if (name.length < 2) { err.textContent = "Please type your name."; return; }
+    this.disabled = true; this.textContent = "Making it...";
+    const comp = (user.courseCompletions || {})[courseId] || {};
+    const cert = {
+      id: newId(),
+      name: name,
+      courseId: courseId,
+      courseTitle: COURSES[courseId],
+      level: levelOf(courseId),
+      completedOn: comp.date || new Date().toISOString(),
+      score: typeof comp.score === "number" ? comp.score : null
+    };
+    try {
+      await window.aiiCreateCertificate({ id: cert.id, publicName: publicName(name), courseId: cert.courseId, courseTitle: cert.courseTitle, level: cert.level, completedOn: cert.completedOn, score: cert.score });
+      const u = getUser(); u.certificates = u.certificates || {}; u.certificates[courseId] = cert; saveUser(u);
+      showCert(cert);
+    } catch (e) {
+      err.textContent = "Couldn't make it: " + (e.message || e) + " Try again.";
+      this.disabled = false; this.textContent = "Make My Certificate";
+    }
+  };
+}
+
+function showCert(c) {
+  const verifyUrl = location.origin + "/verify.html?id=" + c.id;
+  const lvl = c.level ? "Level " + c.level + " \u00B7 " + LEVEL_NAMES[c.level] : "";
+  app.innerHTML =
+    '<div class="actions noprint"><button class="btn gold" onclick="aiiPrint()">&#128424; Print or Save as PDF</button>' +
+    '<a class="btn ghost" href="certificate.html">All My Certificates</a></div>' +
+    '<div class="cert"><div class="frame"></div><div class="frame2"></div><div class="inner">' +
+      '<div class="brand"><img src="app-icon-1024.png" alt=""><span>AI <b>Innovators</b></span></div>' +
+      '<div class="ctitle">Certificate of Mastery</div>' +
+      '<div class="presented">THIS CERTIFIES THAT</div>' +
+      '<div class="name">' + esc(c.name) + '</div>' +
+      '<div class="desc">has completed every lesson and demonstrated mastery of the course<br><span class="course">' + esc(c.courseTitle) + '</span>' +
+        (lvl ? '<br>' + esc(lvl) : '') + (c.score != null ? ' \u00B7 Final challenge score: ' + c.score + '%' : '') + '<br><span style="font-size:.85em;color:#64748b;">Mastery = all lessons completed and 80%+ on the final challenge</span>' + '</div>' +
+      '<div class="row">' +
+        '<div class="sig"><div class="val">' + esc(fmtDate(c.completedOn)) + '</div><div class="line">Date Completed</div></div>' +
+        '<div class="seal">AI<br>INNOVATORS<br>&#9733;</div>' +
+        '<div class="sig"><div class="val">' + esc(c.id) + '</div><div class="line">Certificate ID</div></div>' +
+      '</div>' +
+      '<div class="verify">Check that this certificate is real at ' + esc(verifyUrl) + '</div>' +
+    '</div></div>' +
+    '<p class="small noprint" style="text-align:center;margin-top:14px;">Tip: in the print window, choose <b>Landscape</b> and turn on <b>Background graphics</b> for the best look.</p>';
+}
+render();
+</script>
+</body>
+</html>

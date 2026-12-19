@@ -892,6 +892,7 @@
 </style>
 <!-- Sound effects module -->
 <script src="hearts.js"></script>
+<script src="worksheet.js"></script>
 <script src="sound.js" defer></script>
 <script src="badges.js" defer></script>
 <script src="sync.js" defer></script>
@@ -933,7 +934,7 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title">Starting a Business 101</h1>
     <p class="welcome-subtitle">Hi! I'm <b style="color:#0ea5e9;">Nova</b>. Today we'll blast off and learn how businesses work!</p>
-    <button class="btn go" onclick="startLesson()">Let's Go!</button>
+    <button class="btn go" id="startBtnCustom" onclick="startLesson()">Let's Go!</button>
   </div>
 
   <!-- ============ DYNAMIC LESSON SCREEN ============ -->
@@ -2165,6 +2166,14 @@ function bigConfetti() {
 
 // ============ INIT ============
 setMascot("welcomeMascot", "happy");
+</script>
+<script>
+// Printable worksheet button (Pro)
+window.addEventListener("load", function () {
+  if (window.AIIWorksheet && typeof STEPS !== "undefined")
+    window.AIIWorksheet.addButton(document.getElementById("startBtnCustom"), "wsBtnStart",
+      { steps: STEPS, title: 'Starting a Business 101', tag: 'LESSON 1 · GRADES K-5', lessonId: "business-101-1-1" });
+});
 </script>
 </body>
 </html>

@@ -18,7 +18,19 @@
       if (LIVE_ENABLED) return true;
       const h = location.hostname;
       if (h === "localhost" || h === "127.0.0.1") return true;
-      return localStorage.getItem("aii_hearts_beta") === "1";
+      if (localStorage.getItem("aii_hearts_beta") === "1") return true;
+      // Accounts given Pro in Firebase (like the test account) get Pro features
+      // early, so we can test on real phones before Pro launches for everyone.
+      return serverPro();
+    } catch (e) { return false; }
+  }
+  function serverPro() {
+    try {
+      const info = JSON.parse(localStorage.getItem("aii_pro") || "null");
+      const user = JSON.parse(localStorage.getItem("aii_user") || "null");
+      if (!info || !info.pro || !user || info.uid !== user.firebaseUid) return false;
+      if (info.expiresAt && info.expiresAt < Date.now()) return false;
+      return true;
     } catch (e) { return false; }
   }
 
@@ -40,11 +52,7 @@
   function isPro() {
     try {
       if (isLocalhost() && localStorage.getItem("aii_test_pro") === "1") return true;
-      const info = JSON.parse(localStorage.getItem("aii_pro") || "null");
-      const user = getUser();
-      if (!info || !info.pro || !user || info.uid !== user.firebaseUid) return false;
-      if (info.expiresAt && info.expiresAt < Date.now()) return false;
-      return true;
+      return serverPro();
     } catch (e) { return false; }
   }
   function setTestPro(on) {
