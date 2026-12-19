@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Innovators Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Fredoka", "Nunito", sans-serif; background: linear-gradient(180deg,#e0f2fe 0%,#fef3c7 100%); min-height: 100vh; color: #0c4a6e; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 20px 18px 40px; }
+  .back { background: none; border: none; font-size: 28px; color: #64748b; cursor: pointer; }
+  .hero { text-align: center; margin: 6px 0 18px; }
+  .crown { font-size: 56px; }
+  h1 { font-family: "Nunito", sans-serif; font-weight: 900; font-size: 32px; margin-top: 4px; }
+  h1 span { color: #f59e0b; }
+  .sub { color: #475569; font-size: 17px; margin-top: 6px; }
+  .card { background: white; border-radius: 22px; padding: 18px; box-shadow: 0 6px 0 #e2e8f0; margin-bottom: 16px; }
+  .feat { display: flex; gap: 12px; align-items: center; padding: 10px 2px; font-size: 17px; font-weight: 600; }
+  .feat + .feat { border-top: 2px dashed #f1f5f9; }
+  .ico { font-size: 26px; width: 34px; text-align: center; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .plan { background: white; border: 3px solid #e2e8f0; border-radius: 20px; padding: 14px 10px; text-align: center; cursor: pointer; position: relative; }
+  .plan.sel { border-color: #f59e0b; background: #fffbeb; }
+  .plan .name { font-weight: 700; color: #64748b; }
+  .plan .price { font-family: "Nunito", sans-serif; font-size: 28px; font-weight: 900; }
+  .plan .per { color: #64748b; font-size: 14px; }
+  .tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #22c55e; color: white; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+  .btn { display: block; width: 100%; border: none; border-radius: 18px; padding: 16px; font-family: inherit; font-size: 19px; font-weight: 800; cursor: pointer; color: white; background: #f59e0b; box-shadow: 0 5px 0 #d97706; text-transform: uppercase; letter-spacing: 1px; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #d97706; }
+  .btn.ghost { background: white; color: #475569; box-shadow: 0 4px 0 #e2e8f0; }
+  .note { text-align: center; color: #64748b; font-size: 14px; margin-top: 10px; }
+  .status { text-align: center; font-weight: 700; margin-bottom: 14px; }
+  .overlay { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; padding: 18px; }
+  .overlay.show { display: flex; }
+  .modal { background: white; border-radius: 24px; padding: 22px; max-width: 380px; width: 100%; text-align: center; }
+  .modal h2 { font-family: "Nunito", sans-serif; font-weight: 900; margin-bottom: 6px; }
+  .modal input { width: 100%; font-size: 24px; text-align: center; padding: 10px; border: 3px solid #e2e8f0; border-radius: 14px; margin: 12px 0; font-family: inherit; }
+  .err { color: #dc2626; font-weight: 700; min-height: 20px; }
+  .test { margin-top: 26px; border: 3px dashed #94a3b8; border-radius: 18px; padding: 14px; background: #f8fafc; display: none; }
+  .test h3 { font-size: 15px; color: #475569; margin-bottom: 8px; }
+  .test button { margin: 4px; padding: 8px 12px; border-radius: 10px; border: 2px solid #cbd5e1; background: white; font-family: inherit; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <button class="back" id="backBtn" aria-label="Back">&larr;</button>
+  <div class="hero">
+    <div class="crown">&#128081;</div>
+    <h1>AI Innovators <span>Pro</span></h1>
+    <p class="sub">Learn without limits!</p>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <div class="card">
+    <div class="feat"><div class="ico">&#10084;&#65039;</div>Unlimited hearts, never stop learning</div>
+    <div class="feat"><div class="ico">&#128218;</div>Every new course, as soon as it comes out</div>
+    <div class="feat"><div class="ico">&#128221;</div>Printable worksheets for every lesson</div>
+    <div class="feat"><div class="ico">&#127891;</div>Certificates when you finish a course</div>
+    <div class="feat"><div class="ico">&#128200;</div>Weekly progress report for parents</div>
+    <div class="feat"><div class="ico">&#11088;</div>Special Pro badges and a Pro profile look</div>
+  </div>
+
+  <div class="plans">
+    <div class="plan" data-plan="monthly"><div class="name">Monthly</div><div class="price">$4.99</div><div class="per">per month</div></div>
+    <div class="plan sel" data-plan="yearly"><div class="tag">SAVE 33%</div><div class="name">Yearly</div><div class="price">$39.99</div><div class="per">per year</div></div>
+  </div>
+
+  <button class="btn" id="askParentBtn">Ask a Grown-Up</button>
+  <p class="note">7-day free trial. Cancel anytime.<br>A parent or guardian needs to subscribe.</p>
+
+  <div class="test" id="testBox">
+    <h3>TEST MODE (only shows on your computer)</h3>
+    <div id="testStatus" style="font-weight:800;font-size:17px;margin:6px 4px 10px;color:#0c4a6e;"></div>
+    <div style="margin:0 4px 10px;font-size:14px;color:#475569;">Cloud save: <b id="syncStatus">(checking...)</b>
+      <button onclick="saveNow()" style="margin-left:4px;">Save to cloud now</button></div>
+    <div style="margin:0 4px 10px;font-size:14px;color:#475569;">Your account ID (User UID):<br>
+      <code id="myUid" style="font-size:14px;background:#e2e8f0;padding:3px 6px;border-radius:6px;word-break:break-all;"></code>
+      <button onclick="copyUid()" style="margin-left:4px;">Copy</button></div>
+    <button onclick="tPro(true)">Turn Pro ON</button>
+    <button onclick="tPro(false)">Turn Pro OFF</button>
+    <button onclick="tHearts(0)">Set hearts to 0</button>
+    <button onclick="tHearts(1)">Set hearts to 1</button>
+    <button onclick="tHearts(5)">Refill to 5</button>
+  </div>
+</div>
+
+<!-- Parent gate: a grown-up question so kids can't buy by accident -->
+<div class="overlay" id="gate">
+  <div class="modal">
+    <h2>Grown-ups only</h2>
+    <p id="gateQ" style="font-size:18px;"></p>
+    <input id="gateA" type="number" inputmode="numeric" placeholder="?">
+    <div class="err" id="gateErr"></div>
+    <button class="btn" id="gateGo" style="margin-top:6px;">Continue</button>
+    <button class="btn ghost" id="gateCancel" style="margin-top:10px;">Cancel</button>
+  </div>
+</div>
+
+<div class="overlay" id="soon">
+  <div class="modal">
+    <h2>Coming soon!</h2>
+    <p style="font-size:17px;color:#475569;">Payments aren't turned on yet. Pro will be ready very soon.</p>
+    <button class="btn" style="margin-top:16px;" onclick="document.getElementById('soon').classList.remove('show')">OK</button>
+  </div>
+</div>
+
+<script src="hearts.js"></script>
+<script src="sync.js"></script>
+<script>
+  let plan = "yearly";
+  document.querySelectorAll(".plan").forEach(p => p.onclick = () => {
+    document.querySelectorAll(".plan").forEach(x => x.classList.remove("sel"));
+    p.classList.add("sel"); plan = p.dataset.plan;
+  });
+
+  const params = new URLSearchParams(location.search);
+  document.getElementById("backBtn").onclick = () => {
+    const from = params.get("from");
+    if (from && from.startsWith("/")) location.href = from; else history.length > 1 ? history.back() : (location.href = "/");
+  };
+
+  function renderStatus() {
+    const el = document.getElementById("status");
+    if (!window.AIIHearts || !AIIHearts.enabled()) { el.textContent = ""; return; }
+    const st = AIIHearts.get();
+    if (st.pro) { el.textContent = "You're Pro! Unlimited hearts ∞"; return; }
+    el.textContent = "Your hearts: " + st.count + " / " + st.max +
+      (st.msUntilNext ? "  (next one in " + AIIHearts.formatWait(st.msUntilNext) + ")" : "");
+  }
+  renderStatus();
+  window.addEventListener("aii-pro-changed", renderStatus);
+
+  // Parent gate: two-digit times one-digit, hard for little kids, easy for adults
+  let answer = 0;
+  function newQuestion() {
+    const a = 11 + Math.floor(Math.random() * 9), b = 3 + Math.floor(Math.random() * 6);
+    answer = a * b;
+    document.getElementById("gateQ").textContent = "What is " + a + " × " + b + "?";
+    document.getElementById("gateA").value = "";
+    document.getElementById("gateErr").textContent = "";
+  }
+  document.getElementById("askParentBtn").onclick = () => { newQuestion(); document.getElementById("gate").classList.add("show"); document.getElementById("gateA").focus(); };
+  document.getElementById("gateCancel").onclick = () => document.getElementById("gate").classList.remove("show");
+  document.getElementById("gateGo").onclick = () => {
+    if (Number(document.getElementById("gateA").value) !== answer) {
+      newQuestion();
+      document.getElementById("gateErr").textContent = "Not quite. Please ask a grown-up!";
+      return;
+    }
+    document.getElementById("gate").classList.remove("show");
+    // Next step: send the parent to Stripe checkout (website) or Apple (app)
+    document.getElementById("soon").classList.add("show");
+  };
+
+  // Test controls: only on localhost
+  const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+  if (isLocal && window.AIIHearts) document.getElementById("testBox").style.display = "block";
+  function showTest(msg) {
+    renderStatus();
+    const st = AIIHearts.get();
+    document.getElementById("testStatus").textContent = "\u2705 " + msg + "  \u2192  Now: " + (st.pro ? "Pro ON, hearts \u221E" : "Pro OFF, hearts " + st.count + " / " + st.max);
+  }
+  function tPro(on) { AIIHearts.setTestPro(on); showTest(on ? "Pro turned ON" : "Pro turned OFF"); }
+  function tHearts(n) {
+    if (!localStorage.getItem("aii_user")) { document.getElementById("testStatus").textContent = "Sign in first, then try again."; return; }
+    AIIHearts._setForTest(n); showTest("Hearts set to " + n);
+  }
+  if (isLocal && window.AIIHearts) showTest("Ready");
+  try {
+    const u = JSON.parse(localStorage.getItem("aii_user") || "null");
+    document.getElementById("myUid").textContent = (u && u.firebaseUid) || "(not signed in with an account)";
+  } catch (e) {}
+  function showSync() {
+    try {
+      const st = JSON.parse(localStorage.getItem("aii_sync_status") || "null");
+      document.getElementById("syncStatus").textContent = st ? ((st.ok ? "\u2705 " : "\u274C ") + st.msg + " (" + new Date(st.at).toLocaleTimeString() + ")") : "nothing saved yet";
+    } catch (e) {}
+  }
+  function saveNow() {
+    document.getElementById("syncStatus").textContent = "saving...";
+    if (window.aiiSyncPush) window.aiiSyncPush();
+    setTimeout(showSync, 3000);
+  }
+  showSync();
+  function copyUid() {
+    const t = document.getElementById("myUid").textContent;
+    try { navigator.clipboard.writeText(t); } catch (e) {}
+    const r = document.createRange(); r.selectNodeContents(document.getElementById("myUid"));
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  }
+</script>
+</body>
+</html>

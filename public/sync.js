@@ -25,13 +25,18 @@
   function init() {
     if (initPromise) return initPromise;
     initPromise = (async () => {
-      const [{ initializeApp, getApps, getApp }, firestoreMod] = await Promise.all([
+      const [{ initializeApp, getApps, getApp }, firestoreMod, authMod] = await Promise.all([
         import("https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js"),
-        import("https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js")
+        import("https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js"),
+        import("https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js")
       ]);
       const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
       const db = firestoreMod.getFirestore(app);
-      firestoreApi = { db, ...firestoreMod };
+      // Sign-in status, so the database knows WHO is saving (needed for
+      // the safety rules that stop kids from reading/changing other accounts)
+      const auth = authMod.getAuth(app);
+      try { await auth.authStateReady(); } catch (e) {}
+      firestoreApi = { db, auth, ...firestoreMod };
       return firestoreApi;
     })();
     return initPromise;
@@ -43,18 +48,27 @@
 
   // Push the current user object to the cloud (debounced — waits for a
   // quiet moment so rapid saves don't spam Firestore with writes).
+  function setStatus(info) {
+    try { localStorage.setItem("aii_sync_status", JSON.stringify({ ...info, at: Date.now() })); } catch (e) {}
+  }
   window.aiiSyncPush = function () {
     const user = getLocalUser();
-    if (!user || !user.firebaseUid) return; // only Google-signed-in kids sync
+    if (!user || !user.firebaseUid) { setStatus({ ok: false, msg: "This account isn't a cloud account (no Firebase ID)" }); return; }
     clearTimeout(pushTimer);
     pushTimer = setTimeout(async () => {
       try {
-        const { db, doc, setDoc, serverTimestamp } = await init();
+        const { db, auth, doc, setDoc, serverTimestamp } = await init();
+        if (!auth.currentUser) { setStatus({ ok: false, msg: "Not signed in to Firebase on this page. Log out and log in again." }); return; }
+        if (auth.currentUser.uid !== user.firebaseUid) { setStatus({ ok: false, msg: "Signed-in account doesn't match saved progress. Log out and log in again." }); return; }
+        const clean = { ...user };
+        delete clean.pro; delete clean.isPro; // Pro lives in "entitlements", never here
         await setDoc(doc(db, "users", user.firebaseUid), {
-          ...user,
+          ...clean,
           updatedAt: serverTimestamp()
         });
+        setStatus({ ok: true, msg: "Saved to the cloud" });
       } catch (e) {
+        setStatus({ ok: false, msg: (e && (e.code || e.message)) || String(e) });
         console.warn("[sync] push failed:", e);
       }
     }, 800);
@@ -74,6 +88,31 @@
     }
   };
 
+  // ---- PRO STATUS ----
+  // Pro lives in a separate database spot: entitlements/{uid}.
+  // Kids can READ their own, but only the server (after a parent pays)
+  // can WRITE it. We keep a copy in localStorage "aii_pro" so pages
+  // load fast and it still works offline.
+  window.aiiRefreshPro = async function () {
+    const user = getLocalUser();
+    if (!user || !user.firebaseUid) { try { localStorage.removeItem("aii_pro"); } catch (e) {} return null; }
+    try {
+      const { db, doc, getDoc } = await init();
+      const snap = await getDoc(doc(db, "entitlements", user.firebaseUid));
+      const d = snap.exists() ? snap.data() : {};
+      const exp = d.expiresAt && d.expiresAt.toMillis ? d.expiresAt.toMillis() : (d.expiresAt || null);
+      const info = { pro: d.pro === true, plan: d.plan || null, source: d.source || null, expiresAt: exp, uid: user.firebaseUid, checkedAt: Date.now() };
+      localStorage.setItem("aii_pro", JSON.stringify(info));
+      window.dispatchEvent(new CustomEvent("aii-pro-changed", { detail: info }));
+      return info;
+    } catch (e) {
+      console.warn("[sync] pro check failed:", e);
+      return null;
+    }
+  };
+  // Check once on every page load (quietly, in the background)
+  setTimeout(function () { window.aiiRefreshPro(); }, 300);
+
   // Keep the local multi-account directory (used by quick email/password
   // login on enroll.html) up to date with live progress, not just a
   // snapshot from signup — otherwise logging back in would roll a kid's
@@ -89,7 +128,10 @@
 
   // Auto-push whenever aii_user changes, from ANY page, without needing
   // every file that saves progress to remember to call sync itself.
-  if (!localStorage.__aiiSyncPatched) {
+  // NOTE: the "already patched" flag must live on THIS page (window), not in
+  // localStorage. It used to be saved in localStorage, which stuck forever
+  // after the first page, so later pages never auto-saved to the cloud.
+  if (!window.__aiiSyncPatched) {
     const realSetItem = localStorage.setItem.bind(localStorage);
     localStorage.setItem = function (key, value) {
       realSetItem(key, value);
@@ -98,6 +140,7 @@
         try { mirrorToLocalAccounts(JSON.parse(value)); } catch (e) {}
       }
     };
-    try { localStorage.__aiiSyncPatched = "1"; } catch (e) {}
+    window.__aiiSyncPatched = true;
+    try { localStorage.removeItem("__aiiSyncPatched"); } catch (e) {}
   }
 })();

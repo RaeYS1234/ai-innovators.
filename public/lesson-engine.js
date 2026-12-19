@@ -1,6 +1,15 @@
 // ============ AI INNOVATORS — Shared Lesson Engine ============
 // Each lesson HTML file calls runLesson(config) to set everything up.
 
+// Auto-load the hearts/Pro module (5 hearts that carry across lessons)
+(function() {
+  if (!window.AIIHearts && !document.querySelector('script[src*="hearts.js"]')) {
+    var s = document.createElement("script");
+    s.src = "hearts.js";
+    document.head.appendChild(s);
+  }
+})();
+
 // Auto-load the sound module so every lesson gets cute sound effects
 (function() {
   if (!window.AIISound && !document.querySelector('script[src*="sound.js"]')) {
@@ -213,6 +222,58 @@
     let mathAnswer = null;
 
     const STEPS = config.steps || [];
+
+    // ---- Hearts that carry across lessons (only when hearts.js is on) ----
+    // practiceMode = replaying a lesson you already finished while out of hearts:
+    // mistakes don't cost hearts, and a perfect run earns one back.
+    let practiceMode = false;
+    function H() { return (window.AIIHearts && window.AIIHearts.enabled()) ? window.AIIHearts : null; }
+    function alreadyCompleted() {
+      try { const u = JSON.parse(localStorage.getItem("aii_user")) || {}; return (u.completedLessons || []).includes(config.lessonId); } catch (e) { return false; }
+    }
+    function outOfHearts() {
+      const h = H();
+      if (!h) return hearts <= 0;
+      if (h.isPro()) return false;
+      if (practiceMode) return hearts <= 0;
+      return h.get().count <= 0;
+    }
+    function showOutOfHearts() {
+      const h = H();
+      setMascot("gameoverMascot", "sad");
+      showScreen("gameover");
+      document.getElementById("topbar").style.display = "none";
+      if (!h || practiceMode) return; // old-style screen with "Try Again"
+      const st = h.get();
+      const scr = document.getElementById("screen-gameover");
+      let box = document.getElementById("heartsOutBox");
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "heartsOutBox";
+        box.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px;";
+        scr.appendChild(box);
+      }
+      Array.from(scr.children).forEach(el => { if (el !== box && el.id !== "gameoverMascot") el.style.display = "none"; });
+      const canPractice = alreadyCompleted();
+      box.innerHTML = `
+        <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+        <p class="complete-subtitle">Your next heart comes back in <b>${h.formatWait(st.msUntilNext)}</b>.<br>
+        Tip: finish any lesson with zero mistakes to earn a heart back!</p>
+        <button class="btn go" id="goProBtn" style="background:#f59e0b;box-shadow:0 4px 0 #d97706;">&#11088; Get Unlimited Hearts</button>
+        ${canPractice ? '<button class="btn" id="practiceBtn">Practice This Lesson</button>' : ''}
+        <button class="btn ghost" id="outBackBtn">Back to Course</button>`;
+      document.getElementById("goProBtn").onclick = function () {
+        window.location.href = "pro.html?from=" + encodeURIComponent(window.location.pathname);
+      };
+      document.getElementById("outBackBtn").onclick = goToCourse;
+      if (canPractice) document.getElementById("practiceBtn").onclick = function () { practiceMode = true; resetGameoverScreen(); startLesson(); };
+    }
+    function resetGameoverScreen() {
+      const scr = document.getElementById("screen-gameover");
+      const box = document.getElementById("heartsOutBox");
+      if (box) box.remove();
+      Array.from(scr.children).forEach(el => { el.style.display = ""; });
+    }
     const lessonId = config.lessonId;
     const courseUrl = config.courseUrl || "course-business-101.html";
 
@@ -241,6 +302,12 @@
         window.location.href = "enroll.html";
         return;
       }
+      const h = H();
+      if (h && !h.isPro() && !practiceMode && h.get().count <= 0) {
+        if (alreadyCompleted()) practiceMode = true; // let them practice to earn hearts back
+        else { showOutOfHearts(); return; }
+      }
+      resetGameoverScreen();
       document.getElementById("topbar").style.display = "flex";
       ensureMuteButton();
       showScreen("lesson");
@@ -255,7 +322,12 @@
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById("screen-" + name).classList.add("active");
     }
-    function updateHearts() { document.getElementById("heartsCount").textContent = hearts; }
+    function updateHearts() {
+      const h = H();
+      let text = hearts;
+      if (h) text = h.isPro() ? "\u221E" : (practiceMode ? "Practice" : h.get().count);
+      document.getElementById("heartsCount").textContent = text;
+    }
     function updateProgress() { document.getElementById("progressFill").style.width = (currentStep / STEPS.length) * 100 + "%"; }
 
     function renderStep() {
@@ -365,7 +437,7 @@
     window._lessonNext = function() {
       document.getElementById("feedback").classList.remove("show");
       window._novaHide();
-      if (hearts <= 0) { setMascot("gameoverMascot", "sad"); showScreen("gameover"); return; }
+      if (outOfHearts()) { showOutOfHearts(); return; }
       currentStep++;
       setTimeout(renderStep, 200);
     };
@@ -575,7 +647,10 @@
         // Nova drops in to cheer every 2 correct answers
         if (correct % 2 === 0) setTimeout(showNovaPopup, 1400);
       } else {
-        hearts--; updateHearts(); document.querySelector(".mascot")?.classList.add("shake");
+        hearts--;
+        const h = H();
+        if (h && !h.isPro() && !practiceMode) h.lose();
+        updateHearts(); document.querySelector(".mascot")?.classList.add("shake");
         if (window.AIISound) { window.AIISound.wrong(); window.AIISound.heartLost(); }
       }
     }
@@ -591,6 +666,16 @@
       animateCount(document.getElementById("finalXP"), 0, xp, 1200);
       document.getElementById("finalScore").textContent = score + "%";
       document.getElementById("finalHearts").textContent = hearts;
+      {
+        const h = H();
+        if (h) {
+          // Zero mistakes = earn a heart back (free kids only)
+          if (!h.isPro() && hearts === 3) h.gain(1);
+          const st = h.get();
+          document.getElementById("finalHearts").textContent = st.pro ? "\u221E" : st.count;
+          practiceMode = false;
+        }
+      }
 
       // Triumphant sound — perfect gets a fancier one
       if (window.AIISound) {

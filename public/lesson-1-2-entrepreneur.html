@@ -184,6 +184,7 @@
   .mute-btn.muted { color: #94a3b8; border-color: #e2e8f0; }
 </style>
 <!-- Sound effects module -->
+<script src="hearts.js"></script>
 <script src="sound.js" defer></script>
 <script src="badges.js" defer></script>
 <script src="sync.js" defer></script>
@@ -534,6 +535,8 @@ function startLesson() {
     window.location.href = "enroll.html";
     return;
   }
+  if (HH() && !HH().beforeStart()) { heartsOut(); return; }
+  if (HH()) HH().reset();
   document.getElementById("topbar").style.display = "flex";
   renderMuteIcon();
   showScreen("lesson");
@@ -548,7 +551,18 @@ function restartLesson() { startLesson(); }
 function goToCourse() { window.location.href = "course-business-101.html"; }
 function confirmExit() { if (confirm("Leave the lesson? Your progress will be lost.")) goToCourse(); }
 function showScreen(name) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("active")); document.getElementById("screen-" + name).classList.add("active"); }
-function updateHearts() { document.getElementById("heartsCount").textContent = hearts; }
+function HH() {
+  if (!window.AIIHearts) return null;
+  if (!window._hh) window._hh = window.AIIHearts.lessonHelper("business-101-1-2", goToCourse);
+  return window._hh;
+}
+function heartsOut() {
+  setMascot("gameoverMascot", "sad");
+  showScreen("gameover");
+  const h = HH();
+  if (h && h.showOut(startLesson)) document.getElementById("topbar").style.display = "none";
+}
+function updateHearts() { const h = HH(); document.getElementById("heartsCount").textContent = h ? h.label(hearts) : hearts; }
 function updateProgress() { document.getElementById("progressFill").style.width = (currentStep / STEPS.length) * 100 + "%"; }
 
 function renderStep() {
@@ -891,7 +905,7 @@ function showFeedback(isCorrect, msg) {
     }
   }
   else {
-    hearts--; updateHearts(); document.querySelector(".mascot")?.classList.add("shake");
+    hearts--; if (HH()) HH().wrong(); updateHearts(); document.querySelector(".mascot")?.classList.add("shake");
     if (window.AIISound) { window.AIISound.wrong(); window.AIISound.heartLost(); }
   }
 }
@@ -914,7 +928,7 @@ function toggleMuteBtn() {
 
 function nextStep() {
   document.getElementById("feedback").classList.remove("show");
-  if (hearts <= 0) { setMascot("gameoverMascot", "sad"); showScreen("gameover"); return; }
+  if (HH() ? HH().isOut(hearts) : hearts <= 0) { heartsOut(); return; }
   currentStep++;
   setTimeout(renderStep, 200);
 }
@@ -928,7 +942,7 @@ function finishLesson() {
   const isPerfect = score === 100 && hearts === 3;
   document.getElementById("finalXP").textContent = xp;
   document.getElementById("finalScore").textContent = score + "%";
-  document.getElementById("finalHearts").textContent = hearts;
+  document.getElementById("finalHearts").textContent = HH() ? HH().finish(hearts) : hearts;
   if (window.AIISound) setTimeout(() => isPerfect ? window.AIISound.perfect() : window.AIISound.complete(), 200);
 
   // Save progress to user account
