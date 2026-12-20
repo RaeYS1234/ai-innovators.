@@ -78,7 +78,7 @@
     const field = s.multiline
       ? `<textarea class="ps-input" id="psIn" maxlength="${max}" placeholder="${esc(s.placeholder || "")}">${esc(saved)}</textarea>`
       : `<input class="ps-input" id="psIn" maxlength="${max}" placeholder="${esc(s.placeholder || "")}" value="${esc(saved)}" autocomplete="off">`;
-    c.innerHTML = `<div class="ps-card"><div class="ps-badge">&#127978; MY STORE BUILDER</div>
+    c.innerHTML = `<div class="ps-card"><div style="margin-bottom:4px"><img src="icons/online-store.svg" alt="" width="54" height="54"></div><div class="ps-badge">MY STORE BUILDER</div>
       <div class="ps-q">${s.question}</div>${s.hint ? `<div class="ps-hint">${s.hint}</div>` : ""}
       ${chipHtml ? `<div class="ps-chips">${chipHtml}</div>${s.choicesOnly ? "" : `<div class="ps-hint" style="margin:0 0 6px;">...or type your own:</div>`}` : ""}
       ${s.choicesOnly ? `<input type="hidden" id="psIn" value="${esc(saved)}">` : field}

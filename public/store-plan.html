@@ -48,7 +48,7 @@
 </style>
 </head>
 <body>
-<nav><a href="course-online-store.html">&larr; Course</a><span style="font-weight:900;">&#128081; Pro</span></nav>
+<nav><a href="course-online-store.html">&larr; Course</a><span style="font-weight:900;"><img src="icons/pro-crown.svg" alt="" width="20" height="20" style="vertical-align:-4px;"> Pro</span></nav>
 <div id="app"></div>
 <script src="hearts.js"></script>
 <script src="badges.js"></script>
@@ -62,7 +62,7 @@
   const H = window.AIIHearts;
   if (!user) { app.innerHTML = '<div class="center"><h1>Log in first</h1><a class="btn" href="enroll.html">Log In</a></div>'; return; }
   if (!H || !H.enabled()) { app.innerHTML = '<div class="center"><div style="font-size:60px">&#128081;</div><h1>Coming soon with Pro!</h1></div>'; return; }
-  if (!H.isPro()) { app.innerHTML = '<div class="center"><div style="font-size:60px">&#127978;</div><h1>My Store Launch Plan</h1><p>Build a real plan for your own online store in the Pro course "Start an Online Store".</p><a class="btn gold" href="pro.html?from=/store-plan.html">&#11088; See Pro</a></div>'; return; }
+  if (!H.isPro()) { app.innerHTML = '<div class="center"><img src="icons/online-store.svg" alt="" width="90" height="90"><h1>My Store Launch Plan</h1><p>Build a real plan for your own online store in the Pro course "Start an Online Store".</p><a class="btn gold" href="pro.html?from=/store-plan.html">&#11088; See Pro</a></div>'; return; }
   const s = user.myStore || {};
   const need = (lesson, file) => '<span class="empty">Not decided yet. <a href="' + file + '">Do "' + lesson + '"</a></span>';
   const val = (k, lesson, file) => (s[k] !== undefined && s[k] !== "") ? '<p>' + esc(s[k]) + '</p>' : need(lesson, file);
@@ -74,7 +74,7 @@
   } else money = need("Pricing with Shipping & Fees", "lesson-os-2-3-pricing-shipping-fees.html");
   const owner = user.name && user.name !== "friend" ? esc(user.name.split(" ")[0]) : "";
   app.innerHTML = '<div class="actions"><button class="btn" onclick="window.aiiPrint ? window.aiiPrint() : window.print()">&#128424; Print My Plan</button><a class="btn gold" href="course-online-store.html">Keep Building</a></div>' +
-    '<div class="poster"><div class="ribbon">&#127978; MY STORE LAUNCH PLAN</div>' +
+    '<div class="poster"><div style="text-align:center"><img src="icons/online-store.svg" alt="" width="76" height="76"></div><div class="ribbon">MY STORE LAUNCH PLAN</div>' +
     '<div class="sname">' + (s.storeName ? esc(s.storeName) : "My Store") + '</div>' +
     '<div class="owner">' + (owner ? "Founder: " + owner + " &middot; " : "") + (s.partner ? "Grown-up partner: " + esc(s.partner) : "Built with AI Innovators") + '</div>' +
     '<div class="grid">' +
