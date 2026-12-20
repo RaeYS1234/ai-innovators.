@@ -118,7 +118,8 @@ const COURSES = {
   "financial-modeling": "Financial Modeling",
   "build-mvps": "Building MVPs with AI",
   "pitching-investors": "Pitching to Investors",
-  "market-research": "Market Research with AI"
+  "market-research": "Market Research with AI",
+  "online-store": "Start an Online Store"
 };
 const LEVEL_NAMES = { 1: "Beginner", 2: "Explorer", 3: "Builder", 4: "Pro", 5: "Master" };
 function levelOf(cid) {
@@ -222,7 +223,7 @@ function render() {
 
 function showCert(c) {
   const verifyUrl = location.origin + "/verify.html?id=" + c.id;
-  const lvl = c.level ? "Level " + c.level + " \u00B7 " + LEVEL_NAMES[c.level] : "";
+  const lvl = c.level ? "Level " + c.level + " \u00B7 " + LEVEL_NAMES[c.level] : ((window.AII_PRO_COURSES || []).includes(c.courseId) ? "\u{1F451} Pro Course" : "");
   app.innerHTML =
     '<div class="actions noprint"><button class="btn gold" onclick="aiiPrint()">&#128424; Print or Save as PDF</button>' +
     '<a class="btn ghost" href="certificate.html">All My Certificates</a></div>' +

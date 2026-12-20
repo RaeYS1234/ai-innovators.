@@ -132,6 +132,7 @@
     "market-research": ["market-research-1-1", "market-research-1-2", "market-research-1-3", "market-research-2-1", "market-research-2-2", "market-research-2-3", "market-research-3-1", "market-research-3-2", "market-research-challenge"],
     "marketing-branding": ["marketing-branding-1-1", "marketing-branding-1-2", "marketing-branding-1-3", "marketing-branding-1-4", "marketing-branding-2-1", "marketing-branding-2-2", "marketing-branding-2-3", "marketing-branding-3-1", "marketing-branding-3-2", "marketing-branding-challenge"],
     "money-math": ["money-math-1-1", "money-math-1-2", "money-math-1-3", "money-math-2-1", "money-math-2-2", "money-math-2-3", "money-math-2-4", "money-math-3-1", "money-math-3-2", "money-math-challenge"],
+    "online-store": ["online-store-1-1", "online-store-1-2", "online-store-1-3", "online-store-2-1", "online-store-2-2", "online-store-2-3", "online-store-3-1", "online-store-3-2", "online-store-3-3", "online-store-challenge"],
     "pitching-investors": ["pitching-investors-1-1", "pitching-investors-1-2", "pitching-investors-1-3", "pitching-investors-2-1", "pitching-investors-2-2", "pitching-investors-challenge"],
     "pricing-strategy": ["pricing-strategy-1-1", "pricing-strategy-1-2", "pricing-strategy-1-3", "pricing-strategy-2-1", "pricing-strategy-2-2", "pricing-strategy-2-3", "pricing-strategy-challenge"],
     "prompt-engineering": ["prompt-engineering-1-1", "prompt-engineering-1-2", "prompt-engineering-1-3", "prompt-engineering-2-1", "prompt-engineering-2-2", "prompt-engineering-2-3", "prompt-engineering-2-4", "prompt-engineering-3-1", "prompt-engineering-3-2", "prompt-engineering-3-3", "prompt-engineering-challenge"],
@@ -158,8 +159,11 @@
     "business-plan": "Writing a Business Plan", "pricing-strategy": "Pricing & Profit Strategy", "ai-tools-workshop": "AI Tools Workshop",
     "first-pitch": "Building Your First Pitch", "startup-fundamentals": "Startup Fundamentals", "prompt-engineering": "Prompt Engineering",
     "financial-modeling": "Financial Modeling", "build-mvps": "Building MVPs with AI", "pitching-investors": "Pitching to Investors",
-    "market-research": "Market Research with AI"
+    "market-research": "Market Research with AI",
+    "online-store": "Start an Online Store"
   };
+  // Pro-only courses (not part of the free levels, so free kids can still finish every level)
+  window.AII_PRO_COURSES = ["online-store"];
   window.AII_COURSE_LESSONS = COURSE_LESSONS;
   window.AII_MASTERY_SCORE = MASTERY_SCORE;
   window.AII_courseMastery = courseMastery;

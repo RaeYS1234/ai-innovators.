@@ -284,6 +284,14 @@
       Array.from(scr.children).forEach(el => { el.style.display = ""; });
     }
     const lessonId = config.lessonId;
+    if (config.pro) {
+      document.body.classList.add("pro-lesson");
+      (function proStartBtn(n) {
+        // Free kids see "Unlock with Pro" instead of "Start"
+        if (window.AIIHearts) { if (!window.AIIHearts.isPro()) { const b = document.getElementById("startBtn"); if (b) b.innerHTML = "&#128081; Unlock with Pro"; } }
+        else if (n < 25) setTimeout(() => proStartBtn(n + 1), 200);
+      })(0);
+    }
     const courseUrl = config.courseUrl || "course-business-101.html";
 
     // Set welcome content
@@ -319,6 +327,11 @@
       if (!isLoggedIn()) {
         try { localStorage.setItem("aii_redirect_after_signup", window.location.pathname); } catch(e) {}
         window.location.href = "enroll.html";
+        return;
+      }
+      // Pro-only courses: send free kids to the Pro page
+      if (config.pro && !(window.AIIHearts && window.AIIHearts.isPro())) {
+        window.location.href = "pro.html?from=" + encodeURIComponent(window.location.pathname);
         return;
       }
       const h = H();
@@ -361,6 +374,10 @@
       else if (step.type === "mc") renderMC(step, c);
       else if (step.type === "match") renderMatch(step, c);
       else if (step.type === "math") renderMath(step, c);
+      else if (window.AIIProSteps && window.AIIProSteps[step.type]) {
+        // Pro course step types (store builder, profit calculator, customer chat) live in pro-steps.js
+        window.AIIProSteps[step.type](step, c, { next: window._lessonNext, countQuestion: function () { total++; }, shuffle: shuffle });
+      }
     }
 
     function renderVocab(s, c) {
@@ -713,6 +730,11 @@
           const isFirstCompletion = !user.completedLessons.includes(lessonId);
           const isPerfect = score === 100 && hearts === 3;
 
+          // Best score for each lesson (shown on the grown-up page)
+          user.lessonScores = user.lessonScores || {};
+          user.lessonScores[lessonId] = Math.max(user.lessonScores[lessonId] || 0, score);
+          user.lastLessonAt = new Date().toISOString();
+
           // XP — always award (so retakes still feel rewarding)
           user.xp = (user.xp || 0) + xp;
 
@@ -805,6 +827,14 @@
       } catch(e) {}
 
       addWorksheetButton(document.getElementById("playAgainBtn"), "wsBtnEnd");
+      if (config.finishLink && !document.getElementById("finishLinkBtn")) {
+        const back = document.getElementById("backToCourseBtn");
+        const fl = document.createElement("a");
+        fl.id = "finishLinkBtn"; fl.className = "btn"; fl.href = config.finishLink.href;
+        fl.innerHTML = config.finishLink.text;
+        fl.style.cssText = "display:inline-block;text-decoration:none;margin-bottom:12px;background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 4px 0 #5b21b6;";
+        if (back) back.parentNode.insertBefore(fl, back);
+      }
 
       // Finished a whole course? Offer the certificate.
       if (lessonId && /-challenge$/.test(lessonId) && window.AII_courseIdFromLessonId && window.AII_courseMastery && !document.getElementById("certBtn")) {

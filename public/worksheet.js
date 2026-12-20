@@ -90,7 +90,9 @@
     let n = 0; const key = [];
     const teach = STEPS.filter(s => s.type === "teach");
     const vocab = STEPS.filter(s => s.type === "vocab");
-    const quiz = STEPS.filter(s => s.type === "mc" || s.type === "mc-emoji" || s.type === "match" || s.type === "math");
+    const quiz = STEPS.filter(s => s.type === "mc" || s.type === "mc-emoji" || s.type === "match" || s.type === "math" || s.type === "chat")
+      .map(s => s.type === "chat" ? Object.assign({}, s, { type: "mc", question: `<i>${s.customer || "A customer"} writes:</i> "${(s.messages || []).filter(m => !m.me).map(m => m.text || m).join(" ")}"<br>${s.question || "What's the best reply?"}` }) : s);
+    const builds = STEPS.filter(s => s.type === "build" || s.type === "calc");
     let html = "";
     if (vocab.length) {
       html += `<div class="ws-section">Part 1 · Vocabulary</div><div class="ws-dir">Read each word and what it means. Then use it in your own sentence.</div>`;
@@ -128,7 +130,15 @@
         }
       });
     }
-    html += `<div class="ws-section">Part ${qPart + (quiz.length ? 1 : 0)} · Think About It</div>
+    if (builds.length) {
+      html += `<div class="ws-section">Part ${qPart + (quiz.length ? 1 : 0)} · Plan Your Store</div><div class="ws-dir">Write down YOUR plan. There are no wrong answers here.</div>`;
+      builds.forEach(q => {
+        n++;
+        if (q.type === "calc") html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.title}</b><br>Cost to make 1: $<span class="ws-blank"></span> + Shipping: $<span class="ws-blank"></span> + Site fee (${q.feePct == null ? 10 : q.feePct}% of price): $<span class="ws-blank"></span><br>My price: $<span class="ws-blank"></span> &nbsp; My profit: $<span class="ws-blank"></span><div class="ws-work"></div></div>`;
+        else html += `<div class="ws-q"><span class="num">${n}.</span> ${q.question}<div class="ws-lines"><div></div>${q.multiline ? "<div></div><div></div>" : ""}</div></div>`;
+      });
+    }
+    html += `<div class="ws-section">Part ${qPart + (quiz.length ? 1 : 0) + (builds.length ? 1 : 0)} · Think About It</div>
       <div class="ws-q"><span class="num">${n + 1}.</span> In your own words, what is the most important thing you learned in "${config.title}"?<div class="ws-lines"><div></div><div></div><div></div></div></div>
       <div class="ws-q"><span class="num">${n + 2}.</span> How could you use this idea in a business of your own, or in real life?<div class="ws-lines"><div></div><div></div><div></div></div></div>`;
     const top = (title, nameLines) => `<div class="ws-top"><div><div class="ws-brand">AI Innovators${courseTitle ? " · " + courseTitle : ""}</div>

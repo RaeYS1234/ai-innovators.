@@ -381,6 +381,12 @@
   /* Level themes (5 colors for 5 levels) */
   .grade-section.lvl-1 { background: linear-gradient(180deg, transparent, #fff7ed 50%, transparent); }
   .grade-section.lvl-2 { background: linear-gradient(180deg, transparent, #f0fdf4 50%, transparent); }
+  .grade-section.lvl-pro { background: linear-gradient(180deg, transparent, #faf5ff 50%, transparent); }
+  .grade-pill.lvl-pro { background: linear-gradient(135deg, #7c3aed, #f59e0b); box-shadow: 0 5px 0 #5b21b6; }
+  .course-card.t-pro { border-color: #e9d5ff; box-shadow: 0 6px 0 #e9d5ff; background: linear-gradient(180deg, #ffffff, #fdfaff); }
+  .course-card.t-pro:hover { box-shadow: 0 12px 0 #c4b5fd; }
+  .tag.t-pro { background: linear-gradient(135deg, #7c3aed, #f59e0b); color: white; }
+  .course-card.t-pro .start-btn { background: linear-gradient(135deg, #7c3aed, #a855f7); box-shadow: 0 4px 0 #5b21b6; }
   .grade-section.lvl-3 { background: linear-gradient(180deg, transparent, #eff6ff 50%, transparent); }
   .grade-section.lvl-4 { background: linear-gradient(180deg, transparent, #faf5ff 50%, transparent); }
   .grade-section.lvl-5 { background: linear-gradient(180deg, transparent, #fdf2f8 50%, transparent); }
@@ -1285,6 +1291,42 @@
   </div>
 </section>
 
+<!-- ============ PRO COURSES (shown only when Pro is turned on) ============ -->
+<section id="pro-courses" class="grade-section lvl-pro" style="display:none;">
+  <div class="grade-header">
+    <div class="grade-pill lvl-pro">&#128081; Pro</div>
+    <div class="grade-info">
+      <h2>Pro Courses</h2>
+      <p>Bonus courses for Pro members, with hands-on tools that help you build something real.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="course-grid">
+
+      <div class="course-card t-pro">
+        <div class="course-illustration" style="font-size:64px;line-height:80px;">&#127978;</div>
+        <div class="course-tags">
+          <span class="tag t-pro">&#128081; Pro</span>
+          <span class="tag subject">Business</span>
+          <span class="tag subject">Level 2-3</span>
+        </div>
+        <h4>Start an Online Store</h4>
+        <p class="desc">Plan, build, and launch YOUR own online store with a live profit calculator, customer chats, and a printable launch plan.</p>
+        <div class="course-meta">
+          <span><svg width="14" height="14"><use href="#i-pages"/></svg> 10 lessons</span>
+          <span><svg width="14" height="14"><use href="#i-clock"/></svg> 60 min</span>
+        </div>
+        <div class="course-progress"><div class="course-progress-fill" style="width: 0%;"></div></div>
+        <a href="enroll.html" class="start-btn course-btn" data-lesson="course-online-store.html">
+          <svg width="14" height="14" style="color:white;"><use href="#i-play"/></svg>
+          Sign Up to Start
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ============ LEVEL 4 — PRO ============ -->
 <section id="level-4" class="grade-section lvl-4">
   <div class="grade-header">
@@ -1871,6 +1913,11 @@ setInterval(() => {
 </script>
 
 <script src="sync.js"></script>
+<script src="hearts.js"></script>
+<script>
+  // Show Pro courses only when Pro is on (localhost testing, beta, or a Pro account)
+  (function () { var sec = document.getElementById("pro-courses"); if (sec && window.AIIHearts && window.AIIHearts.enabled()) sec.style.display = ""; })();
+</script>
 
 </body>
 </html>

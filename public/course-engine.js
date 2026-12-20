@@ -132,6 +132,7 @@
       </div>
 
       <div class="container theme-${theme}">
+        ${config.beforeUnitsHtml || ''}
         ${config.units.map((unit, ui) => `
           <div class="unit ${ui === 0 ? 'expanded' : ''}" data-unit="${ui + 1}">
             <div class="unit-header" onclick="this.parentElement.classList.toggle('expanded')">
@@ -222,6 +223,22 @@
       const finalBtn = document.querySelector(".final-test .start-btn");
       if (finalBtn) finalBtn.textContent = "Replay";
       totalCompleted++;
+    }
+
+    // Pro-only course: free kids see a Pro banner and lessons open the Pro page
+    if (config.pro) {
+      const H = window.AIIHearts;
+      if (!H || !H.enabled()) {
+        root.querySelector(".container").innerHTML = '<div style="text-align:center;padding:50px 20px;"><div style="font-size:60px;">&#128081;</div><h2 style="font-size:26px;font-weight:900;margin:10px 0;">Coming soon with AI Innovators Pro!</h2><p style="color:#64748b;font-weight:700;">This course will open when Pro launches.</p></div>';
+      } else if (!H.isPro()) {
+        const toPro = "pro.html?from=" + encodeURIComponent(window.location.pathname);
+        root.querySelectorAll(".lesson-row, .final-test .start-btn").forEach(a => { a.href = toPro; });
+        root.querySelectorAll(".lesson-action").forEach(a => { a.innerHTML = "&#128081; Pro"; });
+        const ban = document.createElement("div");
+        ban.className = "pro-course-banner";
+        ban.innerHTML = '<div><b>&#128081; This is a Pro course</b><br><span>Unlock it, plus unlimited hearts, certificates and more.</span></div><a href="' + toPro + '">Get Pro</a>';
+        const cont = root.querySelector(".container"); cont.insertBefore(ban, cont.firstChild);
+      }
     }
 
     const percent = Math.round((totalCompleted / totalLessons) * 100);

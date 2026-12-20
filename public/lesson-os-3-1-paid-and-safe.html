@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting Paid &amp; Staying Safe | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Stay Safe!</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">Safety Champion!</h1>
+    <p class="complete-subtitle">You know how to run your store safely. Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great store owner keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "online-store-3-1",
+ "courseUrl": "course-online-store.html",
+ "pro": true,
+ "tag": "UNIT 3 · LESSON 1",
+ "title": "Getting Paid & Staying Safe",
+ "subtitle": "Real businesses protect their money AND their privacy. Let's learn how!",
+ "steps": [
+  {
+   "type": "teach",
+   "title": "The Grown-Up Partner Rule",
+   "body": "Most selling sites and payment apps require the account owner to be an <b>adult</b>. So a parent or guardian <b>owns the account</b> and handles the money, and you run the business together. You're the founder, and they're your partner!",
+   "examples": [
+    "👧 You: make, list, and ship",
+    "🧑 Grown-up: account & money"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🤝</div>"
+  },
+  {
+   "type": "teach",
+   "title": "Keep Private Info Private",
+   "body": "Never put your <b>home address</b>, <b>school</b>, <b>phone number</b>, <b>full name</b>, or <b>birthday</b> in your store. Use your store name instead. Your grown-up handles addresses and shipping labels.",
+   "examples": [
+    "🏠 Address",
+    "🏫 School",
+    "📱 Phone",
+    "🎂 Birthday"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🔒</div>"
+  },
+  {
+   "type": "vocab",
+   "word": "Scam",
+   "pronounce": "say it: SKAM",
+   "definition": "A <b>scam</b> is a trick to steal someone's money or private information.",
+   "example": "\"I paid you too much, please send the extra back with a gift card!\" is a famous scam.",
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🚩</div>"
+  },
+  {
+   "type": "teach",
+   "title": "Spot the Scam 🚩",
+   "body": "Red flags: a buyer wants to <b>pay outside the store</b>, says they <b>\"paid too much\"</b> and wants money back, asks for a <b>password or code</b>, or rushes you: <b>\"do it NOW!\"</b> When in doubt, stop and show your grown-up.",
+   "examples": [
+    "🚩 Pay outside the site",
+    "🚩 \"Send the extra back\"",
+    "🚩 Asks for codes",
+    "🚩 Rushes you"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🕵️</div>"
+  },
+  {
+   "type": "mc",
+   "question": "Who should own your store's selling account?",
+   "options": [
+    {
+     "text": "Your parent or guardian",
+     "correct": true
+    },
+    {
+     "text": "A friend from school",
+     "correct": false
+    },
+    {
+     "text": "Anyone who asks nicely",
+     "correct": false
+    },
+    {
+     "text": "Nobody, just skip the account",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes! Your grown-up owns the account, and you run the business together.",
+   "wrongMsg": "Most sites need an adult account owner, so your parent or guardian owns it."
+  },
+  {
+   "type": "chat",
+   "customer": "Sam",
+   "avatar": "🕶️",
+   "messages": [
+    "I want the $10 bracelet!",
+    "I'll send you $50. Just send me $40 back in gift cards 🎁"
+   ],
+   "options": [
+    {
+     "text": "No thanks. I only take payments through my store's checkout. (Then I'll show my grown-up.)",
+     "correct": true
+    },
+    {
+     "text": "Sure! I'll go buy gift cards now.",
+     "correct": false
+    },
+    {
+     "text": "OK, send it to my phone number",
+     "correct": false
+    },
+    {
+     "text": "Let me check my mom's bank password",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Perfect! That's a classic scam, and you shut it down and told a grown-up.",
+   "wrongMsg": "That's a scam! Real customers pay the normal price through the store. Say no and tell a grown-up.",
+   "sub": "new buyer"
+  },
+  {
+   "type": "chat",
+   "customer": "Unknown buyer",
+   "avatar": "❔",
+   "messages": [
+    "Cool shop!",
+    "What school do you go to? What's your address? I can pick it up"
+   ],
+   "options": [
+    {
+     "text": "Thanks! I keep personal info private. You can order through the store and it'll be shipped to you.",
+     "correct": true
+    },
+    {
+     "text": "I go to Lincoln Middle School!",
+     "correct": false
+    },
+    {
+     "text": "My address is on my backpack, I'll send a pic",
+     "correct": false
+    },
+    {
+     "text": "Come by after school today",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Great job! Friendly, but you kept your private info private.",
+   "wrongMsg": "Never share your school or address. Keep it friendly and point them to the store."
+  },
+  {
+   "type": "mc",
+   "question": "What's OK to put on your store's \"About Me\" page?",
+   "options": [
+    {
+     "text": "Your store name and what you love to make",
+     "correct": true
+    },
+    {
+     "text": "Your home address",
+     "correct": false
+    },
+    {
+     "text": "Your school's name",
+     "correct": false
+    },
+    {
+     "text": "Your phone number",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Right! Share your story, not your private info.",
+   "wrongMsg": "Only share safe info: your store name and what you make."
+  },
+  {
+   "type": "match",
+   "question": "Match each red flag to the safe move.",
+   "pairs": [
+    {
+     "prompt": "\"Pay me outside the site\"",
+     "answer": "Only use the store's checkout"
+    },
+    {
+     "prompt": "\"Send the extra money back\"",
+     "answer": "Say no, it's a scam"
+    },
+    {
+     "prompt": "\"What's your address?\"",
+     "answer": "Keep personal info private"
+    },
+    {
+     "prompt": "\"Tell me the code we texted you\"",
+     "answer": "Never share codes or passwords"
+    }
+   ]
+  },
+  {
+   "type": "build",
+   "key": "whereSell",
+   "question": "Where will your store sell?",
+   "hint": "Pick together with your grown-up.",
+   "choices": [
+    "A selling site (marketplace)",
+    "Our own store website",
+    "Order form + local pickup with a grown-up"
+   ],
+   "choicesOnly": true
+  },
+  {
+   "type": "build",
+   "key": "partner",
+   "question": "Who is your grown-up business partner?",
+   "choices": [
+    "Mom",
+    "Dad",
+    "Guardian",
+    "Grandparent",
+    "Aunt or Uncle"
+   ],
+   "placeholder": "Type your own",
+   "max": 30
+  }
+ ],
+ "badges": [
+    { icon: "crown", name: "Safety Champion", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "trophy", name: "Store Boss", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>

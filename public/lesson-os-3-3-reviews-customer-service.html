@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews &amp; Customer Service | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Earn 5 Stars! ⭐</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">Service Superstar!</h1>
+    <p class="complete-subtitle">You know how to make customers happy. Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great store owner keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "online-store-3-3",
+ "courseUrl": "course-online-store.html",
+ "pro": true,
+ "tag": "UNIT 3 · LESSON 3",
+ "title": "Reviews & Customer Service",
+ "subtitle": "Happy customers come back and tell their friends. Let's earn those 5 stars!",
+ "steps": [
+  {
+   "type": "vocab",
+   "word": "Review",
+   "pronounce": "say it: rih-VYOO",
+   "definition": "A <b>review</b> is what a customer writes, and the stars they give, after buying from you.",
+   "example": "⭐⭐⭐⭐⭐ \"Super cute stickers and they came fast!\"",
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">⭐</div>"
+  },
+  {
+   "type": "teach",
+   "title": "The 5-Star Service Recipe",
+   "body": "<b>Reply fast</b> (within a day). <b>Be friendly.</b> <b>Ship when you promised.</b> <b>Pack it nicely</b>, maybe with a thank-you note. And when something goes wrong, <b>make it right</b>.",
+   "examples": [
+    "⚡ Reply fast",
+    "😊 Be friendly",
+    "📅 Ship on time",
+    "💌 Thank-you note",
+    "🛠️ Fix mistakes"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🌟</div>"
+  },
+  {
+   "type": "teach",
+   "title": "When You Get a Bad Review",
+   "body": "Stay calm. Say <b>sorry</b>. Offer to <b>fix it</b>. Then <b>learn</b> from it. Never argue, and never post fake reviews. Fake reviews trick shoppers and break the rules.",
+   "examples": [
+    "😌 Stay calm",
+    "🙏 Say sorry",
+    "🛠️ Fix it",
+    "📚 Learn"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">💬</div>"
+  },
+  {
+   "type": "chat",
+   "customer": "Jordan",
+   "avatar": "🧑",
+   "messages": [
+    "Where is my order?!",
+    "It's been 2 weeks 😠"
+   ],
+   "options": [
+    {
+     "text": "I'm so sorry for the wait, Jordan! I'll check the tracking with my grown-up and update you today.",
+     "correct": true
+    },
+    {
+     "text": "Not my problem.",
+     "correct": false
+    },
+    {
+     "text": "Just wait longer.",
+     "correct": false
+    },
+    {
+     "text": "(Ignore the message)",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Great! You stayed calm, said sorry, and promised a quick update.",
+   "wrongMsg": "An upset customer needs a calm, kind reply and a real plan to help."
+  },
+  {
+   "type": "chat",
+   "customer": "Ava",
+   "avatar": "👧",
+   "messages": [
+    "My keychain arrived broken 😢"
+   ],
+   "options": [
+    {
+     "text": "Oh no, I'm so sorry! I can send you a new one or give you a refund. Which would you like?",
+     "correct": true
+    },
+    {
+     "text": "You probably broke it.",
+     "correct": false
+    },
+    {
+     "text": "That's not my fault, it was the mail.",
+     "correct": false
+    },
+    {
+     "text": "No refunds, sorry.",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Perfect! Letting the customer choose the fix makes them feel cared for.",
+   "wrongMsg": "When something arrives broken, say sorry and offer a fix like a replacement or refund."
+  },
+  {
+   "type": "chat",
+   "customer": "Leo",
+   "avatar": "🧒",
+   "messages": [
+    "I LOVE my stickers!!",
+    "Do you make them in green?"
+   ],
+   "options": [
+    {
+     "text": "Yay, thank you! I can make a green set. It'd be ready in 3 days. Want me to make one for you?",
+     "correct": true
+    },
+    {
+     "text": "No.",
+     "correct": false
+    },
+    {
+     "text": "Only the colors in the store, sorry bye",
+     "correct": false
+    },
+    {
+     "text": "Maybe someday",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Awesome! A happy customer asking for more is a chance for another sale.",
+   "wrongMsg": "When a happy customer asks for something new, that's a chance for another sale!"
+  },
+  {
+   "type": "mc",
+   "question": "A friend offers to write 10 five-star reviews, but they never bought anything. Should you let them?",
+   "options": [
+    {
+     "text": "No. Fake reviews trick shoppers and break the rules",
+     "correct": true
+    },
+    {
+     "text": "Yes, more stars is better",
+     "correct": false
+    },
+    {
+     "text": "Yes, but only 5 of them",
+     "correct": false
+    },
+    {
+     "text": "Yes, if they use fake names",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Exactly! Real reviews from real customers are the only kind that count.",
+   "wrongMsg": "Fake reviews are dishonest and can get your store removed. Earn real ones!"
+  },
+  {
+   "type": "mc",
+   "question": "Why add a handwritten thank-you note to orders?",
+   "options": [
+    {
+     "text": "It makes customers feel special, so they want to buy again",
+     "correct": true
+    },
+    {
+     "text": "It's required by law",
+     "correct": false
+    },
+    {
+     "text": "It makes the package heavier",
+     "correct": false
+    },
+    {
+     "text": "So you can ask for their address",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Right! Small touches turn customers into fans.",
+   "wrongMsg": "A thank-you note makes people feel special and more likely to come back."
+  },
+  {
+   "type": "build",
+   "key": "promise",
+   "question": "Write your Customer Promise.",
+   "hint": "This is what every customer can count on from your store.",
+   "choices": [
+    "I reply to every message within 1 day",
+    "Every order ships within 3 days",
+    "If it arrives broken, I'll make it right"
+   ],
+   "placeholder": "Type your own promise"
+  }
+ ],
+ "badges": [
+    { icon: "crown", name: "Service Star", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "trophy", name: "Store Boss", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>

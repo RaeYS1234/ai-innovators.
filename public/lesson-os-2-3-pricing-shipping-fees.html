@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing with Shipping &amp; Fees | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Crunch the Numbers!</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">Profit Pro!</h1>
+    <p class="complete-subtitle">Your price is set and you know your profit. Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great store owner keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "online-store-2-3",
+ "courseUrl": "course-online-store.html",
+ "pro": true,
+ "tag": "UNIT 2 · LESSON 3",
+ "title": "Pricing with Shipping & Fees",
+ "subtitle": "Online stores have sneaky costs! Let's make sure YOU still make a profit.",
+ "steps": [
+  {
+   "type": "vocab",
+   "word": "Profit",
+   "pronounce": "say it: PROF-it",
+   "definition": "<b>Profit</b> is the money you keep after paying ALL your costs.",
+   "example": "You sell a bracelet for $10. It cost you $6 in total. Your profit is $4.",
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">💰</div>"
+  },
+  {
+   "type": "teach",
+   "title": "The Hidden Costs of Selling Online",
+   "body": "Besides <b>materials</b>, online sellers pay for <b>packaging</b>, <b>shipping</b>, and a <b>selling site fee</b>. Fees are different on every site. In this course we'll use 10% to keep the math easy, but a grown-up can check the real fee.<br><br><b>Profit = Price − Cost − Shipping − Fee</b>",
+   "examples": [
+    "🧵 Materials",
+    "📦 Packaging",
+    "🚚 Shipping",
+    "🏷️ Site fee"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🧾</div>"
+  },
+  {
+   "type": "math",
+   "question": "What's the site fee?",
+   "story": "Your sticker pack sells for $10. The site takes 10%.",
+   "equation": "10% of $10 = ?",
+   "answer": 1,
+   "correctMsg": "Right! 10% of $10 is $1.",
+   "wrongMsg": "10% means 10 out of every 100, so divide the price by 10."
+  },
+  {
+   "type": "math",
+   "question": "What's your profit?",
+   "story": "Price $10. Materials $3. Shipping $2. Site fee $1.",
+   "equation": "$10 − $3 − $2 − $1 = ?",
+   "answer": 4,
+   "correctMsg": "Yes! You keep $4 for every pack you sell.",
+   "wrongMsg": "Subtract every cost from the price."
+  },
+  {
+   "type": "calc",
+   "title": "Find the right price!",
+   "body": "Stickers cost $2 to make and $1 to mail. Change the price until you make at least $4 profit, but keep it $10 or less so it's fair for kids.",
+   "cost": 2,
+   "shipping": 1,
+   "price": 5,
+   "feePct": 10,
+   "goal": {
+    "minProfit": 4,
+    "maxPrice": 10
+   },
+   "tip": "Watch the green part of the bar grow as you raise the price!"
+  },
+  {
+   "type": "mc",
+   "question": "You offer FREE shipping. Who pays for the shipping?",
+   "options": [
+    {
+     "text": "You do, so add it into your price",
+     "correct": true
+    },
+    {
+     "text": "The mail carrier pays",
+     "correct": false
+    },
+    {
+     "text": "Nobody, it's actually free",
+     "correct": false
+    },
+    {
+     "text": "The selling site pays for everyone",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Exactly! \"Free shipping\" just means the cost is built into the price.",
+   "wrongMsg": "Shipping always costs someone money. With \"free shipping\", the seller pays it, so include it in your price."
+  },
+  {
+   "type": "mc",
+   "question": "Price $5. Cost $3. Shipping $2. Fee $0.50. What should you do?",
+   "options": [
+    {
+     "text": "Raise the price or find cheaper supplies",
+     "correct": true
+    },
+    {
+     "text": "Nothing, it's fine",
+     "correct": false
+    },
+    {
+     "text": "Sell even more of them at this price",
+     "correct": false
+    },
+    {
+     "text": "Lower the price to $4",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Right! You'd LOSE 50 cents per sale. Fix the price or the costs.",
+   "wrongMsg": "$5 − $3 − $2 − $0.50 = −$0.50. That's a loss! Raise the price or lower costs."
+  },
+  {
+   "type": "math",
+   "question": "Digital product profit!",
+   "story": "You sell a printable coloring pack for $4. It costs nothing to copy and no shipping. The fee is 40¢. You sell 10 packs.",
+   "equation": "($4 − $0.40) × 10 = ?",
+   "answer": 36,
+   "correctMsg": "Yes! $36. Digital products can have BIG profits!",
+   "wrongMsg": "Each pack makes $3.60. Times 10 packs is $36."
+  },
+  {
+   "type": "calc",
+   "title": "Now price YOUR product!",
+   "body": "Type your real costs. Not sure? Make your best guess with a grown-up. Then pick a price that gives you a profit.",
+   "cost": 2,
+   "shipping": 1,
+   "price": 8,
+   "feePct": 10,
+   "saveToStore": true,
+   "useSaved": true,
+   "tip": "Check what similar products sell for, so your price is fair."
+  }
+ ],
+ "badges": [
+    { icon: "crown", name: "Profit Pro", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "trophy", name: "Store Boss", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>
