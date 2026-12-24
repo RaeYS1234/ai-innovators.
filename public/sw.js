@@ -44,7 +44,7 @@ self.addEventListener("notificationclick", (event) => {
 // Cache version — change this string when you want to force everyone
 // to clear their cache. With the network-first strategy below, updates
 // already show up immediately when the user has internet.
-const CACHE_NAME = "ai-innovators-2026-09-17b";
+const CACHE_NAME = "ai-innovators-2026-12-20";
 
 // Core files to cache so the app works offline
 const CORE_FILES = [
@@ -61,7 +61,6 @@ const CORE_FILES = [
   "/app-icon-maskable.svg",
   "/apple-touch-icon.png",
   "/favicon.ico",
-  "/cover.png",
   "/lesson-shared.css",
   "/lesson-engine.js",
   "/notifications.js",
@@ -238,7 +237,27 @@ const CORE_FILES = [
   "/lesson-mvp-3-2-build-the-frontend.html",
   "/lesson-mvp-3-3-add-functionality.html",
   "/lesson-mvp-3-4-test-and-iterate.html",
-  "/lesson-mvp-challenge.html"
+  "/lesson-mvp-challenge.html",
+  "/hearts.js",
+  "/pro-steps.js",
+  "/worksheet.js",
+  "/certificate.html",
+  "/verify.html",
+  "/pro.html",
+  "/store-plan.html",
+  "/course-online-store.html",
+  "/icons/online-store.svg",
+  "/icons/pro-crown.svg",
+  "/lesson-os-1-1-what-is-online-store.html",
+  "/lesson-os-1-2-pick-your-product.html",
+  "/lesson-os-1-3-know-your-customer.html",
+  "/lesson-os-2-1-product-photos.html",
+  "/lesson-os-2-2-descriptions-that-sell.html",
+  "/lesson-os-2-3-pricing-shipping-fees.html",
+  "/lesson-os-3-1-paid-and-safe.html",
+  "/lesson-os-3-2-first-customers.html",
+  "/lesson-os-3-3-reviews-customer-service.html",
+  "/lesson-os-challenge.html"
 ];
 
 // Install: cache core files and activate immediately

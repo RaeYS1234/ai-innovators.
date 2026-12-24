@@ -1582,6 +1582,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
 // ============ RENDER STEP ============
 function renderStep() {
+  advancing = false;
   if (currentStep >= STEPS.length) { finishLesson(); return; }
   updateProgress();
   answered = false;
@@ -1954,9 +1955,13 @@ function hideNovaPopup() {
   if (popup) popup.classList.remove("show");
 }
 
+let advancing = false; // stops a fast double-tap from skipping a step
 function nextStep() {
+  if (advancing) return;
+  advancing = true;
   document.getElementById("feedback").classList.remove("show");
   if (HH() ? HH().isOut(hearts) : hearts <= 0) {
+    advancing = false;
     heartsOut();
     return;
   }

@@ -567,6 +567,7 @@ function updateHearts() { const h = HH(); document.getElementById("heartsCount")
 function updateProgress() { document.getElementById("progressFill").style.width = (currentStep / STEPS.length) * 100 + "%"; }
 
 function renderStep() {
+  advancing = false;
   if (currentStep >= STEPS.length) { finishLesson(); return; }
   updateProgress();
   answered = false; selectedAnswer = null; matchAnswers = {}; pickedUp = null; dragInfo = null;
@@ -927,9 +928,12 @@ function toggleMuteBtn() {
   if (window.AIISound && window.AIISound.click && window.AIISound.isMuted && !window.AIISound.isMuted()) window.AIISound.click();
 }
 
+let advancing = false; // stops a fast double-tap from skipping a step
 function nextStep() {
+  if (advancing) return;
+  advancing = true;
   document.getElementById("feedback").classList.remove("show");
-  if (HH() ? HH().isOut(hearts) : hearts <= 0) { heartsOut(); return; }
+  if (HH() ? HH().isOut(hearts) : hearts <= 0) { advancing = false; heartsOut(); return; }
   currentStep++;
   setTimeout(renderStep, 200);
 }

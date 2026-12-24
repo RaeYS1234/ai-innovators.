@@ -343,7 +343,7 @@
       document.getElementById("topbar").style.display = "flex";
       ensureMuteButton();
       showScreen("lesson");
-      currentStep = 0; hearts = 3; xp = 0; correct = 0; total = 0;
+      currentStep = 0; hearts = 3; xp = 0; correct = 0; total = 0; advancing = false;
       updateHearts();
       renderStep();
     }
@@ -363,6 +363,7 @@
     function updateProgress() { document.getElementById("progressFill").style.width = (currentStep / STEPS.length) * 100 + "%"; }
 
     function renderStep() {
+      advancing = false;
       if (currentStep >= STEPS.length) { finishLesson(); return; }
       updateProgress();
       answered = false; selectedAnswer = null; matchAnswers = {}; pickedUp = null; dragInfo = null; mathAnswer = null;
@@ -470,10 +471,13 @@
     }
 
     // Public actions on window
+    let advancing = false; // stops a fast double-tap from skipping a step
     window._lessonNext = function() {
+      if (advancing) return;
+      advancing = true;
       document.getElementById("feedback").classList.remove("show");
       window._novaHide();
-      if (outOfHearts()) { showOutOfHearts(); return; }
+      if (outOfHearts()) { advancing = false; showOutOfHearts(); return; }
       currentStep++;
       setTimeout(renderStep, 200);
     };
@@ -486,6 +490,7 @@
     };
     window._lessonCheckMC = function() {
       if (answered) return;
+      if (!STEPS[currentStep]) return;
       answered = true;
       const s = STEPS[currentStep];
       const isCorrect = s.options[selectedAnswer].correct;
@@ -658,6 +663,7 @@
     };
     window._lessonCheckMath = function() {
       if (answered) return;
+      if (!STEPS[currentStep]) return;
       const input = document.getElementById("mathInput");
       const userAns = parseFloat(input.value);
       if (isNaN(userAns)) return;

@@ -86,8 +86,10 @@
       ${s.tip ? `<div class="ps-tip">&#128161; ${s.tip}</div>` : ""}
       <div class="ps-saved" id="psSaved"></div></div>` + bar(c, "Save to My Store", !saved);
     const inp = c.querySelector("#psIn"), btn = c.querySelector("#psNext"), cnt = c.querySelector("#psCount");
-    const upd = () => { const v = inp.value.trim(); btn.disabled = v.length < (s.min || 2); if (cnt) cnt.textContent = inp.value.length + " / " + max; };
+    let isSaved = false;
+    const upd = () => { if (isSaved) return; const v = inp.value.trim(); btn.disabled = v.length < (s.min || 2); if (cnt) cnt.textContent = inp.value.length + " / " + max; };
     c.querySelectorAll(".ps-chip").forEach(b => b.onclick = () => {
+      if (isSaved) return;
       c.querySelectorAll(".ps-chip").forEach(x => x.classList.remove("on")); b.classList.add("on");
       inp.value = b.dataset.v; upd();
     });
@@ -95,6 +97,8 @@
     inp.onkeydown = e => { if (e.key === "Enter" && !s.multiline && !btn.disabled) { e.preventDefault(); btn.click(); } };
     upd();
     btn.onclick = () => {
+      if (isSaved) return;
+      isSaved = true;
       window.AIIStore.set(s.key, inp.value.trim().slice(0, max));
       if (window.AIISound && window.AIISound.correct) window.AIISound.correct();
       c.querySelector("#psSaved").textContent = "\u2705 Saved to your store plan!";
