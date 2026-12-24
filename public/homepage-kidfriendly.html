@@ -798,6 +798,43 @@
     .course-card h4 { font-size: 17px; }
   }
 </style>
+<style>
+  /* ============ SWIPE ROWS: each level scrolls sideways ============ */
+  .grade-section { padding-top: 26px !important; padding-bottom: 18px !important; }
+  .grade-header { margin-bottom: 14px !important; }
+  .grade-header .row-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .row-viewall { border: none; background: white; color: #0369a1; font: inherit; font-weight: 900; font-size: 15px; padding: 9px 14px; border-radius: 12px; box-shadow: 0 3px 0 #e2e8f0; cursor: pointer; white-space: nowrap; }
+  .row-arrow { width: 38px; height: 38px; border-radius: 50%; border: none; background: white; box-shadow: 0 3px 0 #e2e8f0; font-size: 18px; font-weight: 900; color: #334155; cursor: pointer; }
+  .row-arrow:disabled { opacity: .35; cursor: default; }
+  .course-grid.row-scroll { display: flex !important; gap: 18px !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 4px; padding: 6px 4px 18px !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .course-grid.row-scroll::-webkit-scrollbar { display: none; }
+  .course-grid.row-scroll > .course-card { flex: 0 0 290px; scroll-snap-align: start; }
+  .course-grid.row-scroll > .course-card:hover { transform: translateY(-3px); }
+  .grade-section.show-all .course-grid.row-scroll { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); overflow: visible; }
+  .grade-section.show-all .row-arrow { display: none; }
+  .row-hint { font-size: 13px; font-weight: 800; color: #94a3b8; margin: -6px 0 0; padding: 0 4px; display: none; }
+  @media (hover: none) { .row-arrow { display: none; } .row-hint { display: block; } }
+  @media (max-width: 600px) {
+    .course-grid.row-scroll { gap: 12px !important; padding: 4px 12px 16px !important; scroll-padding-left: 12px; }
+    .course-grid.row-scroll > .course-card { flex: 0 0 62%; padding: 12px !important; border-radius: 16px !important; }
+    .course-grid.row-scroll .course-illustration { height: 74px !important; margin-bottom: 8px !important; border-radius: 12px; }
+    .course-grid.row-scroll .course-illustration svg, .course-grid.row-scroll .course-illustration img { width: 50px; height: 50px; }
+    .course-grid.row-scroll .course-tags { margin-bottom: 6px; gap: 4px; }
+    .course-grid.row-scroll .tag { font-size: 10.5px; padding: 3px 7px; }
+    .course-grid.row-scroll .course-card h4 { font-size: 15.5px !important; line-height: 1.2; margin-bottom: 4px; }
+    .course-grid.row-scroll .course-card .desc { font-size: 12.5px !important; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; }
+    .course-grid.row-scroll .course-meta { font-size: 11.5px; padding-top: 8px; margin-bottom: 8px; }
+    .course-grid.row-scroll .course-progress { margin-bottom: 10px; }
+    .course-grid.row-scroll .start-btn { padding: 10px !important; font-size: 13px !important; }
+    .grade-section.show-all .course-grid.row-scroll { grid-template-columns: 1fr 1fr; }
+    .grade-section.show-all .course-grid.row-scroll > .course-card { flex: none; }
+    .grade-header { flex-wrap: nowrap; gap: 8px !important; }
+    .grade-header .grade-pill { display: none; }
+    .grade-info h2 { font-size: 19px !important; }
+    .grade-info p { display: none; }
+    .row-viewall { font-size: 13px; padding: 7px 11px; }
+  }
+</style>
 </head>
 <body>
 
@@ -1939,5 +1976,47 @@ setInterval(() => {
   (function () { var sec = document.getElementById("pro-courses"); if (sec && window.AIIHearts && window.AIIHearts.enabled()) sec.style.display = ""; })();
 </script>
 
+<script>
+  // Swipe rows: each level's courses scroll sideways, with View All to see them as a grid
+  (function () {
+    document.querySelectorAll(".grade-section").forEach(function (sec) {
+      var grid = sec.querySelector(".course-grid"), head = sec.querySelector(".grade-header");
+      if (!grid || !head || grid.classList.contains("row-scroll")) return;
+      grid.classList.add("row-scroll");
+      var n = grid.querySelectorAll(".course-card").length;
+      var tools = document.createElement("div");
+      tools.className = "row-tools";
+      tools.innerHTML = '<button type="button" class="row-arrow" data-dir="-1" aria-label="Scroll left">&#8249;</button>' +
+        '<button type="button" class="row-arrow" data-dir="1" aria-label="Scroll right">&#8250;</button>' +
+        '<button type="button" class="row-viewall">View All (' + n + ')</button>';
+      head.appendChild(tools);
+      var arrows = tools.querySelectorAll(".row-arrow"), all = tools.querySelector(".row-viewall");
+      function upd() {
+        var max = grid.scrollWidth - grid.clientWidth - 4;
+        arrows[0].disabled = grid.scrollLeft <= 4;
+        arrows[1].disabled = grid.scrollLeft >= max;
+        var fits = max <= 0;
+        arrows[0].style.visibility = arrows[1].style.visibility = fits ? "hidden" : "";
+        all.style.display = fits && !sec.classList.contains("show-all") ? "none" : "";
+        if (hint) hint.style.visibility = fits || sec.classList.contains("show-all") ? "hidden" : "";
+      }
+      var hint = document.createElement("p");
+      hint.className = "row-hint"; hint.textContent = "Swipe to see more \u2192";
+      grid.parentNode.insertBefore(hint, grid.nextSibling);
+      arrows.forEach(function (b) { b.onclick = function () { grid.scrollBy({ left: Number(b.dataset.dir) * grid.clientWidth * 0.9, behavior: "smooth" }); }; });
+      all.onclick = function () {
+        var on = sec.classList.toggle("show-all");
+        all.textContent = on ? "Show Less" : "View All (" + n + ")";
+        if (!on) { grid.scrollLeft = 0; sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        upd();
+      };
+      grid.addEventListener("scroll", upd, { passive: true });
+      window.addEventListener("resize", upd);
+      upd();
+      // the Pro section may appear later (after Pro check), so re-check then
+      setTimeout(upd, 800);
+    });
+  })();
+</script>
 </body>
 </html>
