@@ -815,7 +815,13 @@
   .row-hint { font-size: 13px; font-weight: 800; color: #94a3b8; margin: -6px 0 0; padding: 0 4px; display: none; }
   @media (hover: none) { .row-arrow { display: none; } .row-hint { display: block; } }
   @media (max-width: 600px) {
-    .course-grid.row-scroll { gap: 12px !important; padding: 4px 12px 16px !important; scroll-padding-left: 12px; }
+    /* rows go edge to edge on phones, so cards slide off the real screen edge */
+    .grade-section { padding-left: 0 !important; padding-right: 0 !important; }
+    .grade-section > .container { padding-left: 0 !important; padding-right: 0 !important; max-width: none; }
+    .grade-section .grade-header { padding-left: 16px !important; padding-right: 16px !important; }
+    .course-grid.row-scroll { gap: 12px !important; padding: 4px 16px 16px !important; scroll-padding-left: 16px; margin: 0 !important; }
+    .course-grid.row-scroll::after { content: ""; flex: 0 0 4px; }
+    .row-hint { padding: 0 16px; }
     .course-grid.row-scroll > .course-card { flex: 0 0 62%; padding: 12px !important; border-radius: 16px !important; }
     .course-grid.row-scroll .course-illustration { height: 74px !important; margin-bottom: 8px !important; border-radius: 12px; }
     .course-grid.row-scroll .course-illustration svg, .course-grid.row-scroll .course-illustration img { width: 50px; height: 50px; }
