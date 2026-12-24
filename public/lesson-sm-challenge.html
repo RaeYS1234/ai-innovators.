@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Challenge | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Start Challenge!</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">Social Media Champion!</h1>
+    <p class="complete-subtitle">You're ready to grow a business online! Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "social-media-challenge",
+ "courseUrl": "course-social-media.html",
+ "pro": true,
+ "tag": "🏆 FINAL CHALLENGE",
+ "title": "Social Media Challenge",
+ "subtitle": "Show everything you learned about social media for business. Score 80% or more for your Certificate of Mastery!",
+ "steps": [
+  {
+   "type": "mc",
+   "question": "Who should own a kid business's social media account?",
+   "options": [
+    {
+     "text": "A parent or guardian",
+     "correct": true
+    },
+    {
+     "text": "A friend's older cousin",
+     "correct": false
+    },
+    {
+     "text": "Anyone who asks",
+     "correct": false
+    },
+    {
+     "text": "Nobody",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Right!",
+   "wrongMsg": "Most apps are for 13+, so a grown-up owns it."
+  },
+  {
+   "type": "sort",
+   "question": "Post or Not?",
+   "items": [
+    {
+     "text": "A photo of your cookies on a plate",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "text": "\"We're at Lincoln School, come see us!\"",
+     "ok": false,
+     "why": "Never share your school or where you are."
+    },
+    {
+     "text": "A video of your hands painting a phone case",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "text": "Your phone number for orders",
+     "ok": false,
+     "why": "Never share your phone number."
+    }
+   ],
+   "correctMsg": "Perfect sort!",
+   "wrongMsg": "Check the red cards to see why."
+  },
+  {
+   "type": "mc",
+   "question": "Which caption follows the Hook + Info + Call to Action formula?",
+   "options": [
+    {
+     "text": "Glow stickers are HERE! 🌙 20 waterproof stars. Tap the link to shop!",
+     "correct": true
+    },
+    {
+     "text": "stickers",
+     "correct": false
+    },
+    {
+     "text": "New.",
+     "correct": false
+    },
+    {
+     "text": "I like stickers",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes!",
+   "wrongMsg": "Hook + info + call to action."
+  },
+  {
+   "type": "mc",
+   "question": "Which hashtags fit a post about dog treats you bake?",
+   "options": [
+    {
+     "text": "#dogtreats #homemade #doglover",
+     "correct": true
+    },
+    {
+     "text": "#cars #football #pizza",
+     "correct": false
+    },
+    {
+     "text": "#a #b #c #d #e #f #g #h",
+     "correct": false
+    },
+    {
+     "text": "#everything #all",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Right!",
+   "wrongMsg": "Hashtags should match the post."
+  },
+  {
+   "type": "mc",
+   "question": "What's the BEST hook for a video?",
+   "options": [
+    {
+     "text": "\"Watch these plain cookies turn into rainbows!\"",
+     "correct": true
+    },
+    {
+     "text": "\"Um... hi...\"",
+     "correct": false
+    },
+    {
+     "text": "5 seconds of a blank wall",
+     "correct": false
+    },
+    {
+     "text": "\"This is a video.\"",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Exciting!",
+   "wrongMsg": "Hooks grab attention in the first seconds."
+  },
+  {
+   "type": "math",
+   "question": "Engagement rate",
+   "story": "Your video got 300 views, 24 likes, and 6 comments.",
+   "equation": "(24 + 6) ÷ 300 × 100 = ?",
+   "answer": 10,
+   "correctMsg": "Yes! 10%.",
+   "wrongMsg": "Add likes and comments (30), divide by views (300), × 100.",
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "type": "mc",
+   "question": "Is it OK to use AI to make a fake 5-star review?",
+   "options": [
+    {
+     "text": "No, fake reviews trick customers",
+     "correct": true
+    },
+    {
+     "text": "Yes, everyone does it",
+     "correct": false
+    },
+    {
+     "text": "Yes, if it's short",
+     "correct": false
+    },
+    {
+     "text": "Only one",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Exactly!",
+   "wrongMsg": "Fake reviews are dishonest and break the rules."
+  },
+  {
+   "type": "chat",
+   "customer": "Unknown account",
+   "avatar": "❔",
+   "messages": [
+    "Cool shop! What's your address? I'll come pick up an order."
+   ],
+   "options": [
+    {
+     "text": "(Don't share it. Show my grown-up the message.)",
+     "correct": true
+    },
+    {
+     "text": "Sure, it's 12 Oak Street!",
+     "correct": false
+    },
+    {
+     "text": "Come by after school",
+     "correct": false
+    },
+    {
+     "text": "I'll send it in a DM",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Perfect!",
+   "wrongMsg": "Never share your address. Tell your grown-up."
+  },
+  {
+   "type": "mc",
+   "question": "Your how-to videos get way more engagement than anything else. What should you do?",
+   "options": [
+    {
+     "text": "Make more how-to videos",
+     "correct": true
+    },
+    {
+     "text": "Stop making them",
+     "correct": false
+    },
+    {
+     "text": "Buy followers",
+     "correct": false
+    },
+    {
+     "text": "Post only text",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes! Follow the data.",
+   "wrongMsg": "Do more of what your audience loves."
+  },
+  {
+   "type": "chat",
+   "customer": "Comment from Ava",
+   "avatar": "👧",
+   "messages": [
+    "Do you ship to Texas? 🤠"
+   ],
+   "options": [
+    {
+     "text": "Hi Ava! Yes, we ship to Texas! 🚚 Tap the link in our bio to order!",
+     "correct": true
+    },
+    {
+     "text": "Read the bio.",
+     "correct": false
+    },
+    {
+     "text": "no",
+     "correct": false
+    },
+    {
+     "text": "(Ignore)",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Great reply!",
+   "wrongMsg": "Answer kindly and add a call to action."
+  }
+ ],
+ "finishLink": {
+  "href": "social-plan.html",
+  "text": "&#128203; See My Social Media Plan"
+ },
+ "badges": [
+    { icon: "crown", name: "Social Champion", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>

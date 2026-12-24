@@ -44,7 +44,7 @@ self.addEventListener("notificationclick", (event) => {
 // Cache version — change this string when you want to force everyone
 // to clear their cache. With the network-first strategy below, updates
 // already show up immediately when the user has internet.
-const CACHE_NAME = "ai-innovators-2026-12-20";
+const CACHE_NAME = "ai-innovators-2026-12-24";
 
 // Core files to cache so the app works offline
 const CORE_FILES = [
@@ -257,7 +257,20 @@ const CORE_FILES = [
   "/lesson-os-3-1-paid-and-safe.html",
   "/lesson-os-3-2-first-customers.html",
   "/lesson-os-3-3-reviews-customer-service.html",
-  "/lesson-os-challenge.html"
+  "/lesson-os-challenge.html",
+  "/course-social-media.html",
+  "/social-plan.html",
+  "/icons/social-media.svg",
+  "/lesson-sm-1-1-social-media-business.html",
+  "/lesson-sm-1-2-brand-voice.html",
+  "/lesson-sm-1-3-safety-first.html",
+  "/lesson-sm-2-1-photos-videos.html",
+  "/lesson-sm-2-2-captions-hashtags.html",
+  "/lesson-sm-2-3-design-with-ai.html",
+  "/lesson-sm-3-1-content-calendar.html",
+  "/lesson-sm-3-2-likes-views.html",
+  "/lesson-sm-3-3-community-kindness.html",
+  "/lesson-sm-challenge.html"
 ];
 
 // Install: cache core files and activate immediately

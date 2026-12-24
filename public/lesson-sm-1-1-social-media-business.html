@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media for Business | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Let's Go!</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">Social Starter!</h1>
+    <p class="complete-subtitle">You know how businesses use social media. Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "social-media-1-1",
+ "courseUrl": "course-social-media.html",
+ "pro": true,
+ "tag": "UNIT 1 · LESSON 1",
+ "title": "Social Media for Business",
+ "subtitle": "Businesses use social media to find customers and share their story. Let's learn how!",
+ "steps": [
+  {
+   "type": "vocab",
+   "word": "Social Media",
+   "pronounce": "say it: SO-shul MEE-dee-uh",
+   "definition": "<b>Social media</b> are apps and websites where people share posts, photos, and videos with each other.",
+   "example": "A bakery posts a video of fresh cookies coming out of the oven.",
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">📱</div>"
+  },
+  {
+   "type": "teach",
+   "title": "How Businesses Use Social Media",
+   "body": "Businesses post to <b>show their products</b>, <b>share their story</b>, <b>talk with customers</b>, and <b>tell people about deals</b>. A good post makes people think: \"I want that!\"",
+   "examples": [
+    "🎁 Show products",
+    "📖 Share the story",
+    "💬 Talk to customers",
+    "🎉 Share deals"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">📣</div>"
+  },
+  {
+   "type": "teach",
+   "title": "The Grown-Up Partner Rule",
+   "body": "Most social media apps require users to be at least <b>13</b>, and business accounts often need an adult. So a parent or guardian <b>owns and runs the account</b>. You plan the posts and make the content together. You're the creative director!",
+   "examples": [
+    "🧒 You: ideas & content",
+    "🧑 Grown-up: account & posting"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🤝</div>"
+  },
+  {
+   "type": "mc",
+   "question": "Which is a GOOD reason for a business to post on social media?",
+   "options": [
+    {
+     "text": "To show new products to people who might buy them",
+     "correct": true
+    },
+    {
+     "text": "To share the owner's home address",
+     "correct": false
+    },
+    {
+     "text": "To argue with other businesses",
+     "correct": false
+    },
+    {
+     "text": "To post 50 times a day",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes! Showing products to the right people is what business posts are for.",
+   "wrongMsg": "Business posts should show products, share the story, or talk with customers."
+  },
+  {
+   "type": "mc",
+   "question": "Who should own and run a kid business's social media account?",
+   "options": [
+    {
+     "text": "A parent or guardian",
+     "correct": true
+    },
+    {
+     "text": "A stranger who offers to help",
+     "correct": false
+    },
+    {
+     "text": "Any kid in the class",
+     "correct": false
+    },
+    {
+     "text": "Nobody, just post anywhere",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Right! Your grown-up owns the account, and you create together.",
+   "wrongMsg": "Most apps are for ages 13+, so a grown-up owns and runs the business account."
+  },
+  {
+   "type": "match",
+   "question": "Match each word to what it means.",
+   "pairs": [
+    {
+     "prompt": "Post",
+     "answer": "Something you share, like a photo or video"
+    },
+    {
+     "prompt": "Follower",
+     "answer": "Someone who sees your posts"
+    },
+    {
+     "prompt": "Comment",
+     "answer": "A message someone writes on a post"
+    },
+    {
+     "prompt": "Share",
+     "answer": "Sending a post to others"
+    }
+   ]
+  },
+  {
+   "type": "chat",
+   "customer": "Grown-up partner",
+   "avatar": "🧑",
+   "messages": [
+    "I set up the store's account! 🎉",
+    "What should our very first post be?"
+   ],
+   "options": [
+    {
+     "text": "How about a short video showing how I make our product, with a caption saying we're open?",
+     "correct": true
+    },
+    {
+     "text": "Let's post my school picture and our address!",
+     "correct": false
+    },
+    {
+     "text": "Let's just post 'buy stuff'",
+     "correct": false
+    },
+    {
+     "text": "Let's copy a famous company's video",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Love it! A behind-the-scenes video is a great first post.",
+   "wrongMsg": "A great first post shows your product and story, and never private info."
+  },
+  {
+   "type": "build",
+   "key": "brandName",
+   "question": "What is your business called?",
+   "hint": "Use the business you're dreaming of, or the store you planned in the Online Store course!",
+   "placeholder": "e.g. Star Sticker Studio",
+   "max": 40,
+   "plan": "mySocial"
+  },
+  {
+   "type": "build",
+   "key": "business",
+   "question": "What does your business sell or do?",
+   "choices": [
+    "Handmade bracelets",
+    "Stickers",
+    "Baked treats (with a grown-up)",
+    "Art prints",
+    "Pet sitting",
+    "Lemonade stand"
+   ],
+   "placeholder": "Type your own",
+   "max": 60,
+   "plan": "mySocial"
+  }
+ ],
+ "badges": [
+    { icon: "crown", name: "Social Starter", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>

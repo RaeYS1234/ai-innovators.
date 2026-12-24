@@ -90,9 +90,9 @@
     let n = 0; const key = [];
     const teach = STEPS.filter(s => s.type === "teach");
     const vocab = STEPS.filter(s => s.type === "vocab");
-    const quiz = STEPS.filter(s => s.type === "mc" || s.type === "mc-emoji" || s.type === "match" || s.type === "math" || s.type === "chat")
+    const quiz = STEPS.filter(s => s.type === "mc" || s.type === "mc-emoji" || s.type === "match" || s.type === "math" || s.type === "chat" || s.type === "sort")
       .map(s => s.type === "chat" ? Object.assign({}, s, { type: "mc", question: `<i>${s.customer || "A customer"} writes:</i> "${(s.messages || []).filter(m => !m.me).map(m => m.text || m).join(" ")}"<br>${s.question || "What's the best reply?"}` }) : s);
-    const builds = STEPS.filter(s => s.type === "build" || s.type === "calc");
+    const builds = STEPS.filter(s => s.type === "build" || s.type === "calc" || s.type === "post" || s.type === "calendar");
     let html = "";
     if (vocab.length) {
       html += `<div class="ws-section">Part 1 · Vocabulary</div><div class="ws-dir">Read each word and what it means. Then use it in your own sentence.</div>`;
@@ -123,10 +123,13 @@
             <div>${q.pairs.map((p, i) => `<div style="margin:4px 0;"><span class="ws-blank"></span>${p.prompt || p.promptName}</div>`).join("")}</div>
             <div>${answers.map((a, i) => `<div style="margin:4px 0;"><b>${L(i)}.</b> ${a}</div>`).join("")}</div></div></div>`;
           key.push(`<div class="ws-q"><span class="num">${n}.</span> ${q.pairs.map(p => `${p.prompt || p.promptName} → <span class="ok">${L(answers.indexOf(p.answer))}</span> (${p.answer})`).join(" · ")}</div>`);
+        } else if (q.type === "sort") {
+          html += `<div class="ws-q"><span class="num">${n}.</span> ${q.question || "Is it OK to post this?"} <i>Write <b>${q.yesLabel ? "YES" : "OK"}</b> or <b>NO</b> on each line.</i>${q.items.map(it => `<div style="margin:5px 0 5px 18px;"><span class="ws-blank"></span>${it.text}</div>`).join("")}</div>`;
+          key.push(`<div class="ws-q"><span class="num">${n}.</span> ${q.items.map(it => `${it.text} → <span class="ok">${it.ok ? (q.yesLabel ? "YES" : "OK") : "NO"}</span>`).join(" · ")}</div>`);
         } else if (q.type === "math") {
           html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.question}</b>${q.story ? `<br>${q.story}` : ""}<br><span style="font-size:16px;font-weight:800;">${q.equation}</span>
-            <div class="ws-work"></div><div class="ws-ans">Answer: $<span></span></div></div>`;
-          key.push(`<div class="ws-q"><span class="num">${n}.</span> <span class="ok">$${q.answer}</span> · ${q.equation}</div>`);
+            <div class="ws-work"></div><div class="ws-ans">Answer: ${q.prefix != null ? q.prefix : "$"}<span></span>${q.suffix || ""}</div></div>`;
+          key.push(`<div class="ws-q"><span class="num">${n}.</span> <span class="ok">${q.prefix != null ? q.prefix : "$"}${q.answer}${q.suffix || ""}</span> · ${q.equation}</div>`);
         }
       });
     }
@@ -134,7 +137,9 @@
       html += `<div class="ws-section">Part ${qPart + (quiz.length ? 1 : 0)} · Plan Your Store</div><div class="ws-dir">Write down YOUR plan. There are no wrong answers here.</div>`;
       builds.forEach(q => {
         n++;
-        if (q.type === "calc") html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.title}</b><br>Cost to make 1: $<span class="ws-blank"></span> + Shipping: $<span class="ws-blank"></span> + Site fee (${q.feePct == null ? 10 : q.feePct}% of price): $<span class="ws-blank"></span><br>My price: $<span class="ws-blank"></span> &nbsp; My profit: $<span class="ws-blank"></span><div class="ws-work"></div></div>`;
+        if (q.type === "post") html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.title || "Design your post"}</b><br>Draw your post in the box, then write the caption and 1 to 5 hashtags.<div class="ws-work" style="height:150px"></div>Caption:<div class="ws-lines"><div></div><div></div></div>Hashtags:<div class="ws-lines"><div></div></div></div>`;
+        else if (q.type === "calendar") html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.title || "Plan your posting week"}</b>${(q.days || ["Mon", "Wed", "Fri"]).map(d => `<div style="margin:6px 0;"><b>${d}:</b> <span class="ws-blank" style="width:70%"></span></div>`).join("")}</div>`;
+        else if (q.type === "calc") html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.title}</b><br>Cost to make 1: $<span class="ws-blank"></span> + Shipping: $<span class="ws-blank"></span> + Site fee (${q.feePct == null ? 10 : q.feePct}% of price): $<span class="ws-blank"></span><br>My price: $<span class="ws-blank"></span> &nbsp; My profit: $<span class="ws-blank"></span><div class="ws-work"></div></div>`;
         else html += `<div class="ws-q"><span class="num">${n}.</span> ${q.question}<div class="ws-lines"><div></div>${q.multiline ? "<div></div><div></div>" : ""}</div></div>`;
       });
     }

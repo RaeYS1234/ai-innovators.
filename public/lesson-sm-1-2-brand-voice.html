@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Brand Voice | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Find My Voice!</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">Brand Voice Pro!</h1>
+    <p class="complete-subtitle">Your business has a personality now. Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "social-media-1-2",
+ "courseUrl": "course-social-media.html",
+ "pro": true,
+ "tag": "UNIT 1 · LESSON 2",
+ "title": "Find Your Brand Voice",
+ "subtitle": "Every business has a personality. Let's find YOURS!",
+ "steps": [
+  {
+   "type": "vocab",
+   "word": "Brand Voice",
+   "pronounce": "say it: BRAND voys",
+   "definition": "Your <b>brand voice</b> is the personality of your business: how it sounds when it talks to people.",
+   "example": "A toy shop might sound playful and silly. A bank sounds calm and serious.",
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🗣️</div>"
+  },
+  {
+   "type": "teach",
+   "title": "Pick 3 Brand Words",
+   "body": "Choose 3 words that describe how you want people to feel, like <b>fun</b>, <b>kind</b>, <b>creative</b>, or <b>cozy</b>. Then every post should sound like those words!",
+   "examples": [
+    "😄 Fun",
+    "💖 Kind",
+    "🎨 Creative",
+    "☕ Cozy"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🎨</div>"
+  },
+  {
+   "type": "teach",
+   "title": "Same Voice Everywhere",
+   "body": "Use the same colors, the same kind of pictures, and the same voice in every post. When people see a post, they should think: <b>\"That's definitely them!\"</b>",
+   "examples": [
+    "🎨 Same colors",
+    "🖼️ Same style",
+    "🗣️ Same voice"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🔁</div>"
+  },
+  {
+   "type": "mc",
+   "question": "A brand's words are \"fun, bright, and silly.\" Which caption fits?",
+   "options": [
+    {
+     "text": "Our stickers are SO shiny they might wave at you! 👋✨",
+     "correct": true
+    },
+    {
+     "text": "Product available. Purchase now.",
+     "correct": false
+    },
+    {
+     "text": "Sticker inventory has been updated.",
+     "correct": false
+    },
+    {
+     "text": "We regret to inform you of new stickers.",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes! That caption is fun, bright, and silly.",
+   "wrongMsg": "Match the brand words! A fun brand should sound playful."
+  },
+  {
+   "type": "mc",
+   "question": "Why use the same colors and style in every post?",
+   "options": [
+    {
+     "text": "So people recognize your brand right away",
+     "correct": true
+    },
+    {
+     "text": "Because changing colors is against the law",
+     "correct": false
+    },
+    {
+     "text": "So posts look boring",
+     "correct": false
+    },
+    {
+     "text": "It doesn't matter at all",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Exactly! Being consistent helps people remember you.",
+   "wrongMsg": "Consistent colors and style help people recognize your brand."
+  },
+  {
+   "type": "match",
+   "question": "Match each business to the voice that fits.",
+   "pairs": [
+    {
+     "prompt": "Toy shop",
+     "answer": "Playful and silly"
+    },
+    {
+     "prompt": "Pet sitting",
+     "answer": "Caring and trustworthy"
+    },
+    {
+     "prompt": "Art prints",
+     "answer": "Creative and colorful"
+    },
+    {
+     "prompt": "Study tutoring",
+     "answer": "Helpful and encouraging"
+    }
+   ]
+  },
+  {
+   "type": "build",
+   "key": "voice",
+   "question": "Pick YOUR 3 brand words.",
+   "hint": "Type 3 words, like: fun, kind, creative",
+   "choices": [
+    "Fun, kind, creative",
+    "Cozy, friendly, calm",
+    "Bold, bright, exciting",
+    "Helpful, smart, caring"
+   ],
+   "placeholder": "e.g. fun, sparkly, friendly",
+   "max": 60,
+   "plan": "mySocial"
+  },
+  {
+   "type": "build",
+   "key": "bio",
+   "question": "Write a short bio for your business page.",
+   "hint": "1 sentence: what you do + your voice. No private info!",
+   "placeholder": "e.g. Sparkly handmade stickers that make every water bottle smile ✨",
+   "tip": "Ask an AI: \"Write 5 short, fun bios for a business that sells ___.\" Pick one and make it yours.",
+   "max": 120,
+   "plan": "mySocial"
+  }
+ ],
+ "badges": [
+    { icon: "crown", name: "Voice Finder", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>

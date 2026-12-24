@@ -377,7 +377,7 @@
       else if (step.type === "math") renderMath(step, c);
       else if (window.AIIProSteps && window.AIIProSteps[step.type]) {
         // Pro course step types (store builder, profit calculator, customer chat) live in pro-steps.js
-        window.AIIProSteps[step.type](step, c, { next: window._lessonNext, countQuestion: function () { total++; }, shuffle: shuffle });
+        window.AIIProSteps[step.type](step, c, { next: window._lessonNext, countQuestion: function () { total++; }, shuffle: shuffle, feedback: function (ok, msg) { if (answered) return; answered = true; showFeedback(ok, msg); } });
       }
     }
 
@@ -461,7 +461,7 @@
           <div class="math-problem">
             <div style="font-size:15px; color:#475569; font-weight:600;">${s.story || ""}</div>
             <div class="math-equation">${s.equation}</div>
-            <div>$<input class="math-input" id="mathInput" type="number" placeholder="?" autofocus></div>
+            <div>${s.prefix != null ? s.prefix : "$"}<input class="math-input" id="mathInput" type="number" placeholder="?" autofocus>${s.suffix || ""}</div>
           </div>
         </div>
         <div class="action-bar"><button class="btn go" id="checkBtn" onclick="window._lessonCheckMath()">Check</button></div>`;

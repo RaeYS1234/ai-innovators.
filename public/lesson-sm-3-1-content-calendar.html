@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan a Content Calendar | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Make a Plan!</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">Planning Pro!</h1>
+    <p class="complete-subtitle">Your posting plan is ready. Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "social-media-3-1",
+ "courseUrl": "course-social-media.html",
+ "pro": true,
+ "tag": "UNIT 3 · LESSON 1",
+ "title": "Plan a Content Calendar",
+ "subtitle": "Posting regularly helps people remember you. Let's make a plan!",
+ "steps": [
+  {
+   "type": "vocab",
+   "word": "Content Calendar",
+   "pronounce": "say it: KON-tent KAL-un-der",
+   "definition": "A <b>content calendar</b> is a plan for what you'll post and when.",
+   "example": "Monday: behind the scenes. Wednesday: product photo. Friday: customer shout-out.",
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">📅</div>"
+  },
+  {
+   "type": "teach",
+   "title": "Consistency Beats Crazy",
+   "body": "Posting <b>2-3 times a week, every week</b> works better than 20 posts one day and nothing for a month. Planning ahead also means your grown-up can check posts before they go up.",
+   "examples": [
+    "✅ 3 times a week",
+    "❌ 20 posts, then nothing"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">📆</div>"
+  },
+  {
+   "type": "teach",
+   "title": "Mix It Up",
+   "body": "Don't just say \"buy this!\" every time. Mix: <b>show products</b>, <b>teach something</b>, <b>go behind the scenes</b>, <b>celebrate customers</b>, and <b>ask questions</b>. People follow accounts that are fun to watch.",
+   "examples": [
+    "🎁 Products",
+    "📚 Tips",
+    "🛠️ Behind the scenes",
+    "🙌 Shout-outs",
+    "❓ Questions"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🎨</div>"
+  },
+  {
+   "type": "mc",
+   "question": "Which posting plan is BEST for a small business?",
+   "options": [
+    {
+     "text": "3 posts every week, planned ahead",
+     "correct": true
+    },
+    {
+     "text": "30 posts on Monday, then nothing for a month",
+     "correct": false
+    },
+    {
+     "text": "Only post when you remember",
+     "correct": false
+    },
+    {
+     "text": "1 post per year",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes! Regular posting keeps people remembering you.",
+   "wrongMsg": "Consistency wins: a few posts every week, planned ahead."
+  },
+  {
+   "type": "mc",
+   "question": "Why plan posts ahead of time?",
+   "options": [
+    {
+     "text": "So your grown-up can check them, and you never run out of ideas",
+     "correct": true
+    },
+    {
+     "text": "So you can post your address",
+     "correct": false
+    },
+    {
+     "text": "So posts are always rushed",
+     "correct": false
+    },
+    {
+     "text": "It's a waste of time",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Right! Planning makes posting easier and safer.",
+   "wrongMsg": "Planning ahead gives time to check posts and makes posting stress-free."
+  },
+  {
+   "type": "math",
+   "question": "How many posts in a month?",
+   "story": "You post 3 times a week. A month has about 4 weeks.",
+   "equation": "3 × 4 = ?",
+   "answer": 12,
+   "correctMsg": "Yes! 12 posts a month.",
+   "wrongMsg": "3 posts each week, times 4 weeks.",
+   "prefix": "",
+   "suffix": " posts"
+  },
+  {
+   "type": "calendar",
+   "plan": "mySocial",
+   "title": "Plan YOUR posting week!",
+   "body": "Tap a day, then pick an idea. Use a different idea for each day!",
+   "ideas": [
+    "Behind the scenes video",
+    "New product photo",
+    "Customer shout-out (with permission)",
+    "Tip or how-to",
+    "Question for followers",
+    "Sale or deal announcement"
+   ],
+   "tip": "Mixing post types keeps your followers excited!"
+  }
+ ],
+ "badges": [
+    { icon: "crown", name: "Planning Pro", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>

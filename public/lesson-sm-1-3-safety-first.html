@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety First Online | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Stay Safe!</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">Safety Star!</h1>
+    <p class="complete-subtitle">You know how to stay safe online. Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "social-media-1-3",
+ "courseUrl": "course-social-media.html",
+ "pro": true,
+ "tag": "UNIT 1 · LESSON 3",
+ "title": "Safety First Online",
+ "subtitle": "Smart businesses keep their people safe. Let's learn the rules!",
+ "steps": [
+  {
+   "type": "teach",
+   "title": "The Private Info List",
+   "body": "Never post: your <b>home address</b>, <b>school</b>, <b>phone number</b>, <b>full name</b>, <b>birthday</b>, or <b>where you are right now</b>. Check the background of photos too: house numbers and street signs give clues!",
+   "examples": [
+    "🏠 Address",
+    "🏫 School",
+    "📱 Phone",
+    "📍 Location"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🔒</div>"
+  },
+  {
+   "type": "teach",
+   "title": "Faces and Permission",
+   "body": "Ask before you post anyone's photo, and get their grown-up's OK for kids. Many kid businesses show <b>hands, products, and logos</b> instead of faces. That's smart AND safe!",
+   "examples": [
+    "✋ Hands",
+    "🎁 Products",
+    "🏷️ Logo"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">📸</div>"
+  },
+  {
+   "type": "teach",
+   "title": "When Something Feels Wrong",
+   "body": "If someone sends a mean comment, a weird message, or asks to meet up: <b>Don't reply. Screenshot it. Tell your grown-up.</b> You never have to handle it alone.",
+   "examples": [
+    "🙊 Don't reply",
+    "📸 Screenshot",
+    "🧑 Tell a grown-up"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🛡️</div>"
+  },
+  {
+   "type": "sort",
+   "question": "Post or Not? Sort each card!",
+   "items": [
+    {
+     "text": "A photo of your product on a table",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "text": "Your home address so people can pick up orders",
+     "ok": false,
+     "why": "Never share your address. Your grown-up handles orders."
+    },
+    {
+     "text": "A video of your hands making a bracelet",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "text": "A photo of you in your school uniform with the school name",
+     "ok": false,
+     "why": "Your school name shows where you are every day."
+    },
+    {
+     "text": "\"We're at the park right now, come find us!\"",
+     "ok": false,
+     "why": "Sharing where you are right now isn't safe. Post after you leave."
+    },
+    {
+     "text": "A happy customer's photo, with their grown-up's permission",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "text": "A screenshot of a mean comment, to make fun of the person",
+     "ok": false,
+     "why": "Making fun of people isn't kind, even if they were mean first."
+    }
+   ],
+   "correctMsg": "Perfect sort! You're a safety pro.",
+   "wrongMsg": "Check the red cards to see why. Safety first, always!",
+   "hint": "Tap the green button if it's OK to post, or red if not."
+  },
+  {
+   "type": "mc",
+   "question": "You want to post a photo of your new sticker on your front steps. What should you check first?",
+   "options": [
+    {
+     "text": "That no house number or street sign shows in the background",
+     "correct": true
+    },
+    {
+     "text": "That the sun is out",
+     "correct": false
+    },
+    {
+     "text": "That the photo has 10 filters",
+     "correct": false
+    },
+    {
+     "text": "Nothing, just post it",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes! Backgrounds can show where you live.",
+   "wrongMsg": "Always check the background for clues like house numbers and street signs."
+  },
+  {
+   "type": "chat",
+   "customer": "Unknown account",
+   "avatar": "❔",
+   "messages": [
+    "Hey, love your shop! 😊",
+    "How old are you? Wanna meet at the mall and I'll buy a bunch?"
+   ],
+   "options": [
+    {
+     "text": "(Don't reply. Take a screenshot and show my grown-up right away.)",
+     "correct": true
+    },
+    {
+     "text": "Sure! I'm 11, see you Saturday!",
+     "correct": false
+    },
+    {
+     "text": "Let me send you my phone number",
+     "correct": false
+    },
+    {
+     "text": "I'll come alone, it's fine",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Exactly right. Strangers asking your age or to meet up is a big red flag. Tell a grown-up.",
+   "wrongMsg": "Never meet strangers or share your age. Don't reply, screenshot it, and tell your grown-up."
+  },
+  {
+   "type": "mc",
+   "question": "Someone leaves a mean comment on your post. What's the BEST move?",
+   "options": [
+    {
+     "text": "Don't reply, and tell your grown-up so they can hide or report it",
+     "correct": true
+    },
+    {
+     "text": "Write something mean back",
+     "correct": false
+    },
+    {
+     "text": "Delete your whole business",
+     "correct": false
+    },
+    {
+     "text": "Ask your friends to attack them",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Right! Stay calm and let your grown-up handle it.",
+   "wrongMsg": "Never fight back online. Tell your grown-up so they can hide, block, or report it."
+  },
+  {
+   "type": "build",
+   "key": "safetyRule",
+   "question": "Write YOUR #1 safety rule for your business account.",
+   "choices": [
+    "We never post our address or school",
+    "A grown-up checks every post first",
+    "We show hands and products, not faces",
+    "We tell a grown-up about weird messages"
+   ],
+   "placeholder": "Type your own rule",
+   "max": 80,
+   "plan": "mySocial"
+  }
+ ],
+ "badges": [
+    { icon: "crown", name: "Safety Star", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>

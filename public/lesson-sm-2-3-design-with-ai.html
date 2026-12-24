@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Posts with AI Help | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Design Time!</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">AI Design Whiz!</h1>
+    <p class="complete-subtitle">You can design posts with AI as your helper. Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "social-media-2-3",
+ "courseUrl": "course-social-media.html",
+ "pro": true,
+ "tag": "UNIT 2 · LESSON 3",
+ "title": "Design Posts with AI Help",
+ "subtitle": "AI can be a great creative helper. Let's use it the smart and honest way!",
+ "steps": [
+  {
+   "type": "teach",
+   "title": "AI as Your Creative Helper",
+   "body": "AI tools can help you <b>brainstorm post ideas</b>, <b>write caption drafts</b>, <b>suggest hashtags</b>, and <b>make backgrounds or graphics</b>. YOU are still the boss: pick the best ideas and make them sound like your brand.",
+   "examples": [
+    "💡 Ideas",
+    "✍️ Caption drafts",
+    "🎨 Graphics"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🤖</div>"
+  },
+  {
+   "type": "teach",
+   "title": "A Great AI Prompt",
+   "body": "Tell AI who you are, what you need, and your brand voice: <b>\"I run a fun, sparkly sticker business for kids. Give me 5 Instagram caption ideas for our new glow-in-the-dark stars. Include a call to action.\"</b>",
+   "examples": [
+    "Who you are",
+    "What you need",
+    "Your voice"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">💬</div>"
+  },
+  {
+   "type": "teach",
+   "title": "The Honesty Rules",
+   "body": "Product photos must show the <b>real</b> product, not a fake AI version. Don't copy other people's art, photos, or posts. Check every fact AI writes. And be open about it if a picture is AI-made.",
+   "examples": [
+    "✅ Real product photos",
+    "❌ No copying",
+    "🔍 Check AI's facts"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">⚖️</div>"
+  },
+  {
+   "type": "mc",
+   "question": "Which prompt will get the BEST caption ideas from AI?",
+   "options": [
+    {
+     "text": "\"I run a cozy candle shop. Give me 5 warm, friendly captions for our new vanilla candle, with a call to action.\"",
+     "correct": true
+    },
+    {
+     "text": "\"caption\"",
+     "correct": false
+    },
+    {
+     "text": "\"make it good\"",
+     "correct": false
+    },
+    {
+     "text": "\"write stuff\"",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes! Who you are + what you need + your voice = great results.",
+   "wrongMsg": "Give AI details: who you are, what you need, and your brand voice."
+  },
+  {
+   "type": "mc",
+   "question": "An AI image makes your plain bracelet look like it has real diamonds. Can you post it as your product photo?",
+   "options": [
+    {
+     "text": "No, product photos must show the real product",
+     "correct": true
+    },
+    {
+     "text": "Yes, it looks amazing",
+     "correct": false
+    },
+    {
+     "text": "Yes, if you add a heart emoji",
+     "correct": false
+    },
+    {
+     "text": "Only on Fridays",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Right! Customers should get exactly what they see.",
+   "wrongMsg": "Showing something your product isn't would trick customers."
+  },
+  {
+   "type": "sort",
+   "question": "Honest or not? Sort each card!",
+   "items": [
+    {
+     "text": "Using AI to brainstorm 10 post ideas",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "text": "Asking AI to write a caption, then fixing it to sound like you",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "text": "Posting another artist's drawing as if you made it",
+     "ok": false,
+     "why": "That's copying someone else's work."
+    },
+    {
+     "text": "Using AI to make a fake 5-star review",
+     "ok": false,
+     "why": "Fake reviews trick customers and break the rules."
+    },
+    {
+     "text": "Making an AI background for a sale announcement",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "text": "An AI photo that shows your product way bigger than it is",
+     "ok": false,
+     "why": "Product photos must show the real product."
+    }
+   ],
+   "correctMsg": "Perfect! You use AI the smart AND honest way.",
+   "wrongMsg": "Check the red cards to see why.",
+   "yesLabel": "Honest",
+   "noLabel": "Not honest",
+   "hint": "Tap green for honest, red for not honest.",
+   "badge": "HONEST OR NOT?"
+  },
+  {
+   "type": "post",
+   "plan": "mySocial",
+   "title": "Design a SALE post!",
+   "body": "Make a post announcing a sale or special deal. Use big words that grab attention!",
+   "tip": "AI idea: ask \"Give me 5 short, exciting sale headlines for a ___ business.\""
+  }
+ ],
+ "badges": [
+    { icon: "crown", name: "AI Design Whiz", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>
