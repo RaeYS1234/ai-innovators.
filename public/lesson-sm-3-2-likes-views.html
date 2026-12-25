@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Likes, Views &amp; What They Mean | AI Innovators</title>
+<title>Reading Your Numbers | AI Innovators</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lesson-shared.css">
@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Crunch the Numbers!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Data Detective!</h1>
-    <p class="complete-subtitle">You know how to read your post numbers. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every creator keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -61,31 +61,31 @@ runLesson({
  "courseUrl": "course-social-media.html",
  "pro": true,
  "tag": "UNIT 3 · LESSON 2",
- "title": "Likes, Views & What They Mean",
- "subtitle": "Numbers tell you what's working. Let's become data detectives!",
+ "title": "Reading Your Numbers",
+ "subtitle": "Your stats show what's working. Learn to read them.",
  "steps": [
   {
    "type": "vocab",
    "word": "Engagement",
    "pronounce": "say it: en-GAYJ-ment",
-   "definition": "<b>Engagement</b> is when people interact with your post: likes, comments, shares, and saves.",
-   "example": "A post with lots of comments has high engagement!",
+   "definition": "<b>Engagement</b> is how people interact with your post: likes, comments, shares, and saves.",
+   "example": "A post with lots of comments has high engagement.",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">📊</div>"
   },
   {
    "type": "teach",
    "title": "Views vs. Engagement",
-   "body": "<b>Views</b> = how many people saw it. <b>Engagement</b> = how many did something. A post with 100 views and 20 likes did better than one with 1,000 views and 5 likes, because more people cared!",
+   "body": "<b>Views</b> = how many people saw it. <b>Engagement</b> = how many people did something. A post with 100 views and 20 likes connected better than one with 1,000 views and 5 likes.",
    "examples": [
-    "👀 Views = saw it",
-    "❤️ Engagement = did something"
+    "Views = saw it",
+    "Engagement = interacted"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🔍</div>"
   },
   {
    "type": "teach",
    "title": "Engagement Rate",
-   "body": "<b>Engagement rate = (likes + comments) ÷ views × 100</b><br>It tells you what % of viewers interacted. Use it to see which posts your followers love most, then make more like those!",
+   "body": "<b>Engagement rate = (likes + comments) ÷ views × 100</b><br>It tells you what percentage of viewers interacted. Use it to compare posts and make more of what works.",
    "examples": [
     "(likes + comments)",
     "÷ views",
@@ -99,7 +99,7 @@ runLesson({
    "story": "Your post got 200 views, 16 likes, and 4 comments.",
    "equation": "(16 + 4) ÷ 200 × 100 = ?",
    "answer": 10,
-   "correctMsg": "Yes! 10% of viewers engaged.",
+   "correctMsg": "Right. 10% of viewers engaged.",
    "wrongMsg": "Add likes and comments (20), divide by views (200), then × 100.",
    "prefix": "",
    "suffix": "%"
@@ -110,21 +110,21 @@ runLesson({
    "story": "Post A: 50 views, 10 likes, 0 comments.",
    "equation": "10 ÷ 50 × 100 = ?",
    "answer": 20,
-   "correctMsg": "Right! 20%. That post really connected!",
+   "correctMsg": "Right. 20%. That post really connected.",
    "wrongMsg": "10 ÷ 50 = 0.2, and 0.2 × 100 = 20.",
    "prefix": "",
    "suffix": "%"
   },
   {
    "type": "mc",
-   "question": "Your video posts get 20% engagement, but photo posts get only 5%. What should you do?",
+   "question": "Your videos get 20% engagement, but photo posts get 5%. What should you do?",
    "options": [
     {
-     "text": "Make more videos, since your followers love them",
+     "text": "Make more videos, since your audience prefers them",
      "correct": true
     },
     {
-     "text": "Stop posting completely",
+     "text": "Stop posting",
      "correct": false
     },
     {
@@ -136,15 +136,15 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Data tells you what your audience wants more of.",
-   "wrongMsg": "Do more of what works. Your followers love the videos!"
+   "correctMsg": "Right. Let the data guide you.",
+   "wrongMsg": "Do more of what works. Your audience engages with videos."
   },
   {
    "type": "mc",
    "question": "Someone offers to sell you 1,000 followers for $5. Should you buy them?",
    "options": [
     {
-     "text": "No, fake followers don't buy anything and break app rules",
+     "text": "No. Fake followers don't buy anything and break app rules",
      "correct": true
     },
     {
@@ -160,12 +160,12 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Exactly! Real fans who love your product matter way more.",
-   "wrongMsg": "Bought followers are fake. They never buy anything, and apps can remove your account."
+   "correctMsg": "Right. Real customers matter more than big numbers.",
+   "wrongMsg": "Bought followers are fake. They never buy, and apps can remove your account."
   },
   {
    "type": "match",
-   "question": "Match each number to what it tells you.",
+   "question": "Match each stat to what it tells you.",
    "pairs": [
     {
      "prompt": "Views",
@@ -173,26 +173,26 @@ runLesson({
     },
     {
      "prompt": "Likes",
-     "answer": "How many people enjoyed it"
+     "answer": "How many people liked it"
     },
     {
      "prompt": "Comments",
-     "answer": "How many people talked about it"
+     "answer": "How many people responded"
     },
     {
      "prompt": "Shares",
-     "answer": "How many people sent it to friends"
+     "answer": "How many people sent it to others"
     }
    ]
   }
  ],
  "badges": [
-    { icon: "crown", name: "Data Detective", earned: true },
+    { icon: "crown", name: "Data Pro", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "trophy", name: "Social Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

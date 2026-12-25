@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Start Writing!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Word Wizard!</h1>
-    <p class="complete-subtitle">Your listing is written. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great store owner keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every store owner keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,57 +62,57 @@ runLesson({
  "pro": true,
  "tag": "UNIT 2 · LESSON 2",
  "title": "Write Descriptions That Sell",
- "subtitle": "Great words turn lookers into buyers! Let's write your first listing.",
+ "subtitle": "Write titles and descriptions that help shoppers find you and decide to buy.",
  "steps": [
   {
    "type": "vocab",
    "word": "Product Description",
    "pronounce": "say it: dih-SKRIP-shun",
-   "definition": "A <b>product description</b> tells shoppers what your product is, what it's like, and why they'll love it.",
-   "example": "\"Shiny waterproof cat stickers that stay on your water bottle, even in the dishwasher!\"",
+   "definition": "A <b>product description</b> tells shoppers what the product is, what it's like, and why it's worth buying.",
+   "example": "\"Waterproof vinyl stickers that hold up on water bottles and laptops, even in the dishwasher.\"",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">📝</div>"
   },
   {
    "type": "teach",
    "title": "The Title Formula",
-   "body": "<b>What it is</b> + <b>a special detail</b> + <b>how many/what size</b>. Example: <b>Glow-in-the-Dark Star Stickers – Waterproof, Set of 20</b>",
+   "body": "<b>What it is</b> + <b>a key detail</b> + <b>size or quantity</b>.<br>Example: <b>Minimalist Gold Necklace – Waterproof, 18 inch Chain</b>",
    "examples": [
     "What it is",
-    "Special detail",
-    "How many"
+    "Key detail",
+    "Size or quantity"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🏷️</div>"
   },
   {
    "type": "teach",
    "title": "Description Checklist",
-   "body": "Say what it is, its <b>size</b>, what it's <b>made of</b>, what's <b>included</b>, and <b>how long it takes to ship</b>. Then add the feeling: \"Make your water bottle glow at night!\"",
+   "body": "Say what it is, its <b>size</b>, what it's <b>made of</b>, what's <b>included</b>, and <b>how long shipping takes</b>. Then add the benefit: what does it do for the customer?",
    "examples": [
-    "📏 Size",
-    "🧵 Materials",
-    "📦 What's included",
-    "🚚 Ship time",
-    "✨ The feeling"
+    "Size",
+    "Materials",
+    "What's included",
+    "Shipping time",
+    "The benefit"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">✅</div>"
   },
   {
    "type": "teach",
-   "title": "AI Writing Helper",
-   "body": "Try asking an AI: <b>\"Write a short, fun, honest description for my ___. Here are the facts: ___.\"</b> Then YOU check every fact is true and make it sound like you. AI can make mistakes!",
+   "title": "AI as a Writing Assistant",
+   "body": "Try a prompt like: <b>\"Write a short, honest product description for my ___. Facts: ___. Tone: ___.\"</b> Then check every fact and edit it so it sounds like you. AI can get details wrong.",
    "examples": [
     "1. Give AI the facts",
-    "2. Read it carefully",
-    "3. Fix and make it yours"
+    "2. Check every detail",
+    "3. Edit it in your voice"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🤖</div>"
   },
   {
    "type": "mc",
-   "question": "Which is the BEST product title?",
+   "question": "Which is the best product title?",
    "options": [
     {
-     "text": "Waterproof Cat Stickers – Cute Vinyl, Set of 10",
+     "text": "Waterproof Vinyl Stickers – Matte Finish, Set of 10",
      "correct": true
     },
     {
@@ -128,19 +128,19 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! It says what it is, a special detail, and how many.",
-   "wrongMsg": "Use the formula: what it is + special detail + how many."
+   "correctMsg": "Right. It follows the formula: what it is, a key detail, and quantity.",
+   "wrongMsg": "Use the formula: what it is + a key detail + size or quantity."
   },
   {
    "type": "mc",
-   "question": "AI wrote \"made of real gold\" but your bracelet is plastic beads. What do you do?",
+   "question": "AI wrote \"made of solid gold\" but your necklace is gold-plated. What do you do?",
    "options": [
     {
-     "text": "Delete it. Every fact must be true",
+     "text": "Fix it. Every fact has to be true",
      "correct": true
     },
     {
-     "text": "Keep it, it sounds fancy",
+     "text": "Keep it, it sounds better",
      "correct": false
     },
     {
@@ -148,16 +148,16 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Only tell customers who ask",
+     "text": "Only correct it if someone asks",
      "correct": false
     }
    ],
-   "correctMsg": "Exactly! You're the boss, so you check AI's work.",
-   "wrongMsg": "AI sometimes makes things up. Customers trust you, so every fact must be true."
+   "correctMsg": "Right. You're responsible for everything in your listing.",
+   "wrongMsg": "AI sometimes makes things up. Customers trust your listing, so every fact must be accurate."
   },
   {
    "type": "mc",
-   "question": "Which detail do online shoppers need most, since they can't hold your product?",
+   "question": "Which detail do online shoppers need most, since they can't hold the product?",
    "options": [
     {
      "text": "Its size",
@@ -172,34 +172,34 @@ runLesson({
      "correct": false
     },
     {
-     "text": "The day you were born",
+     "text": "Your birthday",
      "correct": false
     }
    ],
-   "correctMsg": "Right! Size is something shoppers can't tell from a photo alone.",
-   "wrongMsg": "Size! Shoppers can't hold it, so tell them how big it is. (And keep personal info private!)"
+   "correctMsg": "Right. Size is hard to judge from a photo alone.",
+   "wrongMsg": "Shoppers can't hold the product, so tell them exactly how big it is."
   },
   {
    "type": "build",
    "key": "listingTitle",
    "question": "Write the title for your first product.",
-   "hint": "Use the Title Formula: what it is + special detail + how many.",
-   "placeholder": "e.g. Glow-in-the-Dark Star Stickers – Waterproof, Set of 20",
+   "hint": "Use the formula: what it is + a key detail + size or quantity.",
+   "placeholder": "e.g. Minimalist Gold Necklace – Waterproof, 18 inch Chain",
    "max": 80
   },
   {
    "type": "build",
    "key": "description",
    "question": "Write a short description (2-3 sentences).",
-   "hint": "Say what it is, the size, and why someone would love it.",
-   "placeholder": "e.g. Make your room glow! 20 waterproof star stickers, each about 1 inch big...",
-   "tip": "Stuck? Use the AI Writing Helper prompt, then fix it so every fact is true.",
+   "hint": "Include what it is, the size, and why someone would want it.",
+   "placeholder": "e.g. A simple everyday necklace that won't tarnish in water. 18 inch chain with a 2 inch extender...",
+   "tip": "Stuck? Use the AI prompt above, then edit it so every fact is true.",
    "max": 280,
    "multiline": true
   }
  ],
  "badges": [
-    { icon: "crown", name: "Word Wizard", earned: true },
+    { icon: "crown", name: "Copywriter", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },

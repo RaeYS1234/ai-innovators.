@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Earn 5 Stars! ⭐</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Service Superstar!</h1>
-    <p class="complete-subtitle">You know how to make customers happy. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great store owner keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every store owner keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,38 +62,38 @@ runLesson({
  "pro": true,
  "tag": "UNIT 3 · LESSON 3",
  "title": "Reviews & Customer Service",
- "subtitle": "Happy customers come back and tell their friends. Let's earn those 5 stars!",
+ "subtitle": "Great service turns one-time buyers into repeat customers.",
  "steps": [
   {
    "type": "vocab",
    "word": "Review",
    "pronounce": "say it: rih-VYOO",
-   "definition": "A <b>review</b> is what a customer writes, and the stars they give, after buying from you.",
-   "example": "⭐⭐⭐⭐⭐ \"Super cute stickers and they came fast!\"",
+   "definition": "A <b>review</b> is a customer's rating and written feedback after buying from you.",
+   "example": "⭐⭐⭐⭐⭐ \"Great quality and it shipped fast.\"",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">⭐</div>"
   },
   {
    "type": "teach",
-   "title": "The 5-Star Service Recipe",
-   "body": "<b>Reply fast</b> (within a day). <b>Be friendly.</b> <b>Ship when you promised.</b> <b>Pack it nicely</b>, maybe with a thank-you note. And when something goes wrong, <b>make it right</b>.",
+   "title": "What 5-Star Service Looks Like",
+   "body": "<b>Reply quickly</b> (within a day). <b>Be polite.</b> <b>Ship when you said you would.</b> <b>Pack it well</b>; a thank-you note is a nice touch. And when something goes wrong, <b>fix it fast</b>.",
    "examples": [
-    "⚡ Reply fast",
-    "😊 Be friendly",
-    "📅 Ship on time",
-    "💌 Thank-you note",
-    "🛠️ Fix mistakes"
+    "Reply fast",
+    "Be polite",
+    "Ship on time",
+    "Thank-you note",
+    "Fix mistakes"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🌟</div>"
   },
   {
    "type": "teach",
-   "title": "When You Get a Bad Review",
-   "body": "Stay calm. Say <b>sorry</b>. Offer to <b>fix it</b>. Then <b>learn</b> from it. Never argue, and never post fake reviews. Fake reviews trick shoppers and break the rules.",
+   "title": "Handling a Bad Review",
+   "body": "Stay calm, apologize, offer a fix, and learn from it. Never argue publicly, and never post fake reviews. Fake reviews mislead shoppers and break selling site rules.",
    "examples": [
-    "😌 Stay calm",
-    "🙏 Say sorry",
-    "🛠️ Fix it",
-    "📚 Learn"
+    "Stay calm",
+    "Apologize",
+    "Offer a fix",
+    "Learn from it"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">💬</div>"
   },
@@ -102,12 +102,12 @@ runLesson({
    "customer": "Jordan",
    "avatar": "🧑",
    "messages": [
-    "Where is my order?!",
-    "It's been 2 weeks 😠"
+    "Where is my order?",
+    "It's been 2 weeks."
    ],
    "options": [
     {
-     "text": "I'm so sorry for the wait, Jordan! I'll check the tracking and update you today.",
+     "text": "I'm sorry for the wait, Jordan. I'll check the tracking and update you today.",
      "correct": true
     },
     {
@@ -123,19 +123,19 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Great! You stayed calm, said sorry, and promised a quick update.",
-   "wrongMsg": "An upset customer needs a calm, kind reply and a real plan to help."
+   "correctMsg": "Good reply. Calm, apologetic, and a clear next step.",
+   "wrongMsg": "An upset customer needs a calm reply and a real plan to help."
   },
   {
    "type": "chat",
    "customer": "Ava",
    "avatar": "👧",
    "messages": [
-    "My keychain arrived broken 😢"
+    "My candle jar arrived cracked."
    ],
    "options": [
     {
-     "text": "Oh no, I'm so sorry! I can send you a new one or give you a refund. Which would you like?",
+     "text": "I'm really sorry about that. I can send a replacement or refund you. Which would you prefer?",
      "correct": true
     },
     {
@@ -143,28 +143,28 @@ runLesson({
      "correct": false
     },
     {
-     "text": "That's not my fault, it was the mail.",
+     "text": "That's the mail's fault, not mine.",
      "correct": false
     },
     {
-     "text": "No refunds, sorry.",
+     "text": "No refunds.",
      "correct": false
     }
    ],
-   "correctMsg": "Perfect! Letting the customer choose the fix makes them feel cared for.",
-   "wrongMsg": "When something arrives broken, say sorry and offer a fix like a replacement or refund."
+   "correctMsg": "Good reply. Letting them choose the fix shows you care.",
+   "wrongMsg": "When something arrives damaged, apologize and offer a replacement or refund."
   },
   {
    "type": "chat",
    "customer": "Leo",
-   "avatar": "🧒",
+   "avatar": "🧑",
    "messages": [
-    "I LOVE my stickers!!",
-    "Do you make them in green?"
+    "Love the case.",
+    "Do you make it in green?"
    ],
    "options": [
     {
-     "text": "Yay, thank you! I can make a green set. It'd be ready in 3 days. Want me to make one for you?",
+     "text": "Thanks! I can make a green one. It'd ship in 3 days. Want me to set one aside for you?",
      "correct": true
     },
     {
@@ -172,23 +172,23 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Only the colors in the store, sorry bye",
+     "text": "Only what's in the store, sorry.",
      "correct": false
     },
     {
-     "text": "Maybe someday",
+     "text": "Maybe someday.",
      "correct": false
     }
    ],
-   "correctMsg": "Awesome! A happy customer asking for more is a chance for another sale.",
-   "wrongMsg": "When a happy customer asks for something new, that's a chance for another sale!"
+   "correctMsg": "Good reply. A happy customer asking for more is another sale.",
+   "wrongMsg": "When a customer asks for something new, that's an opportunity for another sale."
   },
   {
    "type": "mc",
    "question": "A friend offers to write 10 five-star reviews, but they never bought anything. Should you let them?",
    "options": [
     {
-     "text": "No. Fake reviews trick shoppers and break the rules",
+     "text": "No. Fake reviews mislead shoppers and break the rules",
      "correct": true
     },
     {
@@ -196,7 +196,7 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Yes, but only 5 of them",
+     "text": "Yes, but only 5",
      "correct": false
     },
     {
@@ -204,15 +204,15 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Exactly! Real reviews from real customers are the only kind that count.",
-   "wrongMsg": "Fake reviews are dishonest and can get your store removed. Earn real ones!"
+   "correctMsg": "Right. Only real reviews from real customers count.",
+   "wrongMsg": "Fake reviews are dishonest and can get your store removed."
   },
   {
    "type": "mc",
-   "question": "Why add a handwritten thank-you note to orders?",
+   "question": "Why include a handwritten thank-you note with orders?",
    "options": [
     {
-     "text": "It makes customers feel special, so they want to buy again",
+     "text": "It makes customers feel appreciated, so they're more likely to buy again",
      "correct": true
     },
     {
@@ -228,24 +228,24 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! Small touches turn customers into fans.",
-   "wrongMsg": "A thank-you note makes people feel special and more likely to come back."
+   "correctMsg": "Right. Small touches build loyal customers.",
+   "wrongMsg": "A thank-you note makes people feel appreciated and more likely to come back."
   },
   {
    "type": "build",
    "key": "promise",
-   "question": "Write your Customer Promise.",
-   "hint": "This is what every customer can count on from your store.",
+   "question": "Write your customer promise.",
+   "hint": "What every customer can count on from your store.",
    "choices": [
     "I reply to every message within 1 day",
     "Every order ships within 3 days",
-    "If it arrives broken, I'll make it right"
+    "If it arrives damaged, I'll make it right"
    ],
    "placeholder": "Type your own promise"
   }
  ],
  "badges": [
-    { icon: "crown", name: "Service Star", earned: true },
+    { icon: "crown", name: "Service Pro", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },

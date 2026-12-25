@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Make a Plan!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Budget Boss!</h1>
-    <p class="complete-subtitle">You have a budget and a goal! Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every investor keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,7 +62,7 @@ runLesson({
  "pro": true,
  "tag": "UNIT 1 · LESSON 2",
  "title": "Budgets & Savings Goals",
- "subtitle": "A budget is a plan for your money. Let's make one, and set a goal!",
+ "subtitle": "Make a plan for your money and set a real savings goal.",
  "steps": [
   {
    "type": "vocab",
@@ -75,7 +75,7 @@ runLesson({
   {
    "type": "teach",
    "title": "The 3 Jars",
-   "body": "Split money into 3 jars: <b>Save</b> (for later), <b>Spend</b> (for now), and <b>Share</b> (to give or help others). Many people save a big chunk first!",
+   "body": "Split money into 3 jars: <b>Save</b> (for later), <b>Spend</b> (for now), and <b>Share</b> (to give or help others). Many people put the biggest share in Save.",
    "examples": [
     "🐷 Save",
     "🛍️ Spend",
@@ -100,7 +100,7 @@ runLesson({
    "story": "You earn $40 and save 50%.",
    "equation": "50% of $40 = ?",
    "answer": 20,
-   "correctMsg": "Yes! Half of $40 is $20.",
+   "correctMsg": "Right. Half of $40 is $20.",
    "wrongMsg": "50% means half. Half of 40 is 20.",
    "prefix": "$",
    "suffix": ""
@@ -111,7 +111,7 @@ runLesson({
    "story": "Headphones cost $60. You save $5 every week.",
    "equation": "$60 ÷ $5 = ?",
    "answer": 12,
-   "correctMsg": "Yes! 12 weeks.",
+   "correctMsg": "Right. 12 weeks.",
    "wrongMsg": "Divide the cost by how much you save each week.",
    "prefix": "",
    "suffix": " weeks"
@@ -137,7 +137,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! It's specific, has a number, and a deadline.",
+   "correctMsg": "Right. It's specific, has a number, and a deadline.",
    "wrongMsg": "Good goals say what, how much, and by when."
   },
   {
@@ -157,17 +157,17 @@ runLesson({
   {
    "type": "goal",
    "plan": "myMoney",
-   "title": "Plan YOUR savings goal!",
+   "title": "Plan your savings goal",
    "body": "Pick something you want, type the cost, and choose how much you'll save each week.",
    "ideas": [
     "New headphones",
-    "A bike",
-    "Art supplies",
     "Concert tickets",
-    "Starting my business",
-    "A gaming console"
+    "A laptop",
+    "Starting a business",
+    "A car fund",
+    "Travel"
    ],
-   "tip": "Want it sooner? Try saving a little more each week and watch the weeks drop!"
+   "tip": "Want it sooner? Try saving a little more each week and watch the number of weeks drop."
   }
  ],
  "badges": [
@@ -176,7 +176,7 @@ runLesson({
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "money", name: "Money Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

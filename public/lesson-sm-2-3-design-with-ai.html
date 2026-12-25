@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Design Posts with AI Help | AI Innovators</title>
+<title>Design Posts with AI | AI Innovators</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lesson-shared.css">
@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Design Time!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">AI Design Whiz!</h1>
-    <p class="complete-subtitle">You can design posts with AI as your helper. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every creator keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -61,24 +61,24 @@ runLesson({
  "courseUrl": "course-social-media.html",
  "pro": true,
  "tag": "UNIT 2 · LESSON 3",
- "title": "Design Posts with AI Help",
- "subtitle": "AI can be a great creative helper. Let's use it the smart and honest way!",
+ "title": "Design Posts with AI",
+ "subtitle": "Use AI as a creative tool, the honest way.",
  "steps": [
   {
    "type": "teach",
-   "title": "AI as Your Creative Helper",
-   "body": "AI tools can help you <b>brainstorm post ideas</b>, <b>write caption drafts</b>, <b>suggest hashtags</b>, and <b>make backgrounds or graphics</b>. YOU are still the boss: pick the best ideas and make them sound like your brand.",
+   "title": "AI as a Creative Tool",
+   "body": "AI tools can help you <b>brainstorm post ideas</b>, <b>draft captions</b>, <b>suggest hashtags</b>, and <b>create backgrounds or graphics</b>. You still make the final call: choose the best ideas and make them fit your brand.",
    "examples": [
-    "💡 Ideas",
-    "✍️ Caption drafts",
-    "🎨 Graphics"
+    "Ideas",
+    "Caption drafts",
+    "Graphics"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🤖</div>"
   },
   {
    "type": "teach",
-   "title": "A Great AI Prompt",
-   "body": "Tell AI who you are, what you need, and your brand voice: <b>\"I run a fun, sparkly sticker business for kids. Give me 5 Instagram caption ideas for our new glow-in-the-dark stars. Include a call to action.\"</b>",
+   "title": "Writing a Good Prompt",
+   "body": "Tell AI who you are, what you need, and your brand voice. Example: <b>\"I run a candle business with a calm, cozy brand. Give me 5 Instagram caption ideas for our new vanilla candle. Include a call to action.\"</b>",
    "examples": [
     "Who you are",
     "What you need",
@@ -89,20 +89,20 @@ runLesson({
   {
    "type": "teach",
    "title": "The Honesty Rules",
-   "body": "Product photos must show the <b>real</b> product, not a fake AI version. Don't copy other people's art, photos, or posts. Check every fact AI writes. And be open about it if a picture is AI-made.",
+   "body": "Product photos must show the <b>real</b> product. Don't copy other people's art, photos, or posts. Check every fact AI writes. And be upfront when an image is AI-generated.",
    "examples": [
-    "✅ Real product photos",
-    "❌ No copying",
-    "🔍 Check AI's facts"
+    "Real product photos",
+    "No copying",
+    "Check AI's facts"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">⚖️</div>"
   },
   {
    "type": "mc",
-   "question": "Which prompt will get the BEST caption ideas from AI?",
+   "question": "Which prompt will get the best caption ideas?",
    "options": [
     {
-     "text": "\"I run a cozy candle shop. Give me 5 warm, friendly captions for our new vanilla candle, with a call to action.\"",
+     "text": "\"I sell handmade jewelry with a minimal, modern style. Give me 5 short captions for our new gold rings, with a call to action.\"",
      "correct": true
     },
     {
@@ -118,7 +118,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Who you are + what you need + your voice = great results.",
+   "correctMsg": "Right. Specific prompts get better results.",
    "wrongMsg": "Give AI details: who you are, what you need, and your brand voice."
   },
   {
@@ -126,7 +126,7 @@ runLesson({
    "question": "An AI image makes your plain bracelet look like it has real diamonds. Can you post it as your product photo?",
    "options": [
     {
-     "text": "No, product photos must show the real product",
+     "text": "No. Product photos must show the real product",
      "correct": true
     },
     {
@@ -134,7 +134,7 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Yes, if you add a heart emoji",
+     "text": "Yes, with a heart emoji",
      "correct": false
     },
     {
@@ -142,12 +142,12 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! Customers should get exactly what they see.",
-   "wrongMsg": "Showing something your product isn't would trick customers."
+   "correctMsg": "Right. Customers should get exactly what they see.",
+   "wrongMsg": "Showing something your product isn't would mislead customers."
   },
   {
    "type": "sort",
-   "question": "Honest or not? Sort each card!",
+   "question": "Honest or not? Sort each card.",
    "items": [
     {
      "text": "Using AI to brainstorm 10 post ideas",
@@ -155,19 +155,19 @@ runLesson({
      "why": ""
     },
     {
-     "text": "Asking AI to write a caption, then fixing it to sound like you",
+     "text": "Having AI draft a caption, then editing it in your voice",
      "ok": true,
      "why": ""
     },
     {
-     "text": "Posting another artist's drawing as if you made it",
+     "text": "Posting another artist's drawing as your own",
      "ok": false,
-     "why": "That's copying someone else's work."
+     "why": "That's taking credit for someone else's work."
     },
     {
-     "text": "Using AI to make a fake 5-star review",
+     "text": "Using AI to write a fake 5-star review",
      "ok": false,
-     "why": "Fake reviews trick customers and break the rules."
+     "why": "Fake reviews mislead customers and break the rules."
     },
     {
      "text": "Making an AI background for a sale announcement",
@@ -175,33 +175,33 @@ runLesson({
      "why": ""
     },
     {
-     "text": "An AI photo that shows your product way bigger than it is",
+     "text": "An AI photo that makes your product look bigger than it is",
      "ok": false,
      "why": "Product photos must show the real product."
     }
    ],
-   "correctMsg": "Perfect! You use AI the smart AND honest way.",
+   "correctMsg": "Perfect sort.",
    "wrongMsg": "Check the red cards to see why.",
+   "hint": "Green for honest, red for not honest.",
+   "badge": "HONEST OR NOT?",
    "yesLabel": "Honest",
-   "noLabel": "Not honest",
-   "hint": "Tap green for honest, red for not honest.",
-   "badge": "HONEST OR NOT?"
+   "noLabel": "Not honest"
   },
   {
    "type": "post",
    "plan": "mySocial",
-   "title": "Design a SALE post!",
-   "body": "Make a post announcing a sale or special deal. Use big words that grab attention!",
-   "tip": "AI idea: ask \"Give me 5 short, exciting sale headlines for a ___ business.\""
+   "title": "Design a sale post",
+   "body": "Create a post announcing a sale or special offer. Make the headline grab attention.",
+   "tip": "Try asking AI: \"Give me 5 short sale headlines for a ___ business.\""
   }
  ],
  "badges": [
-    { icon: "crown", name: "AI Design Whiz", earned: true },
+    { icon: "crown", name: "AI Designer", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "trophy", name: "Social Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

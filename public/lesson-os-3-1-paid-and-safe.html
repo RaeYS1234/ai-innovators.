@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Stay Safe!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Safety Champion!</h1>
-    <p class="complete-subtitle">You know how to run your store safely. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great store owner keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every store owner keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,12 +62,12 @@ runLesson({
  "pro": true,
  "tag": "UNIT 3 · LESSON 1",
  "title": "Getting Paid & Staying Safe",
- "subtitle": "Real businesses protect their money AND their privacy. Let's learn how!",
+ "subtitle": "How accounts and payments work, how to protect your privacy, and how to spot scams.",
  "steps": [
   {
    "type": "teach",
    "title": "The Account Age Rule",
-   "body": "Most selling sites and payment apps require the account owner to be <b>18 or older</b>. <b>Under 18?</b> A parent or guardian opens the account and handles the payments, while you run the business. <b>18 or older?</b> The account can be all yours! Either way, never fake your age.",
+   "body": "Most selling sites and payment apps require the account owner to be <b>18 or older</b>. If you're under 18, a parent or guardian opens the account and handles payments while you run the business. Either way, never fake your age.",
    "examples": [
     "Under 18: parent or guardian owns the account",
     "18+: it can be yours"
@@ -77,12 +77,12 @@ runLesson({
   {
    "type": "teach",
    "title": "Keep Private Info Private",
-   "body": "Never put your <b>home address</b>, <b>school</b>, <b>phone number</b>, <b>full name</b>, or <b>birthday</b> in your store. Use your store name and a business email instead, and keep customers' addresses private too.",
+   "body": "Don't put your <b>home address</b>, <b>school</b>, <b>personal phone number</b>, or <b>birthday</b> on your store. Use your store name and a business email, and keep customers' information private too.",
    "examples": [
-    "🏠 Address",
-    "🏫 School",
-    "📱 Phone",
-    "🎂 Birthday"
+    "Address",
+    "School",
+    "Phone",
+    "Birthday"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🔒</div>"
   },
@@ -90,19 +90,19 @@ runLesson({
    "type": "vocab",
    "word": "Scam",
    "pronounce": "say it: SKAM",
-   "definition": "A <b>scam</b> is a trick to steal someone's money or private information.",
-   "example": "\"I paid you too much, please send the extra back with a gift card!\" is a famous scam.",
+   "definition": "A <b>scam</b> is a trick to steal someone's money or personal information.",
+   "example": "\"I paid you too much, send the extra back in gift cards\" is a common scam.",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🚩</div>"
   },
   {
    "type": "teach",
-   "title": "Spot the Scam 🚩",
-   "body": "Red flags: a buyer wants to <b>pay outside the store</b>, says they <b>\"paid too much\"</b> and wants money back, asks for a <b>password or code</b>, or rushes you: <b>\"do it NOW!\"</b> When in doubt, stop and ask someone you trust.",
+   "title": "Spot the Scam",
+   "body": "Red flags: a buyer wants to <b>pay outside the store</b>, says they <b>\"overpaid\"</b> and wants money back, asks for a <b>password or code</b>, or pressures you to <b>act right now</b>. When in doubt, slow down and get a second opinion.",
    "examples": [
-    "🚩 Pay outside the site",
-    "🚩 \"Send the extra back\"",
-    "🚩 Asks for codes",
-    "🚩 Rushes you"
+    "Pay outside the site",
+    "\"Send back the extra\"",
+    "Asks for codes",
+    "Pressure to rush"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🕵️</div>"
   },
@@ -115,7 +115,7 @@ runLesson({
      "correct": true
     },
     {
-     "text": "Type in a fake birthday",
+     "text": "Enter a fake birthday",
      "correct": false
     },
     {
@@ -123,11 +123,11 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Give up on selling forever",
+     "text": "Give up on selling",
      "correct": false
     }
    ],
-   "correctMsg": "Yes! That follows the rules and keeps your store safe.",
+   "correctMsg": "Right. That follows the rules and keeps your store safe.",
    "wrongMsg": "Never fake your age. If you're under 18, a parent or guardian can open the account for your business."
   },
   {
@@ -135,29 +135,29 @@ runLesson({
    "customer": "Sam",
    "avatar": "🕶️",
    "messages": [
-    "I want the $10 bracelet!",
-    "I'll send you $50. Just send me $40 back in gift cards 🎁"
+    "I want the $10 necklace.",
+    "I'll send you $50. Just send $40 back in gift cards."
    ],
    "options": [
     {
-     "text": "No thanks. I only take payments through my store's checkout. (Then I'll block and report the account.)",
+     "text": "No thanks. I only take payments through my store's checkout. (Then block and report the account.)",
      "correct": true
     },
     {
-     "text": "Sure! I'll go buy gift cards now.",
+     "text": "Sure, I'll go buy gift cards.",
      "correct": false
     },
     {
-     "text": "OK, send it to my phone number",
+     "text": "OK, text me your number.",
      "correct": false
     },
     {
-     "text": "Let me check my mom's bank password",
+     "text": "Let me give you my bank login.",
      "correct": false
     }
    ],
-   "correctMsg": "Perfect! That's a classic scam, and you shut it down.",
-   "wrongMsg": "That's a scam! Real customers pay the normal price through the store. Say no, then block and report them.",
+   "correctMsg": "Right. That's a classic overpayment scam.",
+   "wrongMsg": "That's a scam. Real customers pay the normal price through the store. Say no, then block and report them.",
    "sub": "new buyer"
   },
   {
@@ -165,36 +165,36 @@ runLesson({
    "customer": "Unknown buyer",
    "avatar": "❔",
    "messages": [
-    "Cool shop!",
-    "What school do you go to? What's your address? I can pick it up"
+    "Nice shop.",
+    "What school do you go to? What's your address? I can pick it up."
    ],
    "options": [
     {
-     "text": "Thanks! I keep personal info private. You can order through the store and it'll be shipped to you.",
+     "text": "Thanks! I keep personal info private. You can order through the store and it'll ship to you.",
      "correct": true
     },
     {
-     "text": "I go to Lincoln Middle School!",
+     "text": "I go to Lincoln High, come by!",
      "correct": false
     },
     {
-     "text": "My address is on my backpack, I'll send a pic",
+     "text": "My address is on my profile.",
      "correct": false
     },
     {
-     "text": "Come by after school today",
+     "text": "Meet me after school.",
      "correct": false
     }
    ],
-   "correctMsg": "Great job! Friendly, but you kept your private info private.",
-   "wrongMsg": "Never share your school or address. Keep it friendly and point them to the store."
+   "correctMsg": "Right. Polite, but you kept your personal info private.",
+   "wrongMsg": "Never share your school or address with strangers. Keep it friendly and point them to the store."
   },
   {
    "type": "mc",
-   "question": "What's OK to put on your store's \"About Me\" page?",
+   "question": "What's appropriate for your store's \"About\" page?",
    "options": [
     {
-     "text": "Your store name and what you love to make",
+     "text": "Your store name and the story behind what you make",
      "correct": true
     },
     {
@@ -206,16 +206,16 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Your phone number",
+     "text": "Your personal phone number",
      "correct": false
     }
    ],
-   "correctMsg": "Right! Share your story, not your private info.",
-   "wrongMsg": "Only share safe info: your store name and what you make."
+   "correctMsg": "Right. Share your story, not your personal info.",
+   "wrongMsg": "Share safe info only: your store name and what you make."
   },
   {
    "type": "match",
-   "question": "Match each red flag to the safe move.",
+   "question": "Match each red flag to the right response.",
    "pairs": [
     {
      "prompt": "\"Pay me outside the site\"",
@@ -250,10 +250,10 @@ runLesson({
   {
    "type": "build",
    "key": "partner",
-   "question": "Who is on your business team?",
-   "hint": "Lots of founders start solo, and that's great too!",
+   "question": "Who's on your business team?",
+   "hint": "Lots of founders start solo.",
    "choices": [
-    "Just me!",
+    "Just me",
     "A parent or guardian",
     "A friend",
     "A family member",
@@ -264,7 +264,7 @@ runLesson({
   }
  ],
  "badges": [
-    { icon: "crown", name: "Safety Champion", earned: true },
+    { icon: "crown", name: "Safety Pro", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },

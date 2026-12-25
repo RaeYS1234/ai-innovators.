@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Start Challenge!</button>
+    <button class="btn go" id="startBtn">Start Challenge</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Social Media Champion!</h1>
-    <p class="complete-subtitle">You're ready to grow a business online! Here's what you earned:</p>
+    <h1 class="complete-title">Challenge Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every creator keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,35 +62,35 @@ runLesson({
  "pro": true,
  "tag": "🏆 FINAL CHALLENGE",
  "title": "Social Media Challenge",
- "subtitle": "Show everything you learned about social media for business. Score 80% or more for your Certificate of Mastery!",
+ "subtitle": "Show what you've learned about social media for business. Score 80% or higher to earn your Certificate of Mastery.",
  "steps": [
   {
    "type": "mc",
-   "question": "You're 11 and the app is for ages 13+. Who should run your business account?",
+   "question": "Which is the best first post for a new business?",
    "options": [
     {
-     "text": "A parent or guardian",
+     "text": "A short video showing how your product is made",
      "correct": true
     },
     {
-     "text": "You, with a fake birthday",
+     "text": "A photo of your house",
      "correct": false
     },
     {
-     "text": "A stranger who offers",
+     "text": "A post that just says \"buy stuff\"",
      "correct": false
     },
     {
-     "text": "Nobody, use a friend's account",
+     "text": "A copied video from a big brand",
      "correct": false
     }
    ],
-   "correctMsg": "Right!",
-   "wrongMsg": "Never fake your age. Under 13, a parent or guardian runs it."
+   "correctMsg": "Right.",
+   "wrongMsg": "Behind-the-scenes content is a strong way to introduce your brand."
   },
   {
    "type": "sort",
-   "question": "Post or Not?",
+   "question": "Post or not?",
    "items": [
     {
      "text": "A photo of your cookies on a plate",
@@ -98,9 +98,9 @@ runLesson({
      "why": ""
     },
     {
-     "text": "\"We're at Lincoln School, come see us!\"",
+     "text": "\"We're at Lincoln High right now, come see us!\"",
      "ok": false,
-     "why": "Never share your school or where you are."
+     "why": "Never share your school or live location."
     },
     {
      "text": "A video of your hands painting a phone case",
@@ -108,24 +108,24 @@ runLesson({
      "why": ""
     },
     {
-     "text": "Your phone number for orders",
+     "text": "Your personal phone number for orders",
      "ok": false,
-     "why": "Never share your phone number."
+     "why": "Never share your personal phone number."
     }
    ],
-   "correctMsg": "Perfect sort!",
+   "correctMsg": "Perfect sort.",
    "wrongMsg": "Check the red cards to see why."
   },
   {
    "type": "mc",
-   "question": "Which caption follows the Hook + Info + Call to Action formula?",
+   "question": "Which caption follows the hook + info + call to action formula?",
    "options": [
     {
-     "text": "Glow stickers are HERE! 🌙 20 waterproof stars. Tap the link to shop!",
+     "text": "New matte cases just dropped. 6 colors. Tap the link to shop.",
      "correct": true
     },
     {
-     "text": "stickers",
+     "text": "cases",
      "correct": false
     },
     {
@@ -133,16 +133,16 @@ runLesson({
      "correct": false
     },
     {
-     "text": "I like stickers",
+     "text": "I like cases",
      "correct": false
     }
    ],
-   "correctMsg": "Yes!",
+   "correctMsg": "Right.",
    "wrongMsg": "Hook + info + call to action."
   },
   {
    "type": "mc",
-   "question": "Which hashtags fit a post about dog treats you bake?",
+   "question": "Which hashtags fit a post about homemade dog treats?",
    "options": [
     {
      "text": "#dogtreats #homemade #doglover",
@@ -161,15 +161,15 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right!",
+   "correctMsg": "Right.",
    "wrongMsg": "Hashtags should match the post."
   },
   {
    "type": "mc",
-   "question": "What's the BEST hook for a video?",
+   "question": "Which is the best hook for a video?",
    "options": [
     {
-     "text": "\"Watch these plain cookies turn into rainbows!\"",
+     "text": "\"This took 6 hours to make. Watch it come together.\"",
      "correct": true
     },
     {
@@ -185,7 +185,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Exciting!",
+   "correctMsg": "Right.",
    "wrongMsg": "Hooks grab attention in the first seconds."
   },
   {
@@ -194,17 +194,17 @@ runLesson({
    "story": "Your video got 300 views, 24 likes, and 6 comments.",
    "equation": "(24 + 6) ÷ 300 × 100 = ?",
    "answer": 10,
-   "correctMsg": "Yes! 10%.",
+   "correctMsg": "Right. 10%.",
    "wrongMsg": "Add likes and comments (30), divide by views (300), × 100.",
    "prefix": "",
    "suffix": "%"
   },
   {
    "type": "mc",
-   "question": "Is it OK to use AI to make a fake 5-star review?",
+   "question": "Is it OK to use AI to write a fake 5-star review?",
    "options": [
     {
-     "text": "No, fake reviews trick customers",
+     "text": "No, fake reviews mislead customers",
      "correct": true
     },
     {
@@ -216,11 +216,11 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Only one",
+     "text": "Just one",
      "correct": false
     }
    ],
-   "correctMsg": "Exactly!",
+   "correctMsg": "Right.",
    "wrongMsg": "Fake reviews are dishonest and break the rules."
   },
   {
@@ -228,7 +228,7 @@ runLesson({
    "customer": "Unknown account",
    "avatar": "❔",
    "messages": [
-    "Cool shop! What's your address? I'll come pick up an order."
+    "Nice shop. What's your address? I'll come pick up an order."
    ],
    "options": [
     {
@@ -236,24 +236,24 @@ runLesson({
      "correct": true
     },
     {
-     "text": "Sure, it's 12 Oak Street!",
+     "text": "Sure, it's 12 Oak Street.",
      "correct": false
     },
     {
-     "text": "Come by after school",
+     "text": "Come by after school.",
      "correct": false
     },
     {
-     "text": "I'll send it in a DM",
+     "text": "I'll DM it to you.",
      "correct": false
     }
    ],
-   "correctMsg": "Perfect!",
+   "correctMsg": "Right.",
    "wrongMsg": "Never share your address. Block and report the account."
   },
   {
    "type": "mc",
-   "question": "Your how-to videos get way more engagement than anything else. What should you do?",
+   "question": "Your how-to videos get much more engagement than anything else. What should you do?",
    "options": [
     {
      "text": "Make more how-to videos",
@@ -272,19 +272,19 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Follow the data.",
-   "wrongMsg": "Do more of what your audience loves."
+   "correctMsg": "Right.",
+   "wrongMsg": "Do more of what your audience responds to."
   },
   {
    "type": "chat",
    "customer": "Comment from Ava",
    "avatar": "👧",
    "messages": [
-    "Do you ship to Texas? 🤠"
+    "Do you ship to Texas?"
    ],
    "options": [
     {
-     "text": "Hi Ava! Yes, we ship to Texas! 🚚 Tap the link in our bio to order!",
+     "text": "Hi Ava, yes, we ship to Texas. Order through the link in our bio.",
      "correct": true
     },
     {
@@ -300,8 +300,8 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Great reply!",
-   "wrongMsg": "Answer kindly and add a call to action."
+   "correctMsg": "Good reply.",
+   "wrongMsg": "Answer politely and make it easy to buy."
   }
  ],
  "finishLink": {
@@ -314,7 +314,7 @@ runLesson({
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "trophy", name: "Social Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Start Writing!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Caption Champ!</h1>
-    <p class="complete-subtitle">You can write captions that work. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every creator keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,24 +62,24 @@ runLesson({
  "pro": true,
  "tag": "UNIT 2 · LESSON 2",
  "title": "Captions & Hashtags",
- "subtitle": "The right words help people find you and buy from you. Let's write some!",
+ "subtitle": "Write captions that get people to act, and hashtags that help them find you.",
  "steps": [
   {
    "type": "vocab",
    "word": "Call to Action",
    "pronounce": "say it: KALL too AK-shun",
    "definition": "A <b>call to action</b> tells people what to do next.",
-   "example": "\"Tap the link to shop!\" or \"Comment your favorite color!\"",
+   "example": "\"Tap the link to shop\" or \"Comment your favorite color.\"",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">👉</div>"
   },
   {
    "type": "teach",
    "title": "The Caption Formula",
-   "body": "<b>Hook</b> (grab attention) + <b>Info</b> (what it is) + <b>Call to action</b> (what to do next).<br>Example: \"NEW glow stickers just dropped! 🌙 20 waterproof stars per pack. Tap the link to get yours!\"",
+   "body": "<b>Hook</b> (grab attention) + <b>Info</b> (what it is) + <b>Call to action</b> (what to do next).<br>Example: \"New matte phone cases just dropped. 6 colors, fits iPhone 13-16. Link in bio to shop.\"",
    "examples": [
-    "🪝 Hook",
-    "ℹ️ Info",
-    "👉 Call to action"
+    "Hook",
+    "Info",
+    "Call to action"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">✍️</div>"
   },
@@ -87,30 +87,30 @@ runLesson({
    "type": "vocab",
    "word": "Hashtag",
    "pronounce": "say it: HASH-tag",
-   "definition": "A <b>hashtag</b> is a word with # in front, like #handmade. It helps people who like that topic find your post.",
-   "example": "#smallbusiness #stickers",
+   "definition": "A <b>hashtag</b> is a word or phrase with # in front, like #handmade. It helps people interested in that topic find your post.",
+   "example": "#smallbusiness #handmadejewelry",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">#️⃣</div>"
   },
   {
    "type": "teach",
    "title": "Hashtag Rules",
-   "body": "Use <b>a few hashtags that match the post</b>. Too many looks spammy! Never use hashtags that have nothing to do with your post just to get views.",
+   "body": "Use <b>a few hashtags that actually match the post</b>. Too many looks spammy. Don't use unrelated hashtags just to get views.",
    "examples": [
-    "✅ #handmade on a handmade post",
-    "❌ #puppies on a sticker post"
+    "Good: #handmade on a handmade post",
+    "Bad: #puppies on a phone case post"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🏷️</div>"
   },
   {
    "type": "mc",
-   "question": "Which caption follows the formula BEST?",
+   "question": "Which caption follows the formula best?",
    "options": [
     {
-     "text": "Rainbow bracelets are BACK! 🌈 Made by hand, 6 colors. Tap the link to shop!",
+     "text": "Our best-selling candle is back in stock. Hand-poured, 40-hour burn time. Tap the link to grab one.",
      "correct": true
     },
     {
-     "text": "bracelets",
+     "text": "candles",
      "correct": false
     },
     {
@@ -122,15 +122,15 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Hook + info + call to action.",
+   "correctMsg": "Right. Hook + info + call to action.",
    "wrongMsg": "Use the formula: hook + info + call to action."
   },
   {
    "type": "mc",
-   "question": "Which hashtags fit a post about handmade bookmarks?",
+   "question": "Which hashtags fit a post about handmade candles?",
    "options": [
     {
-     "text": "#handmade #bookmarks #booklover",
+     "text": "#handmadecandles #soycandle #smallbusiness",
      "correct": true
     },
     {
@@ -146,22 +146,22 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! They match the post, so book lovers can find it.",
-   "wrongMsg": "Hashtags should match the post. Book lovers search for book hashtags!"
+   "correctMsg": "Right. They match the post, so the right people find it.",
+   "wrongMsg": "Hashtags should match what the post is about."
   },
   {
    "type": "post",
    "plan": "mySocial",
-   "title": "Design your first post!",
-   "body": "Pick a background and picture, add big words, write a caption with a call to action, and pick a few hashtags. Watch the likes grow as your post gets better!",
-   "tip": "Try the caption formula: Hook + Info + Call to action."
+   "title": "Design your first post",
+   "body": "Pick a background and picture, add headline text, write a caption with a call to action, and choose a few hashtags. The preview updates as you go.",
+   "tip": "Use the caption formula: hook + info + call to action."
   },
   {
    "type": "mc",
-   "question": "Your caption says \"New stickers!\" What would make it better?",
+   "question": "Your caption just says \"New stuff.\" What would improve it most?",
    "options": [
     {
-     "text": "Add info and a call to action, like \"Tap the link to shop!\"",
+     "text": "Add details and a call to action, like \"Link in bio to shop\"",
      "correct": true
     },
     {
@@ -169,25 +169,25 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Make it all capital letters",
+     "text": "Put it in all caps",
      "correct": false
     },
     {
-     "text": "Remove the words completely",
+     "text": "Remove the caption entirely",
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Tell people what it is and what to do next.",
-   "wrongMsg": "Every caption needs a call to action, so people know what to do next."
+   "correctMsg": "Right. Tell people what it is and what to do next.",
+   "wrongMsg": "Every caption needs a call to action so people know what to do next."
   }
  ],
  "badges": [
-    { icon: "crown", name: "Caption Champ", earned: true },
+    { icon: "crown", name: "Caption Pro", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "trophy", name: "Social Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Let's Learn!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Bank Expert!</h1>
-    <p class="complete-subtitle">You know how banks and interest work. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every investor keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,20 +62,20 @@ runLesson({
  "pro": true,
  "tag": "UNIT 1 · LESSON 3",
  "title": "Banks & Interest",
- "subtitle": "Banks keep money safe AND can pay you for saving. Let's see how!",
+ "subtitle": "How savings accounts work and how interest pays you.",
  "steps": [
   {
    "type": "vocab",
    "word": "Interest",
    "pronounce": "say it: IN-trust",
-   "definition": "<b>Interest</b> is money a bank pays you for keeping your savings there. (It's also what you pay extra when you borrow money!)",
+   "definition": "<b>Interest</b> is money a bank pays you for keeping your savings there. (It's also what you pay extra when you borrow money.)",
    "example": "You save $100 and the bank pays 4% a year, so you earn $4.",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🏦</div>"
   },
   {
    "type": "teach",
    "title": "Why Use a Bank?",
-   "body": "A savings account keeps money <b>safer</b> than a piggy bank (no losing it or spending it on a whim), and the bank pays you <b>interest</b>. In the US, bank savings are usually insured by the <b>FDIC</b> up to $250,000, so you won't lose it if the bank has problems.",
+   "body": "A savings account keeps money <b>safer</b> than cash at home (harder to lose or spend on impulse), and the bank pays you <b>interest</b>. In the US, bank savings are usually insured by the <b>FDIC</b> up to $250,000, so you won't lose it if the bank has problems.",
    "examples": [
     "🔒 Safer",
     "💸 Earns interest",
@@ -86,7 +86,7 @@ runLesson({
   {
    "type": "teach",
    "title": "Who Can Open an Account?",
-   "body": "<b>Under 18?</b> A parent or guardian usually opens the account with you (sometimes called a joint or custodial account). <b>18 or older?</b> You can open your own. Banks need real ID info, so never fake your age.",
+   "body": "<b>Under 18?</b> You'll usually open it with a parent or guardian. <b>18 or older?</b> You can open your own. Banks require real ID, so never fake your age.",
    "examples": [
     "Under 18: open it with a parent or guardian",
     "18+: open your own"
@@ -99,7 +99,7 @@ runLesson({
    "story": "You save $200 in an account that pays 5% interest a year.",
    "equation": "5% of $200 = ?",
    "answer": 10,
-   "correctMsg": "Yes! You earn $10 in one year for doing nothing!",
+   "correctMsg": "Right. You earn $10 in a year without doing anything.",
    "wrongMsg": "5% means 5 out of every 100. So $200 earns $10.",
    "prefix": "$",
    "suffix": ""
@@ -110,14 +110,14 @@ runLesson({
    "story": "You earn $10 interest each year on your $200. How much interest after 3 years?",
    "equation": "$10 × 3 = ?",
    "answer": 30,
-   "correctMsg": "Right! $30 of interest.",
+   "correctMsg": "Right. $30 in interest.",
    "wrongMsg": "$10 each year times 3 years.",
    "prefix": "$",
    "suffix": ""
   },
   {
    "type": "mc",
-   "question": "Why might a savings account be better than a piggy bank?",
+   "question": "Why might a savings account be better than keeping cash at home?",
    "options": [
     {
      "text": "It's safer and pays you interest",
@@ -128,7 +128,7 @@ runLesson({
      "correct": false
     },
     {
-     "text": "It has no rules at all",
+     "text": "It has no rules",
      "correct": false
     },
     {
@@ -136,8 +136,8 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Exactly! Safer and it grows.",
-   "wrongMsg": "Banks keep money safer and pay interest. Piggy banks pay 0%."
+   "correctMsg": "Right. Safer, and it grows.",
+   "wrongMsg": "Banks keep money safer and pay interest. Cash at home earns 0%."
   },
   {
    "type": "mc",
@@ -160,7 +160,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! Borrowing costs money. That's why debt can be tricky.",
+   "correctMsg": "Right. Borrowing costs money, which is why debt can get expensive.",
    "wrongMsg": "When you borrow, you pay interest, which means paying back MORE than you borrowed."
   },
   {
@@ -170,8 +170,8 @@ runLesson({
    "choices": [
     "A savings account at a bank",
     "A high-yield savings account",
-    "A piggy bank for now",
-    "A credit union account"
+    "A credit union account",
+    "Cash for now"
    ],
    "placeholder": "Type your own",
    "max": 60,
@@ -184,7 +184,7 @@ runLesson({
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "money", name: "Money Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

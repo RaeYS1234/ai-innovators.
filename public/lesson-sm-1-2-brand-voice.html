@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Find My Voice!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Brand Voice Pro!</h1>
-    <p class="complete-subtitle">Your business has a personality now. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every creator keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,62 +62,62 @@ runLesson({
  "pro": true,
  "tag": "UNIT 1 · LESSON 2",
  "title": "Find Your Brand Voice",
- "subtitle": "Every business has a personality. Let's find YOURS!",
+ "subtitle": "Every brand has a personality. Define yours so every post sounds like you.",
  "steps": [
   {
    "type": "vocab",
    "word": "Brand Voice",
    "pronounce": "say it: BRAND voys",
    "definition": "Your <b>brand voice</b> is the personality of your business: how it sounds when it talks to people.",
-   "example": "A toy shop might sound playful and silly. A bank sounds calm and serious.",
+   "example": "A streetwear brand might sound bold and confident. A bank sounds calm and professional.",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🗣️</div>"
   },
   {
    "type": "teach",
    "title": "Pick 3 Brand Words",
-   "body": "Choose 3 words that describe how you want people to feel, like <b>fun</b>, <b>kind</b>, <b>creative</b>, or <b>cozy</b>. Then every post should sound like those words!",
+   "body": "Choose 3 words for how you want people to feel about your brand, like <b>bold</b>, <b>friendly</b>, <b>minimal</b>, or <b>cozy</b>. Every post should match those words.",
    "examples": [
-    "😄 Fun",
-    "💖 Kind",
-    "🎨 Creative",
-    "☕ Cozy"
+    "Bold",
+    "Friendly",
+    "Minimal",
+    "Cozy"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🎨</div>"
   },
   {
    "type": "teach",
-   "title": "Same Voice Everywhere",
-   "body": "Use the same colors, the same kind of pictures, and the same voice in every post. When people see a post, they should think: <b>\"That's definitely them!\"</b>",
+   "title": "Stay Consistent",
+   "body": "Use the same colors, the same style of photos, and the same voice in every post. When people see your content, they should recognize it as yours right away.",
    "examples": [
-    "🎨 Same colors",
-    "🖼️ Same style",
-    "🗣️ Same voice"
+    "Same colors",
+    "Same style",
+    "Same voice"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🔁</div>"
   },
   {
    "type": "mc",
-   "question": "A brand's words are \"fun, bright, and silly.\" Which caption fits?",
+   "question": "A brand's words are \"clean, confident, minimal.\" Which caption fits?",
    "options": [
     {
-     "text": "Our stickers are SO shiny they might wave at you! 👋✨",
+     "text": "New drop. Same quality. Link in bio.",
      "correct": true
+    },
+    {
+     "text": "OMG you guys!!! 😍😍😍 new stuff!!!",
+     "correct": false
     },
     {
      "text": "Product available. Purchase now.",
      "correct": false
     },
     {
-     "text": "Sticker inventory has been updated.",
-     "correct": false
-    },
-    {
-     "text": "We regret to inform you of new stickers.",
+     "text": "We regret to inform you of new stock.",
      "correct": false
     }
    ],
-   "correctMsg": "Yes! That caption is fun, bright, and silly.",
-   "wrongMsg": "Match the brand words! A fun brand should sound playful."
+   "correctMsg": "Right. Short and confident matches that brand.",
+   "wrongMsg": "Match the brand words. A minimal brand keeps captions short and clean."
   },
   {
    "type": "mc",
@@ -128,7 +128,7 @@ runLesson({
      "correct": true
     },
     {
-     "text": "Because changing colors is against the law",
+     "text": "Because changing colors is illegal",
      "correct": false
     },
     {
@@ -136,11 +136,11 @@ runLesson({
      "correct": false
     },
     {
-     "text": "It doesn't matter at all",
+     "text": "It doesn't matter",
      "correct": false
     }
    ],
-   "correctMsg": "Exactly! Being consistent helps people remember you.",
+   "correctMsg": "Right. Consistency makes your brand memorable.",
    "wrongMsg": "Consistent colors and style help people recognize your brand."
   },
   {
@@ -148,8 +148,8 @@ runLesson({
    "question": "Match each business to the voice that fits.",
    "pairs": [
     {
-     "prompt": "Toy shop",
-     "answer": "Playful and silly"
+     "prompt": "Streetwear brand",
+     "answer": "Bold and confident"
     },
     {
      "prompt": "Pet sitting",
@@ -160,7 +160,7 @@ runLesson({
      "answer": "Creative and colorful"
     },
     {
-     "prompt": "Study tutoring",
+     "prompt": "Tutoring",
      "answer": "Helpful and encouraging"
     }
    ]
@@ -168,15 +168,15 @@ runLesson({
   {
    "type": "build",
    "key": "voice",
-   "question": "Pick YOUR 3 brand words.",
-   "hint": "Type 3 words, like: fun, kind, creative",
+   "question": "Pick your 3 brand words.",
+   "hint": "Type 3 words, like: bold, friendly, minimal",
    "choices": [
-    "Fun, kind, creative",
-    "Cozy, friendly, calm",
-    "Bold, bright, exciting",
-    "Helpful, smart, caring"
+    "Bold, confident, minimal",
+    "Friendly, helpful, honest",
+    "Creative, colorful, fun",
+    "Calm, cozy, warm"
    ],
-   "placeholder": "e.g. fun, sparkly, friendly",
+   "placeholder": "e.g. clean, modern, friendly",
    "max": 60,
    "plan": "mySocial"
   },
@@ -184,20 +184,20 @@ runLesson({
    "type": "build",
    "key": "bio",
    "question": "Write a short bio for your business page.",
-   "hint": "1 sentence: what you do + your voice. No private info!",
-   "placeholder": "e.g. Sparkly handmade stickers that make every water bottle smile ✨",
-   "tip": "Ask an AI: \"Write 5 short, fun bios for a business that sells ___.\" Pick one and make it yours.",
+   "hint": "One sentence: what you do, in your brand voice. No personal info.",
+   "placeholder": "e.g. Hand-poured candles for calm nights. Small batches, shipped weekly.",
+   "tip": "Try asking an AI: \"Write 5 short bios for a business that sells ___ in a ___ tone.\" Pick one and edit it.",
    "max": 120,
    "plan": "mySocial"
   }
  ],
  "badges": [
-    { icon: "crown", name: "Voice Finder", earned: true },
+    { icon: "crown", name: "Brand Builder", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "trophy", name: "Social Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

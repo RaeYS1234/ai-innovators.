@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Start Challenge!</button>
+    <button class="btn go" id="startBtn">Start Challenge</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Investing Champion!</h1>
-    <p class="complete-subtitle">You're a smart saver and investor! Here's what you earned:</p>
+    <h1 class="complete-title">Challenge Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every investor keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,7 +62,7 @@ runLesson({
  "pro": true,
  "tag": "🏆 FINAL CHALLENGE",
  "title": "Investing Challenge",
- "subtitle": "Show everything you learned about saving and investing. Score 80% or more for your Certificate of Mastery!",
+ "subtitle": "Show what you've learned about saving and investing. Score 80% or higher to earn your Certificate of Mastery.",
  "steps": [
   {
    "type": "mc",
@@ -85,7 +85,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes!",
+   "correctMsg": "Right.",
    "wrongMsg": "Save first, then spend."
   },
   {
@@ -94,7 +94,7 @@ runLesson({
    "story": "A bike costs $120. You save $10 a week.",
    "equation": "$120 ÷ $10 = ?",
    "answer": 12,
-   "correctMsg": "Yes! 12 weeks.",
+   "correctMsg": "Right. 12 weeks.",
    "wrongMsg": "Divide cost by weekly savings.",
    "prefix": "",
    "suffix": " weeks"
@@ -105,7 +105,7 @@ runLesson({
    "story": "You save $300 at 4% interest for one year.",
    "equation": "4% of $300 = ?",
    "answer": 12,
-   "correctMsg": "Right! $12.",
+   "correctMsg": "Right. $12.",
    "wrongMsg": "4 out of every 100. $300 × 0.04 = $12.",
    "prefix": "$",
    "suffix": ""
@@ -131,7 +131,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes!",
+   "correctMsg": "Right.",
    "wrongMsg": "Interest on interest = snowball."
   },
   {
@@ -140,7 +140,7 @@ runLesson({
    "story": "Money grows 9% a year. About how many years to double?",
    "equation": "72 ÷ 9 = ?",
    "answer": 8,
-   "correctMsg": "Yes! About 8 years.",
+   "correctMsg": "Right. About 8 years.",
    "wrongMsg": "72 ÷ 9 = 8.",
    "prefix": "",
    "suffix": " years"
@@ -166,7 +166,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right!",
+   "correctMsg": "Right.",
    "wrongMsg": "A stock is a small piece of a company."
   },
   {
@@ -194,7 +194,7 @@ runLesson({
      "why": "That's a scam red flag."
     }
    ],
-   "correctMsg": "Perfect!",
+   "correctMsg": "Right.",
    "wrongMsg": "Check the red cards to see why.",
    "badge": "LOWER OR HIGHER RISK?",
    "yesLabel": "Lower risk",
@@ -221,7 +221,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes!",
+   "correctMsg": "Right.",
    "wrongMsg": "More time = bigger snowball."
   },
   {
@@ -237,7 +237,7 @@ runLesson({
      "correct": true
     },
     {
-     "text": "Sending now!",
+     "text": "Sending now.",
      "correct": false
     },
     {
@@ -249,32 +249,32 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Perfect!",
+   "correctMsg": "Right.",
    "wrongMsg": "Guarantees, gift cards, and pressure = scam."
   },
   {
    "type": "mc",
-   "question": "You're 15 and want to start investing. What's the right move?",
+   "question": "What does diversification mean?",
    "options": [
     {
-     "text": "Ask a parent or guardian about a custodial account",
+     "text": "Spreading money across many different investments",
      "correct": true
     },
     {
-     "text": "Use a fake birthday on an app",
+     "text": "Putting all your money in one stock",
      "correct": false
     },
     {
-     "text": "Send money to an online stranger",
+     "text": "Keeping cash under your bed",
      "correct": false
     },
     {
-     "text": "Borrow a friend's account",
+     "text": "Only investing in companies you've heard of",
      "correct": false
     }
    ],
-   "correctMsg": "Right!",
-   "wrongMsg": "Under 18, a parent or guardian can open a custodial account."
+   "correctMsg": "Right.",
+   "wrongMsg": "Diversifying means not putting all your eggs in one basket."
   }
  ],
  "finishLink": {
@@ -287,7 +287,7 @@ runLesson({
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "money", name: "Money Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

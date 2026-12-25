@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Let's Learn!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Investing Insider!</h1>
-    <p class="complete-subtitle">You know the main kinds of investments. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every investor keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,7 +62,7 @@ runLesson({
  "pro": true,
  "tag": "UNIT 2 · LESSON 2",
  "title": "Stocks, Bonds & Funds",
- "subtitle": "What does investing actually mean? Let's meet stocks, bonds, and funds!",
+ "subtitle": "What investing actually means, and the main types of investments.",
  "steps": [
   {
    "type": "vocab",
@@ -104,7 +104,7 @@ runLesson({
   {
    "type": "teach",
    "title": "Investing Is for the Long Run",
-   "body": "The stock market goes up and down, sometimes a lot! Over long periods (like 10+ years), it has grown on average, but there are no guarantees. That's why people invest money they won't need for a long time.",
+   "body": "The stock market goes up and down, sometimes a lot. Over long periods (like 10+ years), it has grown on average, but there are no guarantees. That's why people invest money they won't need for a long time.",
    "examples": [
     "📉 Short term: bumpy",
     "📈 Long term: has grown on average"
@@ -154,7 +154,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! A share = a tiny piece of ownership.",
+   "correctMsg": "Right. A share is a small piece of ownership.",
    "wrongMsg": "A stock is a small piece of ownership in a company."
   },
   {
@@ -178,7 +178,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! Spreading out lowers risk.",
+   "correctMsg": "Right. Spreading money out lowers risk.",
    "wrongMsg": "Index funds own many companies, so the risk is spread out. (They can still go down.)"
   }
  ],
@@ -188,7 +188,7 @@ runLesson({
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "money", name: "Money Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

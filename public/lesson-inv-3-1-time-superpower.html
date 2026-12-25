@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Time Is Your Superpower | AI Innovators</title>
+<title>Why Starting Early Matters | AI Innovators</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lesson-shared.css">
@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Let's Go!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Time Master!</h1>
-    <p class="complete-subtitle">You know why starting early is powerful. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every investor keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -61,13 +61,13 @@ runLesson({
  "courseUrl": "course-investing.html",
  "pro": true,
  "tag": "UNIT 3 · LESSON 1",
- "title": "Time Is Your Superpower",
- "subtitle": "Young investors have a secret weapon: time! Let's see why starting early matters.",
+ "title": "Why Starting Early Matters",
+ "subtitle": "Why time is the biggest advantage young investors have, and how inflation works.",
  "steps": [
   {
    "type": "teach",
    "title": "Start Early, Win Big",
-   "body": "Because of compounding, money you invest <b>early</b> has more years to snowball. Someone who starts at 15 can end up with way more than someone who starts at 35, even if they put in less!",
+   "body": "Because of compounding, money you invest <b>early</b> has more years to snowball. Someone who starts at 15 can end up with much more than someone who starts at 35, even if they put in less.",
    "examples": [
     "⏰ More years",
     "❄️ Bigger snowball"
@@ -78,7 +78,7 @@ runLesson({
    "type": "grow",
    "plan": "myMoney",
    "title": "Start early vs. start late",
-   "body": "Add $50 a month at a 7% example rate. Slide the years from 10 to 40 and watch what happens to the growth!",
+   "body": "Add $50 a month at a 7% example rate. Slide the years from 10 to 40 and watch the growth.",
    "start": 0,
    "monthly": 50,
    "rate": 7,
@@ -86,7 +86,7 @@ runLesson({
    "goal": {
     "target": 50000
    },
-   "tip": "40 years of $50 a month is $24,000 put in, but look at the total! (Example rate, not a promise.)"
+   "tip": "40 years of $50 a month is $24,000 put in. Compare that to the total. Example rate, not a promise."
   },
   {
    "type": "vocab",
@@ -127,7 +127,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Ava's money has 30 more years to snowball.",
+   "correctMsg": "Right. Ava's money has 30 more years to grow.",
    "wrongMsg": "Starting earlier gives compounding way more time to work."
   },
   {
@@ -151,7 +151,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! That's inflation eating your money.",
+   "correctMsg": "Right. That's inflation reducing your buying power.",
    "wrongMsg": "With 0% interest, inflation makes your money worth a little less each year."
   },
   {
@@ -160,19 +160,19 @@ runLesson({
    "story": "A $100 item gets 3% more expensive in one year.",
    "equation": "$100 + 3% = ?",
    "answer": 103,
-   "correctMsg": "Yes! $103.",
+   "correctMsg": "Right. $103.",
    "wrongMsg": "3% of $100 is $3. $100 + $3 = $103.",
    "prefix": "$",
    "suffix": ""
   }
  ],
  "badges": [
-    { icon: "crown", name: "Time Master", earned: true },
+    { icon: "crown", name: "Long-Term Thinker", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "money", name: "Money Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

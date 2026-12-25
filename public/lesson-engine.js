@@ -384,14 +384,14 @@
     function renderVocab(s, c) {
       c.innerHTML = `
         <div class="vocab-card">
-          <div class="vocab-badge">NEW WORD!</div>
+          <div class="vocab-badge">${config.pro ? "KEY TERM" : "NEW WORD!"}</div>
           ${s.icon ? `<div class="teach-icon">${s.icon}</div>` : ""}
           <div class="vocab-word">${s.word}</div>
           ${s.pronounce ? `<div class="vocab-pronounce">${s.pronounce}</div>` : ""}
           <div class="vocab-definition">${s.definition}</div>
           ${s.example ? `<div class="vocab-example"><b>Example:</b> ${s.example}</div>` : ""}
         </div>
-        <div class="action-bar"><button class="btn go" onclick="window._lessonNext()">Got it!</button></div>`;
+        <div class="action-bar"><button class="btn go" onclick="window._lessonNext()">${config.pro ? "Continue" : "Got it!"}</button></div>`;
       // Magical "new word!" chime
       if (window.AIISound) window.AIISound.vocab();
     }
@@ -405,7 +405,7 @@
           <div class="teach-body">${s.body}</div>
           ${examples}
         </div>
-        <div class="action-bar"><button class="btn go" onclick="window._lessonNext()">Got it!</button></div>`;
+        <div class="action-bar"><button class="btn go" onclick="window._lessonNext()">${config.pro ? "Continue" : "Got it!"}</button></div>`;
     }
 
     function renderMC(s, c) {
@@ -687,7 +687,7 @@
         correct++; xp += 10; confettiBurst();
         if (window.AIISound) window.AIISound.correct();
         // Nova drops in to cheer every 2 correct answers
-        if (correct % 2 === 0) setTimeout(showNovaPopup, 1400);
+        if (!config.pro && correct % 2 === 0) setTimeout(showNovaPopup, 1400);
       } else {
         hearts--;
         const h = H();

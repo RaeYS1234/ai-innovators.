@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Let's Go!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Social Starter!</h1>
-    <p class="complete-subtitle">You know how businesses use social media. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every creator keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,32 +62,32 @@ runLesson({
  "pro": true,
  "tag": "UNIT 1 · LESSON 1",
  "title": "Social Media for Business",
- "subtitle": "Businesses use social media to find customers and share their story. Let's learn how!",
+ "subtitle": "How businesses use social media to find customers and build a brand.",
  "steps": [
   {
    "type": "vocab",
    "word": "Social Media",
    "pronounce": "say it: SO-shul MEE-dee-uh",
-   "definition": "<b>Social media</b> are apps and websites where people share posts, photos, and videos with each other.",
+   "definition": "<b>Social media</b> are apps and websites where people share posts, photos, and videos.",
    "example": "A bakery posts a video of fresh cookies coming out of the oven.",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">📱</div>"
   },
   {
    "type": "teach",
    "title": "How Businesses Use Social Media",
-   "body": "Businesses post to <b>show their products</b>, <b>share their story</b>, <b>talk with customers</b>, and <b>tell people about deals</b>. A good post makes people think: \"I want that!\"",
+   "body": "Businesses post to <b>show their products</b>, <b>tell their story</b>, <b>talk with customers</b>, and <b>announce deals</b>. The goal of every post is to make the right people think: \"I want that.\"",
    "examples": [
-    "🎁 Show products",
-    "📖 Share the story",
-    "💬 Talk to customers",
-    "🎉 Share deals"
+    "Show products",
+    "Tell the story",
+    "Talk to customers",
+    "Announce deals"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">📣</div>"
   },
   {
    "type": "teach",
    "title": "The Age Rule",
-   "body": "Most social media apps require users to be at least <b>13</b>. <b>Under 13?</b> A parent or guardian runs the business account, and you're the creative director who plans the posts. <b>13 or older?</b> You can run it yourself, following the app's rules for your age. Never fake your age!",
+   "body": "Most social media apps require users to be at least <b>13</b>. If you're younger, a parent or guardian can run the business account while you plan and create the content. If you're 13 or older, you can run it yourself, following the app's rules. Never fake your age.",
    "examples": [
     "Under 13: parent or guardian runs it",
     "13+: follow the app's rules"
@@ -96,7 +96,7 @@ runLesson({
   },
   {
    "type": "mc",
-   "question": "Which is a GOOD reason for a business to post on social media?",
+   "question": "Which is a good reason for a business to post on social media?",
    "options": [
     {
      "text": "To show new products to people who might buy them",
@@ -115,19 +115,19 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Showing products to the right people is what business posts are for.",
-   "wrongMsg": "Business posts should show products, share the story, or talk with customers."
+   "correctMsg": "Right. Business posts should get the right people interested.",
+   "wrongMsg": "Business posts should show products, tell the story, or connect with customers."
   },
   {
    "type": "mc",
-   "question": "You're 10 and want a business account on an app that's for ages 13+. What should you do?",
+   "question": "You're 10 and want a business account on an app that requires users to be 13+. What should you do?",
    "options": [
     {
      "text": "Have a parent or guardian run the account for your business",
      "correct": true
     },
     {
-     "text": "Type in a fake birthday",
+     "text": "Enter a fake birthday",
      "correct": false
     },
     {
@@ -139,12 +139,12 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! That follows the rules and keeps you safe.",
+   "correctMsg": "Right. That follows the rules and keeps you safe.",
    "wrongMsg": "Never fake your age. If you're under 13, a parent or guardian can run the account."
   },
   {
    "type": "match",
-   "question": "Match each word to what it means.",
+   "question": "Match each term to what it means.",
    "pairs": [
     {
      "prompt": "Post",
@@ -156,7 +156,7 @@ runLesson({
     },
     {
      "prompt": "Comment",
-     "answer": "A message someone writes on a post"
+     "answer": "A message someone leaves on a post"
     },
     {
      "prompt": "Share",
@@ -166,39 +166,39 @@ runLesson({
   },
   {
    "type": "chat",
-   "customer": "Business partner",
+   "customer": "Your co-founder",
    "avatar": "🧑",
    "messages": [
-    "Our business account is all set up! 🎉",
-    "What should our very first post be?"
+    "The business account is set up.",
+    "What should our first post be?"
    ],
    "options": [
     {
-     "text": "How about a short video showing how I make our product, with a caption saying we're open?",
+     "text": "A short video showing how we make our product, with a caption saying we're open for orders.",
      "correct": true
     },
     {
-     "text": "Let's post my school picture and our address!",
+     "text": "My school photo and our address.",
      "correct": false
     },
     {
-     "text": "Let's just post 'buy stuff'",
+     "text": "Just \"buy stuff.\"",
      "correct": false
     },
     {
-     "text": "Let's copy a famous company's video",
+     "text": "Copy a big brand's video.",
      "correct": false
     }
    ],
-   "correctMsg": "Love it! A behind-the-scenes video is a great first post.",
-   "wrongMsg": "A great first post shows your product and story, and never private info."
+   "correctMsg": "Good call. A behind-the-scenes video is a strong first post.",
+   "wrongMsg": "A good first post shows your product and story, and never personal info."
   },
   {
    "type": "build",
    "key": "brandName",
-   "question": "What is your business called?",
-   "hint": "Use the business you're dreaming of, or the store you planned in the Online Store course!",
-   "placeholder": "e.g. Star Sticker Studio",
+   "question": "What's your business called?",
+   "hint": "Use a business you want to start, or the store you planned in the Online Store course.",
+   "placeholder": "e.g. Northside Prints",
    "max": 40,
    "plan": "mySocial"
   },
@@ -207,12 +207,13 @@ runLesson({
    "key": "business",
    "question": "What does your business sell or do?",
    "choices": [
-    "Handmade bracelets",
-    "Stickers",
-    "Baked treats",
-    "Art prints",
-    "Pet sitting",
-    "Lemonade stand"
+    "Custom phone cases",
+    "Handmade jewelry",
+    "Baked goods",
+    "Photography",
+    "Tutoring",
+    "Lawn care",
+    "Digital templates"
    ],
    "placeholder": "Type your own",
    "max": 60,
@@ -225,7 +226,7 @@ runLesson({
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "trophy", name: "Social Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

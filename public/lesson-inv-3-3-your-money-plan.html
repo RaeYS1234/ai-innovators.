@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Build My Plan!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Money Planner!</h1>
-    <p class="complete-subtitle">Your money plan is ready! Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every investor keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,7 +62,7 @@ runLesson({
  "pro": true,
  "tag": "UNIT 3 · LESSON 3",
  "title": "Your Money Plan",
- "subtitle": "Let's put it all together into YOUR money plan!",
+ "subtitle": "Put it all together into your own money plan.",
  "steps": [
   {
    "type": "teach",
@@ -95,15 +95,15 @@ runLesson({
   {
    "type": "grow",
    "plan": "myMoney",
-   "title": "Build YOUR growth plan!",
-   "body": "Choose how much you could really start with and add each month, pick a rate, and choose how many years. This goes on your Money Plan!",
+   "title": "Build your growth plan",
+   "body": "Choose how much you could really start with and add each month, pick a rate, and choose how many years. This goes on your Money Plan.",
    "start": 50,
    "monthly": 25,
    "rate": 4,
    "years": 10,
    "saveToPlan": true,
    "useSaved": true,
-   "tip": "Be realistic! Even $10 a month makes a difference over time. (Rates are examples, not promises.)"
+   "tip": "Be realistic. Even $10 a month makes a difference over time. (Rates are examples, not promises.)"
   },
   {
    "type": "mc",
@@ -126,7 +126,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! Emergency savings first, so you won't have to sell investments in a hurry.",
+   "correctMsg": "Right. Emergency savings first, so you won't have to sell investments in a hurry.",
    "wrongMsg": "Build emergency savings first, so surprises don't force you to sell."
   },
   {
@@ -150,7 +150,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Exactly! That's the safe, legal way.",
+   "correctMsg": "Right. That's the legal, safe way.",
    "wrongMsg": "Never fake your age. Under 18, a parent or guardian can open a custodial account."
   },
   {
@@ -174,7 +174,7 @@ runLesson({
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "money", name: "Money Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

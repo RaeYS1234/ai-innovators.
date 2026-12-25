@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Make a Plan!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Planning Pro!</h1>
-    <p class="complete-subtitle">Your posting plan is ready. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every creator keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,7 +62,7 @@ runLesson({
  "pro": true,
  "tag": "UNIT 3 · LESSON 1",
  "title": "Plan a Content Calendar",
- "subtitle": "Posting regularly helps people remember you. Let's make a plan!",
+ "subtitle": "Posting consistently keeps your brand top of mind. Plan ahead.",
  "steps": [
   {
    "type": "vocab",
@@ -74,30 +74,30 @@ runLesson({
   },
   {
    "type": "teach",
-   "title": "Consistency Beats Crazy",
-   "body": "Posting <b>2-3 times a week, every week</b> works better than 20 posts one day and nothing for a month. Planning ahead also gives you time to double-check posts before they go up.",
+   "title": "Consistency Wins",
+   "body": "Posting <b>2-3 times a week, every week</b> works better than 20 posts in one day and then nothing for a month. Planning ahead also gives you time to double-check posts before they go up.",
    "examples": [
-    "✅ 3 times a week",
-    "❌ 20 posts, then nothing"
+    "3 times a week",
+    "Not 20, then nothing"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">📆</div>"
   },
   {
    "type": "teach",
    "title": "Mix It Up",
-   "body": "Don't just say \"buy this!\" every time. Mix: <b>show products</b>, <b>teach something</b>, <b>go behind the scenes</b>, <b>celebrate customers</b>, and <b>ask questions</b>. People follow accounts that are fun to watch.",
+   "body": "Don't post \"buy this\" every time. Mix in <b>product posts</b>, <b>tips</b>, <b>behind the scenes</b>, <b>customer shout-outs</b>, and <b>questions</b>. People follow accounts that are worth watching.",
    "examples": [
-    "🎁 Products",
-    "📚 Tips",
-    "🛠️ Behind the scenes",
-    "🙌 Shout-outs",
-    "❓ Questions"
+    "Products",
+    "Tips",
+    "Behind the scenes",
+    "Shout-outs",
+    "Questions"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🎨</div>"
   },
   {
    "type": "mc",
-   "question": "Which posting plan is BEST for a small business?",
+   "question": "Which posting plan is best for a small business?",
    "options": [
     {
      "text": "3 posts every week, planned ahead",
@@ -108,15 +108,15 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Only post when you remember",
+     "text": "Only when you remember",
      "correct": false
     },
     {
-     "text": "1 post per year",
+     "text": "1 post a year",
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Regular posting keeps people remembering you.",
+   "correctMsg": "Right. Regular posting keeps people engaged.",
    "wrongMsg": "Consistency wins: a few posts every week, planned ahead."
   },
   {
@@ -124,7 +124,7 @@ runLesson({
    "question": "Why plan posts ahead of time?",
    "options": [
     {
-     "text": "So you can double-check them, and you never run out of ideas",
+     "text": "So you can double-check them and never run out of ideas",
      "correct": true
     },
     {
@@ -140,8 +140,8 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! Planning makes posting easier and safer.",
-   "wrongMsg": "Planning ahead gives time to check posts and makes posting stress-free."
+   "correctMsg": "Right. Planning makes posting easier and safer.",
+   "wrongMsg": "Planning ahead gives you time to check posts and makes posting less stressful."
   },
   {
    "type": "math",
@@ -149,34 +149,34 @@ runLesson({
    "story": "You post 3 times a week. A month has about 4 weeks.",
    "equation": "3 × 4 = ?",
    "answer": 12,
-   "correctMsg": "Yes! 12 posts a month.",
-   "wrongMsg": "3 posts each week, times 4 weeks.",
+   "correctMsg": "Right. 12 posts a month.",
+   "wrongMsg": "3 posts a week times 4 weeks.",
    "prefix": "",
    "suffix": " posts"
   },
   {
    "type": "calendar",
    "plan": "mySocial",
-   "title": "Plan YOUR posting week!",
-   "body": "Tap a day, then pick an idea. Use a different idea for each day!",
+   "title": "Plan your posting week",
+   "body": "Tap a day, then pick an idea. Use a different idea for each day.",
    "ideas": [
     "Behind the scenes video",
     "New product photo",
     "Customer shout-out (with permission)",
     "Tip or how-to",
     "Question for followers",
-    "Sale or deal announcement"
+    "Sale announcement"
    ],
-   "tip": "Mixing post types keeps your followers excited!"
+   "tip": "Mixing post types keeps your audience interested."
   }
  ],
  "badges": [
-    { icon: "crown", name: "Planning Pro", earned: true },
+    { icon: "crown", name: "Planner", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "trophy", name: "Social Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

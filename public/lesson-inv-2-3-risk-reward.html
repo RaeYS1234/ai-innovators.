@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Let's Go!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Risk Ranger!</h1>
-    <p class="complete-subtitle">You know how to balance risk and reward. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every investor keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,7 +62,7 @@ runLesson({
  "pro": true,
  "tag": "UNIT 2 · LESSON 3",
  "title": "Risk & Reward",
- "subtitle": "Every investment has risk. Let's learn how smart investors handle it!",
+ "subtitle": "How risk and reward are connected, and how investors manage risk.",
  "steps": [
   {
    "type": "vocab",
@@ -75,7 +75,7 @@ runLesson({
   {
    "type": "teach",
    "title": "Risk & Reward Go Together",
-   "body": "Investments that <b>might</b> grow a lot usually come with <b>more risk</b>. Safer ones usually grow slower. There's no magic investment that's both super safe AND super fast.",
+   "body": "Investments that <b>might</b> grow a lot usually come with <b>more risk</b>. Safer ones usually grow slower. There's no investment that's both completely safe and fast-growing.",
    "examples": [
     "🐢 Safer = slower",
     "🚀 Faster = riskier"
@@ -125,7 +125,7 @@ runLesson({
      "why": "If it drops, you lose money AND still owe what you borrowed."
     }
    ],
-   "correctMsg": "Perfect! You can spot risk like a pro.",
+   "correctMsg": "Perfect sort.",
    "wrongMsg": "Check the red cards to see why.",
    "hint": "Green for lower risk, red for higher risk.",
    "badge": "LOWER OR HIGHER RISK?",
@@ -153,7 +153,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! That's why diversifying matters.",
+   "correctMsg": "Right. That's why diversifying matters.",
    "wrongMsg": "All your eggs in one basket = big risk if that basket drops."
   },
   {
@@ -177,7 +177,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! 500 companies is very spread out.",
+   "correctMsg": "Right. 500 companies is very spread out.",
    "wrongMsg": "More different investments = more diversified."
   },
   {
@@ -189,19 +189,19 @@ runLesson({
     "Careful: mostly savings",
     "Balanced: savings + index funds",
     "Long-term: mostly index funds",
-    "Still learning!"
+    "Still learning"
    ],
    "choicesOnly": true,
    "plan": "myMoney"
   }
  ],
  "badges": [
-    { icon: "crown", name: "Risk Ranger", earned: true },
+    { icon: "crown", name: "Risk Manager", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "money", name: "Money Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

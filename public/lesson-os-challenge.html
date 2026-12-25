@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Start Challenge!</button>
+    <button class="btn go" id="startBtn">Start Challenge</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Store Launch Champion!</h1>
-    <p class="complete-subtitle">You're ready to run a real online store! Here's what you earned:</p>
+    <h1 class="complete-title">Challenge Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great store owner keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every store owner keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,18 +62,18 @@ runLesson({
  "pro": true,
  "tag": "🏆 FINAL CHALLENGE",
  "title": "Store Launch Challenge",
- "subtitle": "Show everything you learned about running an online store. Score 80% or more for your Certificate of Mastery!",
+ "subtitle": "Show what you've learned about running an online store. Score 80% or higher to earn your Certificate of Mastery.",
  "steps": [
   {
    "type": "mc",
-   "question": "Which is a MARKETPLACE?",
+   "question": "Which is a marketplace?",
    "options": [
     {
-     "text": "One big website where lots of sellers sell to shoppers",
+     "text": "One big website where many sellers sell to shoppers",
      "correct": true
     },
     {
-     "text": "A shop you build and design all by yourself",
+     "text": "A store you build and design yourself",
      "correct": false
     },
     {
@@ -85,23 +85,23 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! A marketplace is like an online mall.",
+   "correctMsg": "Right.",
    "wrongMsg": "A marketplace has many sellers on one big site."
   },
   {
    "type": "mc",
-   "question": "Which product passes the 3-Question Test BEST?",
+   "question": "Which product passes the 3-Question Test best?",
    "options": [
     {
-     "text": "Bookmarks you can make well, cheaply, and that readers love",
+     "text": "Bookmarks you can make well and cheaply, that readers want",
      "correct": true
     },
     {
-     "text": "Ice sculptures mailed in summer",
+     "text": "Ice sculptures shipped in summer",
      "correct": false
     },
     {
-     "text": "Something you've never tried to make",
+     "text": "Something you've never tried making",
      "correct": false
     },
     {
@@ -109,15 +109,15 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Easy to make, costs less than the price, and makes people happy.",
-   "wrongMsg": "Pick something you can make well, again and again, for less than your price."
+   "correctMsg": "Right.",
+   "wrongMsg": "Pick something people want, that you can make consistently, for less than your price."
   },
   {
    "type": "mc",
    "question": "Which is the best title for a listing?",
    "options": [
     {
-     "text": "Unicorn Stickers for Kids – Waterproof, Set of 12",
+     "text": "Waterproof Laptop Stickers – Matte Finish, Set of 12",
      "correct": true
     },
     {
@@ -133,8 +133,8 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! What it is + special detail + how many.",
-   "wrongMsg": "Use the formula: what it is + special detail + how many."
+   "correctMsg": "Right.",
+   "wrongMsg": "Use the formula: what it is + a key detail + quantity."
   },
   {
    "type": "mc",
@@ -157,7 +157,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Honest photos = happy customers.",
+   "correctMsg": "Right.",
    "wrongMsg": "Never show something different from what customers will get."
   },
   {
@@ -166,12 +166,12 @@ runLesson({
    "story": "Price $12. Materials $4. Shipping $3. Site fee (10%) $1.20.",
    "equation": "$12 − $4 − $3 − $1.20 = ?",
    "answer": 3.8,
-   "correctMsg": "Yes! $3.80 profit for each one.",
+   "correctMsg": "Right. $3.80 per sale.",
    "wrongMsg": "Subtract every cost from the price: $12 − $4 − $3 − $1.20 = $3.80."
   },
   {
    "type": "calc",
-   "title": "Price challenge!",
+   "title": "Price challenge",
    "body": "Bookmarks cost $1 to make and $1 to mail. Reach at least $3 profit with a price of $6 or less.",
    "cost": 1,
    "shipping": 1,
@@ -187,39 +187,40 @@ runLesson({
    "customer": "Customer",
    "avatar": "❔",
    "messages": [
-    "Can you just send me the item, and I'll pay you next week? Also send me your mom's email password 🙂"
+    "Can you ship it now? I'll pay you next week.",
+    "Also, what's your email password? I'll send the payment there."
    ],
    "options": [
     {
-     "text": "Sorry, I only take orders through my store's checkout, and I never share passwords. (Then I'll block and report the account.)",
+     "text": "Sorry, I only take orders through my store's checkout, and I never share passwords. (Then block and report the account.)",
      "correct": true
     },
     {
-     "text": "Sure, here's the password!",
+     "text": "Sure, here's my password.",
      "correct": false
     },
     {
-     "text": "OK, I'll ship it now and trust you",
+     "text": "OK, I'll ship it and trust you.",
      "correct": false
     },
     {
-     "text": "I'll ask my mom for her password",
+     "text": "I'll ask someone for their password.",
      "correct": false
     }
    ],
-   "correctMsg": "Perfect! Two red flags, and you shut both down.",
-   "wrongMsg": "Paying outside the store and asking for passwords are both red flags. Say no, then block and report the account."
+   "correctMsg": "Right. Two red flags, and you shut both down.",
+   "wrongMsg": "Paying outside the store and asking for passwords are both red flags."
   },
   {
    "type": "mc",
-   "question": "What's a smart way to find your first customers?",
+   "question": "What's a smart way to get your first customers?",
    "options": [
     {
-     "text": "Ask family to share your store link and offer a launch deal",
+     "text": "Share your store with people you know and offer a launch deal",
      "correct": true
     },
     {
-     "text": "Wait quietly and hope people find you",
+     "text": "Wait and hope people find you",
      "correct": false
     },
     {
@@ -231,20 +232,20 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Start with people close to you plus a fun launch deal.",
-   "wrongMsg": "Start close to home: share with family and friends, and give them a reason to buy now."
+   "correctMsg": "Right.",
+   "wrongMsg": "Start with people you know, and give them a reason to buy now."
   },
   {
    "type": "chat",
    "customer": "Mia",
    "avatar": "👧",
    "messages": [
-    "My stickers were the wrong size 😞",
-    "I ordered big ones but got small ones"
+    "My stickers were the wrong size.",
+    "I ordered large and got small."
    ],
    "options": [
     {
-     "text": "I'm so sorry, Mia! I'll send you the big ones right away. No need to send the small ones back.",
+     "text": "I'm sorry, Mia. I'll send the large ones right away. No need to send the small ones back.",
      "correct": true
     },
     {
@@ -256,36 +257,36 @@ runLesson({
      "correct": false
     },
     {
-     "text": "(Don't reply)",
+     "text": "(No reply)",
      "correct": false
     }
    ],
-   "correctMsg": "5-star service! You said sorry and fixed it fast.",
-   "wrongMsg": "When you make a mistake, say sorry and fix it quickly."
+   "correctMsg": "Right. You apologized and fixed it fast.",
+   "wrongMsg": "When you make a mistake, apologize and fix it quickly."
   },
   {
    "type": "mc",
-   "question": "What's the rule for selling accounts if you're under 18?",
+   "question": "What's the best way to handle a 1-star review?",
    "options": [
     {
-     "text": "A parent or guardian owns the account and handles the payments",
+     "text": "Reply politely, offer to fix the problem, and learn from it",
      "correct": true
     },
     {
-     "text": "Make the account with a fake birthday",
+     "text": "Argue with them publicly",
      "correct": false
     },
     {
-     "text": "Share the password with customers",
+     "text": "Post fake 5-star reviews to bury it",
      "correct": false
     },
     {
-     "text": "Use a stranger's account",
+     "text": "Delete your store",
      "correct": false
     }
    ],
-   "correctMsg": "Exactly! That keeps everything safe and follows the rules.",
-   "wrongMsg": "Never fake your age. If you're under 18, a parent or guardian owns the account."
+   "correctMsg": "Right.",
+   "wrongMsg": "Stay calm, offer a fix, and use the feedback to improve."
   }
  ],
  "finishLink": {

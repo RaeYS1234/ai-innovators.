@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Stay Sharp!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Scam Spotter!</h1>
-    <p class="complete-subtitle">Scammers can't fool you! Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every investor keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,7 +62,7 @@ runLesson({
  "pro": true,
  "tag": "UNIT 3 · LESSON 2",
  "title": "Spot Money Scams",
- "subtitle": "Scammers love to target new investors. Let's learn their tricks so they can't fool you!",
+ "subtitle": "Scammers target new investors. Learn the warning signs.",
  "steps": [
   {
    "type": "teach",
@@ -79,7 +79,7 @@ runLesson({
   {
    "type": "teach",
    "title": "If It Sounds Too Good to Be True...",
-   "body": "...it probably is! Real investing is usually <b>slow and boring</b>, and that's a good thing. Anyone promising fast, easy money is almost always trying to take yours.",
+   "body": "...it probably is. Real investing is usually <b>slow and steady</b>, and that's a good thing. Anyone promising fast, easy money is almost always trying to take yours.",
    "examples": [
     "🐢 Real investing: slow & steady",
     "🎰 Scams: fast & flashy"
@@ -88,7 +88,7 @@ runLesson({
   },
   {
    "type": "sort",
-   "question": "Scam or legit? Sort each card!",
+   "question": "Scam or legit? Sort each card.",
    "items": [
     {
      "text": "\"Guaranteed to double your money in a week!\"",
@@ -121,7 +121,7 @@ runLesson({
      "why": "Secret, can't-lose investments are scams."
     }
    ],
-   "correctMsg": "Perfect! You spot scams like a detective.",
+   "correctMsg": "Perfect sort.",
    "wrongMsg": "Check the red cards to see why.",
    "hint": "Green for legit, red for scam.",
    "badge": "SCAM OR LEGIT?",
@@ -133,8 +133,8 @@ runLesson({
    "customer": "@CryptoKing_Riches",
    "avatar": "🤑",
    "messages": [
-    "Hey! Want to make $1,000 by tomorrow? 💰",
-    "Just send me $100 in gift cards and I'll triple it. Only 2 spots left!"
+    "Want to make $1,000 by tomorrow? 💰",
+    "Send me $100 in gift cards and I'll triple it. Only 2 spots left."
    ],
    "options": [
     {
@@ -142,7 +142,7 @@ runLesson({
      "correct": true
     },
     {
-     "text": "OMG yes! Sending now!",
+     "text": "Sure, sending now.",
      "correct": false
     },
     {
@@ -150,12 +150,12 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Let me get my parent's card",
+     "text": "Can I pay with a card instead?",
      "correct": false
     }
    ],
-   "correctMsg": "Perfect! Guaranteed money + gift cards + rushing = scam.",
-   "wrongMsg": "That's a scam: guaranteed profits, gift cards, and pressure. Block and report it!",
+   "correctMsg": "Right. Guaranteed money, gift cards, and pressure add up to a scam.",
+   "wrongMsg": "That's a scam: guaranteed profits, gift cards, and pressure. Block and report it.",
    "sub": "sent you a message"
   },
   {
@@ -163,7 +163,7 @@ runLesson({
    "customer": "Friend from school",
    "avatar": "🙂",
    "messages": [
-    "My cousin says if I pay $50 to join, and get 3 friends to join, we all get rich! Want in?"
+    "My cousin says if I pay $50 to join and get 3 friends to join, we all make money. Want in?"
    ],
    "options": [
     {
@@ -171,19 +171,19 @@ runLesson({
      "correct": true
     },
     {
-     "text": "Sure, I'll recruit everyone I know!",
+     "text": "Sure, I'll recruit everyone I know.",
      "correct": false
     },
     {
-     "text": "Let me pay $100 to get extra rich",
+     "text": "Can I pay $100 to earn more?",
      "correct": false
     },
     {
-     "text": "OK, how do I trick my friends into it?",
+     "text": "How do I get my friends to join?",
      "correct": false
     }
    ],
-   "correctMsg": "Great catch! Pyramid schemes collapse, and most people lose money.",
+   "correctMsg": "Good catch. Pyramid schemes collapse, and most people lose money.",
    "wrongMsg": "Paying to join and recruiting others is a pyramid scheme. Most people lose money."
   },
   {
@@ -195,7 +195,7 @@ runLesson({
      "correct": true
     },
     {
-     "text": "It's a great deal, go for it",
+     "text": "It's a great deal",
      "correct": false
     },
     {
@@ -207,7 +207,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! Guarantees like that are huge red flags.",
+   "correctMsg": "Right. Guarantees like that are huge red flags.",
    "wrongMsg": "No real investment guarantees returns like that. It's a scam."
   },
   {
@@ -231,7 +231,7 @@ runLesson({
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "money", name: "Money Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

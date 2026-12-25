@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Crunch the Numbers!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Profit Pro!</h1>
-    <p class="complete-subtitle">Your price is set and you know your profit. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great store owner keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every store owner keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,25 +62,25 @@ runLesson({
  "pro": true,
  "tag": "UNIT 2 · LESSON 3",
  "title": "Pricing with Shipping & Fees",
- "subtitle": "Online stores have sneaky costs! Let's make sure YOU still make a profit.",
+ "subtitle": "Online stores have costs that are easy to miss. Make sure you still make a profit.",
  "steps": [
   {
    "type": "vocab",
    "word": "Profit",
    "pronounce": "say it: PROF-it",
-   "definition": "<b>Profit</b> is the money you keep after paying ALL your costs.",
-   "example": "You sell a bracelet for $10. It cost you $6 in total. Your profit is $4.",
+   "definition": "<b>Profit</b> is the money you keep after paying all your costs.",
+   "example": "You sell a necklace for $10. It cost you $6 in total. Your profit is $4.",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">💰</div>"
   },
   {
    "type": "teach",
    "title": "The Hidden Costs of Selling Online",
-   "body": "Besides <b>materials</b>, online sellers pay for <b>packaging</b>, <b>shipping</b>, and a <b>selling site fee</b>. Fees are different on every site. In this course we'll use 10% to keep the math easy, but always check the real fee on the site you pick.<br><br><b>Profit = Price − Cost − Shipping − Fee</b>",
+   "body": "Besides <b>materials</b>, online sellers pay for <b>packaging</b>, <b>shipping</b>, and a <b>selling site fee</b>. Fees vary by site. In this course we'll use 10% to keep the math simple, but always check the real fee on the site you choose.<br><br><b>Profit = Price − Cost − Shipping − Fee</b>",
    "examples": [
-    "🧵 Materials",
-    "📦 Packaging",
-    "🚚 Shipping",
-    "🏷️ Site fee"
+    "Materials",
+    "Packaging",
+    "Shipping",
+    "Site fee"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🧾</div>"
   },
@@ -90,7 +90,7 @@ runLesson({
    "story": "Your sticker pack sells for $10. The site takes 10%.",
    "equation": "10% of $10 = ?",
    "answer": 1,
-   "correctMsg": "Right! 10% of $10 is $1.",
+   "correctMsg": "Right. 10% of $10 is $1.",
    "wrongMsg": "10% means 10 out of every 100, so divide the price by 10."
   },
   {
@@ -99,13 +99,13 @@ runLesson({
    "story": "Price $10. Materials $3. Shipping $2. Site fee $1.",
    "equation": "$10 − $3 − $2 − $1 = ?",
    "answer": 4,
-   "correctMsg": "Yes! You keep $4 for every pack you sell.",
+   "correctMsg": "Right. You keep $4 per sale.",
    "wrongMsg": "Subtract every cost from the price."
   },
   {
    "type": "calc",
-   "title": "Find the right price!",
-   "body": "Stickers cost $2 to make and $1 to mail. Change the price until you make at least $4 profit, but keep it $10 or less so it's fair for kids.",
+   "title": "Find the right price",
+   "body": "Stickers cost $2 to make and $1 to mail. Change the price until you make at least $4 profit, while keeping it at $10 or less to stay competitive.",
    "cost": 2,
    "shipping": 1,
    "price": 5,
@@ -114,18 +114,18 @@ runLesson({
     "minProfit": 4,
     "maxPrice": 10
    },
-   "tip": "Watch the green part of the bar grow as you raise the price!"
+   "tip": "Watch the green part of the bar grow as you raise the price."
   },
   {
    "type": "mc",
-   "question": "You offer FREE shipping. Who pays for the shipping?",
+   "question": "You offer free shipping. Who pays for it?",
    "options": [
     {
-     "text": "You do, so add it into your price",
+     "text": "You do, so build it into your price",
      "correct": true
     },
     {
-     "text": "The mail carrier pays",
+     "text": "The mail carrier",
      "correct": false
     },
     {
@@ -133,12 +133,12 @@ runLesson({
      "correct": false
     },
     {
-     "text": "The selling site pays for everyone",
+     "text": "The selling site",
      "correct": false
     }
    ],
-   "correctMsg": "Exactly! \"Free shipping\" just means the cost is built into the price.",
-   "wrongMsg": "Shipping always costs someone money. With \"free shipping\", the seller pays it, so include it in your price."
+   "correctMsg": "Right. \"Free shipping\" means the cost is built into the price.",
+   "wrongMsg": "Shipping always costs someone. With free shipping, the seller pays, so include it in your price."
   },
   {
    "type": "mc",
@@ -153,7 +153,7 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Sell even more of them at this price",
+     "text": "Sell more at this price",
      "correct": false
     },
     {
@@ -161,29 +161,29 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! You'd LOSE 50 cents per sale. Fix the price or the costs.",
-   "wrongMsg": "$5 − $3 − $2 − $0.50 = −$0.50. That's a loss! Raise the price or lower costs."
+   "correctMsg": "Right. You'd lose 50 cents on every sale.",
+   "wrongMsg": "$5 − $3 − $2 − $0.50 = −$0.50. That's a loss. Raise the price or lower your costs."
   },
   {
    "type": "math",
-   "question": "Digital product profit!",
-   "story": "You sell a printable coloring pack for $4. It costs nothing to copy and no shipping. The fee is 40¢. You sell 10 packs.",
+   "question": "Digital product profit",
+   "story": "You sell a digital study template for $4. There's no shipping and no cost per copy. The fee is 40¢. You sell 10.",
    "equation": "($4 − $0.40) × 10 = ?",
    "answer": 36,
-   "correctMsg": "Yes! $36. Digital products can have BIG profits!",
-   "wrongMsg": "Each pack makes $3.60. Times 10 packs is $36."
+   "correctMsg": "Right. $36. Digital products can have high profit margins.",
+   "wrongMsg": "Each sale makes $3.60. Times 10 is $36."
   },
   {
    "type": "calc",
-   "title": "Now price YOUR product!",
-   "body": "Type your real costs. Not sure? Make your best guess. Then pick a price that gives you a profit.",
+   "title": "Price your product",
+   "body": "Enter your real costs, or your best estimate. Then pick a price that gives you a profit.",
    "cost": 2,
    "shipping": 1,
    "price": 8,
    "feePct": 10,
    "saveToStore": true,
    "useSaved": true,
-   "tip": "Check what similar products sell for, so your price is fair."
+   "tip": "Check what similar products sell for so your price is competitive."
   }
  ],
  "badges": [

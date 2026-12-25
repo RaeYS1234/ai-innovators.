@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Find My Product!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Product Picker!</h1>
-    <p class="complete-subtitle">You chose what your store will sell. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great store owner keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every store owner keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,44 +62,44 @@ runLesson({
  "pro": true,
  "tag": "UNIT 1 · LESSON 2",
  "title": "Pick Your Product",
- "subtitle": "Every great store starts with a great product. Let's find YOURS!",
+ "subtitle": "Choose what your store will sell, and test whether people will actually buy it.",
  "steps": [
   {
    "type": "vocab",
    "word": "Product",
    "pronounce": "say it: PROD-ukt",
-   "definition": "A <b>product</b> is the thing you sell to customers.",
-   "example": "Stickers, bracelets, and printable coloring pages are all products.",
+   "definition": "A <b>product</b> is what you sell to customers.",
+   "example": "Jewelry, candles, and digital study templates are all products.",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🎁</div>"
   },
   {
    "type": "teach",
    "title": "3 Kinds of Products",
-   "body": "<b>Handmade</b>: things you make, like bracelets, slime, or art. <b>Digital</b>: files people download, like printable coloring pages or planners. You make it once and can sell it again and again, with no shipping! <b>Reselling</b>: buying things and selling them for more (be careful: you only profit if you sell for more than you paid).",
+   "body": "<b>Handmade</b>: things you make, like jewelry, candles, or art prints. <b>Digital</b>: files people download, like templates, study guides, or photo presets. You make it once and can sell it again and again with no shipping. <b>Reselling</b>: buying items and selling them for more, like thrifted clothing or sneakers.",
    "examples": [
-    "✂️ Handmade",
-    "💻 Digital",
-    "🔁 Reselling"
+    "Handmade",
+    "Digital",
+    "Reselling"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">✂️</div>"
   },
   {
    "type": "teach",
    "title": "The 3-Question Test",
-   "body": "Before you pick, ask: <b>1.</b> Does it solve a problem or make someone happy? <b>2.</b> Can I make it well, again and again? <b>3.</b> Can I make it for LESS than I sell it for?",
+   "body": "Before you commit, ask: <b>1.</b> Does it solve a problem, or is it something people really want? <b>2.</b> Can you make or get it consistently? <b>3.</b> Can you sell it for more than it costs you?",
    "examples": [
-    "😊 Makes people happy?",
-    "🔁 Can I repeat it?",
-    "💰 Costs less than the price?"
+    "Do people want it?",
+    "Can you repeat it?",
+    "Is there a profit?"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">✅</div>"
   },
   {
    "type": "mc",
-   "question": "Why can digital products be easy to sell lots of?",
+   "question": "Why can digital products be easy to sell in large numbers?",
    "options": [
     {
-     "text": "You make it once and sell copies with no shipping",
+     "text": "You make it once and sell unlimited copies with no shipping",
      "correct": true
     },
     {
@@ -107,7 +107,7 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Customers have to pick them up in person",
+     "text": "Customers pick them up in person",
      "correct": false
     },
     {
@@ -115,15 +115,15 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Exactly! Make it once, sell it many times. That's the magic of digital products.",
+   "correctMsg": "Right. That's why digital products can be so profitable.",
    "wrongMsg": "Digital products are made once and downloaded many times, with nothing to ship."
   },
   {
    "type": "mc",
-   "question": "Which product would be HARDEST for a kid's online store?",
+   "question": "Which product would be hardest for a small online store to sell?",
    "options": [
     {
-     "text": "Fresh cupcakes mailed across the country",
+     "text": "Fresh baked goods shipped across the country",
      "correct": true
     },
     {
@@ -131,41 +131,41 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Printable coloring pages",
+     "text": "Digital study templates",
      "correct": false
     },
     {
-     "text": "Bookmarks",
+     "text": "Phone cases",
      "correct": false
     }
    ],
-   "correctMsg": "Right! Cupcakes can get squished or spoil in the mail, and food often has special rules.",
-   "wrongMsg": "Fresh food is tricky to ship and often has special rules. Stickers and bookmarks mail easily!"
+   "correctMsg": "Right. Fresh food can spoil in the mail, and selling food often has extra rules.",
+   "wrongMsg": "Fresh food is hard to ship and often has special rules. Stickers and templates are much easier."
   },
   {
    "type": "match",
    "question": "Match each product to its kind.",
    "pairs": [
     {
-     "prompt": "Printable coloring pages",
+     "prompt": "Digital study templates",
      "answer": "Digital"
     },
     {
-     "prompt": "Beaded bracelets",
+     "prompt": "Handmade candles",
      "answer": "Handmade"
     },
     {
-     "prompt": "Buying used books and selling them",
+     "prompt": "Thrifted vintage jackets",
      "answer": "Reselling"
     }
    ]
   },
   {
    "type": "mc",
-   "question": "Which question from the 3-Question Test checks if you'll make money?",
+   "question": "Which question from the 3-Question Test checks whether you'll make money?",
    "options": [
     {
-     "text": "Can I make it for less than I sell it for?",
+     "text": "Can I sell it for more than it costs me?",
      "correct": true
     },
     {
@@ -181,25 +181,25 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! If it costs more to make than you sell it for, you lose money.",
-   "wrongMsg": "The money question is: can I make it for LESS than the price?"
+   "correctMsg": "Right. If it costs more to make than you charge, you lose money.",
+   "wrongMsg": "The money question is whether you can sell it for more than it costs you."
   },
   {
    "type": "build",
    "key": "product",
-   "question": "What will YOUR store sell?",
-   "hint": "Pick one to start or type your own idea. You can always change it later!",
+   "question": "What will your store sell?",
+   "hint": "Pick one or type your own. You can change it later.",
    "choices": [
-    "Friendship bracelets",
-    "Stickers",
-    "Printable coloring pages",
-    "Slime",
-    "Bookmarks",
+    "Custom phone cases",
+    "Handmade jewelry",
+    "Digital study templates",
+    "Candles",
     "Art prints",
-    "Keychains"
+    "Thrifted clothing",
+    "Stickers"
    ],
-   "placeholder": "e.g. glow-in-the-dark keychains",
-   "tip": "Pick something you'd be excited to make 20 times!"
+   "placeholder": "e.g. Custom keychains",
+   "tip": "Pick something you'd actually enjoy making or sourcing over and over."
   },
   {
    "type": "build",

@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Launch Time! 🚀</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Launch Master!</h1>
-    <p class="complete-subtitle">You have a plan to get your first customers. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great store owner keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every store owner keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,43 +62,43 @@ runLesson({
  "pro": true,
  "tag": "UNIT 3 · LESSON 2",
  "title": "Your First Customers",
- "subtitle": "Your store is ready! Now let's get people to visit it.",
+ "subtitle": "Your store is ready. Here's how to get your first sales.",
  "steps": [
   {
    "type": "vocab",
    "word": "Launch",
    "pronounce": "say it: LAWNCH",
-   "definition": "A <b>launch</b> is the day your store or product opens to customers.",
-   "example": "\"Our store launches Saturday! First 10 orders get a free sticker!\"",
+   "definition": "A <b>launch</b> is when your store or product officially opens to customers.",
+   "example": "\"We launch Saturday. First 20 orders get free shipping.\"",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🚀</div>"
   },
   {
    "type": "teach",
    "title": "Your First 10 Customers",
-   "body": "Start close to home: tell <b>family and friends</b>, ask family to share your link with <b>people they know</b>, sell at <b>community events</b> (with permission), and offer a <b>launch deal</b>.",
+   "body": "Start with people you know: <b>friends and family</b>, your <b>own social accounts</b>, <b>local markets or school events</b> (if allowed), and a <b>launch deal</b> that gives people a reason to buy now.",
    "examples": [
-    "👪 Family & friends",
-    "🔗 Family shares",
-    "🎪 Events",
-    "🎉 Launch deal"
+    "Friends and family",
+    "Your social accounts",
+    "Local events",
+    "Launch deal"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">👥</div>"
   },
   {
    "type": "teach",
-   "title": "Posting Online",
-   "body": "Most social apps are for ages 13 and up. If you're younger, a parent or guardian can post for your store. Post ideas: a <b>behind-the-scenes</b> video of you making it, a <b>before & after</b>, or a happy customer's photo (with their permission!).",
+   "title": "Posting About Your Store",
+   "body": "Post content people actually want to watch: a <b>behind-the-scenes</b> look at how you make it, a <b>before and after</b>, or a customer review (with their permission).",
    "examples": [
-    "🎬 Behind the scenes",
-    "✨ Before & after",
-    "😊 Happy customers"
+    "Behind the scenes",
+    "Before and after",
+    "Customer reviews"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">📱</div>"
   },
   {
    "type": "teach",
-   "title": "AI Idea Helper",
-   "body": "Ask an AI: <b>\"Give me 5 fun launch post ideas for my store that sells ___ to kids who love ___.\"</b> Pick your favorite and make it YOUR way.",
+   "title": "Using AI for Ideas",
+   "body": "Try: <b>\"Give me 5 launch post ideas for a store that sells ___ to people who like ___.\"</b> Pick the best one and make it your own.",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🤖</div>"
   },
   {
@@ -106,7 +106,7 @@ runLesson({
    "question": "What is a launch deal?",
    "options": [
     {
-     "text": "A special offer for opening, like a free gift for the first 10 orders",
+     "text": "A special offer for opening, like free shipping on the first 20 orders",
      "correct": true
     },
     {
@@ -122,15 +122,15 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Launch deals give people a reason to buy NOW.",
-   "wrongMsg": "A launch deal is a special offer that gets your first customers excited."
+   "correctMsg": "Right. Launch deals give people a reason to buy now.",
+   "wrongMsg": "A launch deal is a special offer that helps you get your first customers."
   },
   {
    "type": "mc",
-   "question": "Which post will probably get the MOST attention?",
+   "question": "Which post will probably get the most attention?",
    "options": [
     {
-     "text": "A short video showing how you make a bracelet",
+     "text": "A short video showing how you make your product",
      "correct": true
     },
     {
@@ -146,29 +146,29 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! People love seeing how things are made.",
-   "wrongMsg": "Behind-the-scenes videos are fun to watch and show the care you put in."
+   "correctMsg": "Right. People like seeing how things are made.",
+   "wrongMsg": "Behind-the-scenes videos are interesting to watch and show the work you put in."
   },
   {
    "type": "math",
    "question": "What's the launch price?",
-   "story": "Your bracelet is $10. Your launch deal is 20% off.",
+   "story": "Your necklace is $10. Your launch deal is 20% off.",
    "equation": "$10 − 20% = ?",
    "answer": 8,
-   "correctMsg": "Yes! 20% of $10 is $2, so the launch price is $8.",
+   "correctMsg": "Right. 20% of $10 is $2, so the price is $8.",
    "wrongMsg": "20% of $10 is $2. $10 − $2 = $8."
   },
   {
    "type": "chat",
-   "customer": "Grandma",
-   "avatar": "👵",
+   "customer": "Aunt Lisa",
+   "avatar": "👩",
    "messages": [
-    "I'm so proud of you! 💕",
-    "How can I help with your store?"
+    "Just saw your store, love it!",
+    "How can I help?"
    ],
    "options": [
     {
-     "text": "Thank you, Grandma! Could you share my store link with your friends who love crafts?",
+     "text": "Thank you! Could you share my store link with friends who might like it?",
      "correct": true
     },
     {
@@ -180,16 +180,16 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Don't tell anyone about it.",
+     "text": "Don't tell anyone.",
      "correct": false
     }
    ],
-   "correctMsg": "So sweet! Asking people who love you to SHARE is a great way to find customers.",
-   "wrongMsg": "Family can help spread the word! Ask them to share your store with friends."
+   "correctMsg": "Good ask. Shares from people who know you are a great way to find customers.",
+   "wrongMsg": "Family and friends can help spread the word. Ask them to share your store."
   },
   {
    "type": "match",
-   "question": "Match each word to its meaning.",
+   "question": "Match each term to its meaning.",
    "pairs": [
     {
      "prompt": "Behind the scenes",
@@ -201,7 +201,7 @@ runLesson({
     },
     {
      "prompt": "Word of mouth",
-     "answer": "Happy customers tell friends"
+     "answer": "Happy customers telling friends"
     },
     {
      "prompt": "Repeat customer",
@@ -212,18 +212,18 @@ runLesson({
   {
    "type": "build",
    "key": "launchIdea",
-   "question": "What's YOUR launch deal?",
+   "question": "What's your launch deal?",
    "choices": [
-    "First 10 orders get a free sticker",
+    "First 20 orders get free shipping",
     "10% off launch week",
     "Buy 2, get 1 free",
-    "Free gift wrap"
+    "Free gift with every order"
    ],
    "placeholder": "Type your own launch deal"
   }
  ],
  "badges": [
-    { icon: "crown", name: "Launch Master", earned: true },
+    { icon: "crown", name: "Launch Ready", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },

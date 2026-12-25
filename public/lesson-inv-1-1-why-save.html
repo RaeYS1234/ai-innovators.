@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Let's Go!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Smart Saver!</h1>
-    <p class="complete-subtitle">You know why saving matters. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every investor keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,7 +62,7 @@ runLesson({
  "pro": true,
  "tag": "UNIT 1 · LESSON 1",
  "title": "Why Save Money?",
- "subtitle": "Saving is a superpower. Let's learn why, and how to start!",
+ "subtitle": "Why saving matters, and a simple way to start.",
  "steps": [
   {
    "type": "vocab",
@@ -75,7 +75,7 @@ runLesson({
   {
    "type": "teach",
    "title": "Needs vs. Wants",
-   "body": "<b>Needs</b> are things you must have, like food, a home, and clothes. <b>Wants</b> are fun extras, like games and snacks. Smart savers cover needs first, then decide which wants are worth it.",
+   "body": "<b>Needs</b> are things you must have, like food, a home, and clothes. <b>Wants</b> are fun extras, like games and snacks. Cover your needs first, then decide which wants are worth it.",
    "examples": [
     "🍎 Need: food",
     "🏠 Need: home",
@@ -87,7 +87,7 @@ runLesson({
   {
    "type": "teach",
    "title": "Pay Yourself First",
-   "body": "When you get money, put some into savings <b>first</b>, before you spend. Even saving a little every time adds up to a lot!",
+   "body": "When you get money, put some into savings <b>first</b>, before you spend. Saving a little every time adds up.",
    "examples": [
     "1. Get money",
     "2. Save some FIRST",
@@ -97,7 +97,7 @@ runLesson({
   },
   {
    "type": "sort",
-   "question": "Need or Want? Sort each card!",
+   "question": "Need or want? Sort each card.",
    "items": [
     {
      "text": "Food for dinner",
@@ -130,7 +130,7 @@ runLesson({
      "why": "Tasty, but it's a want."
     }
    ],
-   "correctMsg": "Perfect! You know needs from wants.",
+   "correctMsg": "Perfect sort.",
    "wrongMsg": "Check the red cards to see why.",
    "hint": "Green for need, red for want.",
    "badge": "NEED OR WANT?",
@@ -158,7 +158,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Save first, then spend what's left.",
+   "correctMsg": "Right. Save first, then spend what's left.",
    "wrongMsg": "Pay yourself first means saving comes BEFORE spending."
   },
   {
@@ -167,7 +167,7 @@ runLesson({
    "story": "You save $5 every week for 10 weeks.",
    "equation": "$5 × 10 = ?",
    "answer": 50,
-   "correctMsg": "Yes! $50 just from saving $5 a week.",
+   "correctMsg": "Right. $50 from saving $5 a week.",
    "wrongMsg": "5 × 10 = 50.",
    "prefix": "$",
    "suffix": ""
@@ -193,7 +193,7 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! Savings let you reach big goals and handle surprises.",
+   "correctMsg": "Right. Savings help you reach goals and handle surprises.",
    "wrongMsg": "Saving helps you reach bigger goals and be ready for surprises."
   },
   {
@@ -217,7 +217,7 @@ runLesson({
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "money", name: "Money Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>

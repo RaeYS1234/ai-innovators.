@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Meet My Customer!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Customer Expert!</h1>
-    <p class="complete-subtitle">You know who your store is for, and it has a name! Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great store owner keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every store owner keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -62,76 +62,76 @@ runLesson({
  "pro": true,
  "tag": "UNIT 1 · LESSON 3",
  "title": "Know Your Customer",
- "subtitle": "The best stores know exactly WHO they're selling to. Let's meet your customer!",
+ "subtitle": "Figure out exactly who you're selling to and what they search for.",
  "steps": [
   {
    "type": "vocab",
    "word": "Target Customer",
    "pronounce": "say it: TAR-git KUS-tuh-mer",
-   "definition": "Your <b>target customer</b> is the kind of person most likely to buy your product.",
-   "example": "For dinosaur stickers, a target customer might be kids ages 5-9 who love dinosaurs.",
+   "definition": "Your <b>target customer</b> is the type of person most likely to buy your product.",
+   "example": "For anime art prints: teens and young adults who are into anime and decorate their rooms.",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🎯</div>"
   },
   {
    "type": "teach",
-   "title": "Picture ONE Customer",
-   "body": "Imagine one real person: How old are they? What do they love? What problem do they have? Example: <b>Ava, 10, loves animals and wants cute stickers for her water bottle.</b> Now every choice you make is for Ava!",
+   "title": "Picture One Customer",
+   "body": "Imagine one real person. How old are they? What are they into? What problem do they have? Where do they find new stuff? Example: <b>Maya, 16, loves anime, spends money on room decor, finds new brands on TikTok.</b> Make every decision with her in mind.",
    "examples": [
-    "🎂 Age",
-    "❤️ Loves",
-    "😩 Problem"
+    "Age",
+    "Interests",
+    "Problem",
+    "Where they shop"
    ],
-   "icon": "<div style=\"font-size:62px;line-height:80px;\">🧒</div>"
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🧑</div>"
   },
   {
    "type": "vocab",
    "word": "Keyword",
    "pronounce": "say it: KEE-wurd",
-   "definition": "A <b>keyword</b> is a word shoppers type into a search box to find what they want.",
-   "example": "Someone looking for your stickers might type \"cute cat stickers waterproof\".",
+   "definition": "A <b>keyword</b> is a word or phrase shoppers type into a search bar.",
+   "example": "Someone looking for your prints might search \"anime poster aesthetic.\"",
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🔍</div>"
   },
   {
    "type": "teach",
    "title": "Think Like a Searcher",
-   "body": "Shoppers don't type your store name. They type what they WANT, like \"unicorn birthday gift\". If those words are in your product title, shoppers can find you!",
+   "body": "Shoppers don't type your store name. They type what they want, like \"minimalist gold necklace\" or \"soccer gift for friend.\" Put those words in your product titles so shoppers can find you.",
    "examples": [
-    "🦄 unicorn gift",
-    "🐱 cat stickers",
-    "⭐ glow in the dark"
+    "minimalist gold necklace",
+    "soccer gift for friend"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🔍</div>"
   },
   {
    "type": "mc",
-   "question": "Who is the BEST target customer for glow-in-the-dark star stickers?",
+   "question": "Who is the best target customer for minimalist dorm room posters?",
    "options": [
     {
-     "text": "Kids who love space and decorating their rooms",
+     "text": "College students decorating their dorms",
      "correct": true
     },
     {
-     "text": "Everyone in the whole world",
+     "text": "Everyone in the world",
      "correct": false
     },
     {
-     "text": "People who don't like stickers",
+     "text": "People who don't decorate",
      "correct": false
     },
     {
-     "text": "Only grown-ups who work at banks",
+     "text": "Toddlers",
      "correct": false
     }
    ],
-   "correctMsg": "Yes! A clear target customer helps you make better choices.",
-   "wrongMsg": "\"Everyone\" is too big! Pick the people MOST likely to love it: kids who love space."
+   "correctMsg": "Right. A specific customer makes every decision easier.",
+   "wrongMsg": "\"Everyone\" is too broad. Pick the people most likely to buy: college students setting up dorms."
   },
   {
    "type": "mc",
-   "question": "A shopper wants a gift for a 7-year-old who loves dinosaurs. What will they probably search?",
+   "question": "A shopper wants a gift for a friend who loves soccer. What would they most likely search?",
    "options": [
     {
-     "text": "dinosaur gift for kids",
+     "text": "soccer gift for friend",
      "correct": true
     },
     {
@@ -147,20 +147,20 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Right! Use words like these in your title so shoppers find you.",
-   "wrongMsg": "Shoppers search for what they want: \"dinosaur gift for kids\"."
+   "correctMsg": "Right. Use phrases like this in your titles.",
+   "wrongMsg": "Shoppers search for what they want, like \"soccer gift for friend.\""
   },
   {
    "type": "chat",
-   "customer": "Leo's Dad",
-   "avatar": "👨",
+   "customer": "Jordan",
+   "avatar": "🧑",
    "messages": [
-    "Hi! Would these stickers be good for my 6-year-old?",
-    "She LOVES unicorns 🦄"
+    "Would this case fit an iPhone 15?",
+    "I need it as a gift by Friday."
    ],
    "options": [
     {
-     "text": "Yes! There are 3 unicorn designs in the pack. Want me to send photos of them?",
+     "text": "Yes, it fits the iPhone 15. If you order today, it ships tomorrow and should arrive by Thursday.",
      "correct": true
     },
     {
@@ -168,31 +168,31 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Idk",
+     "text": "idk",
      "correct": false
     },
     {
-     "text": "Probably, everyone likes everything.",
+     "text": "Probably, they're all the same.",
      "correct": false
     }
    ],
-   "correctMsg": "Great reply! You answered the question and helped him choose.",
-   "wrongMsg": "Help the customer decide by answering their question and giving useful details."
+   "correctMsg": "Good reply. You answered both questions clearly.",
+   "wrongMsg": "Answer the actual question and give the details they need to buy."
   },
   {
    "type": "build",
    "key": "customer",
-   "question": "Describe YOUR target customer.",
-   "hint": "Who are they, and what do they love?",
-   "placeholder": "e.g. Kids 8-12 who love animals and decorating their stuff"
+   "question": "Describe your target customer.",
+   "hint": "Who are they, and what are they into?",
+   "placeholder": "e.g. High schoolers who want affordable, minimalist jewelry"
   },
   {
    "type": "build",
    "key": "storeName",
-   "question": "Now name your store! 🎉",
-   "hint": "Short, fun, and easy to spell works best.",
-   "placeholder": "e.g. Star Sticker Studio",
-   "tip": "AI helper idea: ask \"Give me 10 fun store names for a shop that sells ___.\" Then YOU pick the one you love. Search online to make sure no one else already uses it.",
+   "question": "Name your store.",
+   "hint": "Short, memorable, and easy to spell works best.",
+   "placeholder": "e.g. Northside Prints",
+   "tip": "Try asking an AI for 10 name ideas, then pick and tweak your favorite. Search online to make sure the name isn't already taken.",
    "max": 40
   }
  ],

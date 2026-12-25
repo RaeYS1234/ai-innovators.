@@ -168,7 +168,7 @@
       isSaved = true;
       window.AIIStore.set(s.key, inp.value.trim().slice(0, max), s.plan);
       if (window.AIISound && window.AIISound.correct) window.AIISound.correct();
-      c.querySelector("#psSaved").textContent = "\u2705 Saved to your store plan!";
+      c.querySelector("#psSaved").textContent = "\u2705 Saved to your plan.";
       btn.disabled = true;
       setTimeout(api.next, 700);
     };
@@ -205,7 +205,7 @@
       let ok = true;
       if (s.goal) {
         ok = profit >= s.goal.minProfit && (!s.goal.maxPrice || price <= s.goal.maxPrice);
-        $("#pcGoal").innerHTML = ok ? `<span style="color:#16a34a">\u2705 Goal reached!</span>` :
+        $("#pcGoal").innerHTML = ok ? `<span style="color:#16a34a">\u2705 Goal reached</span>` :
           `<span style="color:#7c3aed">\u{1F3AF} Goal: make at least ${money(s.goal.minProfit)} profit${s.goal.maxPrice ? ` with a price of ${money(s.goal.maxPrice)} or less` : ""}</span>`;
       }
       btn.disabled = !ok || price <= 0;
@@ -243,16 +243,16 @@
     const handle = "@" + String(P.brandName || "mybusiness").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 18) || "@mybusiness";
     const colors = s.colors || ["#fde68a", "#c4b5fd", "#a7f3d0", "#fbcfe8", "#bfdbfe", "#1e1b4b"];
     const pics = s.pictures || ["\u{1F4E6}", "\u{1F381}", "\u2728", "\u{1F3A8}", "\u{1F36A}", "\u{1F4F8}", "\u{1F680}", "\u{1F496}"];
-    const tags = s.hashtags || ["#smallbusiness", "#handmade", "#kidbiz", "#shopsmall", "#newproduct", "#behindthescenes", "#giveaway", "#art"];
+    const tags = s.hashtags || ["#smallbusiness", "#handmade", "#studentbusiness", "#shopsmall", "#newproduct", "#behindthescenes", "#giveaway", "#art"];
     const st = { color: old.color || colors[0], pic: old.pic || pics[0], head: old.headline || "", cap: old.caption || "", tags: (old.tags || []).slice() };
     const maxTags = s.maxTags || 5;
     c.innerHTML = `<div class="ps-card" style="max-width:720px"><div class="ps-badge">&#128241; POST DESIGNER</div>
-      <div class="ps-q">${s.title || "Design your post!"}</div>${s.body ? `<div class="ps-hint">${s.body}</div>` : ""}
+      <div class="ps-q">${s.title || "Design your post"}</div>${s.body ? `<div class="ps-hint">${s.body}</div>` : ""}
       <div class="pd-wrap"><div>
         <div class="pd-label">1. Background</div><div class="pd-row" id="pdColors">${colors.map(col => `<button type="button" class="pd-sw" data-v="${col}" style="background:${col}" aria-label="color"></button>`).join("")}</div>
         <div class="pd-label">2. Picture</div><div class="pd-row" id="pdPics">${pics.map(pc => `<button type="button" class="pd-pk" data-v="${pc}">${pc}</button>`).join("")}</div>
-        <div class="pd-label">3. Big words on the picture</div><input class="ps-input" id="pdHead" maxlength="40" placeholder="${esc(s.headPlaceholder || "e.g. NEW colors are here!")}" value="${esc(st.head)}" style="font-size:16px;padding:10px 12px;">
-        <div class="pd-label">4. Caption</div><textarea class="ps-input" id="pdCap" maxlength="220" placeholder="${esc(s.capPlaceholder || "Hook + info + what to do next. e.g. Our glow stickers just dropped! 20 per pack. Tap the link to shop!")}" style="font-size:15px;min-height:84px;">${esc(st.cap)}</textarea>
+        <div class="pd-label">3. Big words on the picture</div><input class="ps-input" id="pdHead" maxlength="40" placeholder="${esc(s.headPlaceholder || "e.g. New colors are here")}" value="${esc(st.head)}" style="font-size:16px;padding:10px 12px;">
+        <div class="pd-label">4. Caption</div><textarea class="ps-input" id="pdCap" maxlength="220" placeholder="${esc(s.capPlaceholder || "Hook + info + what to do next. e.g. New colors just dropped. 6 options, ships in 2 days. Tap the link to shop.")}" style="font-size:15px;min-height:84px;">${esc(st.cap)}</textarea>
         <div class="pd-label">5. Hashtags (pick up to ${maxTags})</div><div class="pd-row" id="pdTags">${tags.map(t => `<button type="button" class="pd-tag" data-v="${t}">${t}</button>`).join("")}</div>
         <div class="pd-check" id="pdCheck"></div>
       </div><div>
@@ -292,7 +292,7 @@
     c.querySelectorAll("#pdTags .pd-tag").forEach(b => b.onclick = () => {
       const t = b.dataset.v, i = st.tags.indexOf(t);
       if (i >= 0) st.tags.splice(i, 1); else if (st.tags.length < maxTags) st.tags.push(t);
-      else { $("#psSaved").innerHTML = '<span style="color:#7c3aed">Too many hashtags look spammy! Max ' + maxTags + '.</span>'; setTimeout(() => { if (!isSaved) $("#psSaved").textContent = ""; }, 1800); }
+      else { $("#psSaved").innerHTML = '<span style="color:#7c3aed">Too many hashtags look spammy. Max ' + maxTags + '.</span>'; setTimeout(() => { if (!isSaved) $("#psSaved").textContent = ""; }, 1800); }
       upd();
     });
     $("#pdHead").oninput = upd; $("#pdCap").oninput = upd;
@@ -301,7 +301,7 @@
       if (isSaved) return; isSaved = true;
       window.AIIStore.set("post", { color: st.color, pic: st.pic, headline: st.head.trim().slice(0, 40), caption: st.cap.trim().slice(0, 220), tags: st.tags.slice(0, maxTags) }, plan);
       if (window.AIISound && window.AIISound.correct) window.AIISound.correct();
-      $("#psSaved").textContent = "\u2705 Saved to your social media plan!";
+      $("#psSaved").textContent = "\u2705 Saved to your plan.";
       btn.disabled = true;
       setTimeout(api.next, 800);
     };
@@ -335,7 +335,7 @@
         c.querySelector("#pnBtns").style.display = "none"; stage.innerHTML = ""; c.querySelector("#pnCount").textContent = "";
         const wrong = items.filter((it, k) => answers[k] !== it.ok);
         c.querySelector("#pnRes").innerHTML = items.map((it, k) => `<div style="background:${answers[k] === it.ok ? "#dcfce7" : "#fee2e2"}">${answers[k] === it.ok ? "\u2705" : "\u274C"} ${it.text} <b>(${esc(it.ok ? (s.yesLabel || "OK to post") : (s.noLabel || "Don't post"))})</b>${answers[k] !== it.ok && it.why ? `<br><span style="font-weight:600">${it.why}</span>` : ""}</div>`).join("");
-        api.feedback(wrong.length === 0, wrong.length === 0 ? (s.correctMsg || "You sorted every card right!") : (s.wrongMsg || ("You missed " + wrong.length + ". Look at the red cards to see why.")));
+        api.feedback(wrong.length === 0, wrong.length === 0 ? (s.correctMsg || "You sorted every card correctly.") : (s.wrongMsg || ("You missed " + wrong.length + ". Look at the red cards to see why.")));
       }, 260);
     }
     c.querySelector("#pnYes").onclick = () => pick(true);
@@ -350,7 +350,7 @@
     const cal = Object.assign({}, window.AIIStore.get(plan).calendar || {});
     let cur = days.find(d => !cal[d]) || days[0];
     c.innerHTML = `<div class="ps-card"><div class="ps-badge">&#128197; CONTENT CALENDAR</div>
-      <div class="ps-q">${s.title || "Plan your posting week!"}</div>${s.body ? `<div class="ps-hint">${s.body}</div>` : ""}
+      <div class="ps-q">${s.title || "Plan your posting week"}</div>${s.body ? `<div class="ps-hint">${s.body}</div>` : ""}
       <div class="cal-days" id="calDays"></div><div class="ps-hint" id="calAsk" style="margin-bottom:6px"></div>
       <div class="ps-chips" id="calIdeas">${s.ideas.map(x => `<button type="button" class="ps-chip" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>
       ${s.tip ? `<div class="ps-tip">&#128161; ${s.tip}</div>` : ""}<div class="ps-saved" id="psSaved"></div></div>
@@ -364,7 +364,7 @@
       c.querySelector("#calAsk").innerHTML = "Pick an idea for <b>" + cur + "</b>:";
       const filled = days.filter(d => cal[d]).length, unique = new Set(days.map(d => cal[d]).filter(Boolean)).size;
       btn.disabled = filled < days.length || unique < days.length;
-      c.querySelector("#psSaved").innerHTML = filled === days.length && unique < days.length ? '<span style="color:#7c3aed">Mix it up! Pick a different idea for each day.</span>' : "";
+      c.querySelector("#psSaved").innerHTML = filled === days.length && unique < days.length ? '<span style="color:#7c3aed">Pick a different idea for each day.</span>' : "";
     }
     c.querySelectorAll("#calIdeas .ps-chip").forEach(b => b.onclick = () => {
       if (isSaved) return;
@@ -377,7 +377,7 @@
       if (isSaved) return; isSaved = true;
       window.AIIStore.set("calendar", cal, plan);
       if (window.AIISound && window.AIISound.correct) window.AIISound.correct();
-      c.querySelector("#psSaved").textContent = "\u2705 Calendar saved!";
+      c.querySelector("#psSaved").textContent = "\u2705 Calendar saved.";
       btn.disabled = true;
       setTimeout(api.next, 800);
     };
@@ -428,7 +428,7 @@
       let ok = true;
       if (s.goal) {
         ok = last.bal >= s.goal.target && (!s.goal.maxMonthly || st.monthly <= s.goal.maxMonthly) && (!s.goal.maxYears || st.years <= s.goal.maxYears);
-        $("#grGoal").innerHTML = ok ? '<span style="color:#16a34a">\u2705 Goal reached!</span>' : '<span style="color:#7c3aed">\u{1F3AF} Goal: grow to ' + money(s.goal.target) + (s.goal.maxMonthly ? ", adding " + money(s.goal.maxMonthly) + " a month or less" : "") + (s.goal.maxYears ? ", in " + s.goal.maxYears + " years or less" : "") + '</span>';
+        $("#grGoal").innerHTML = ok ? '<span style="color:#16a34a">\u2705 Goal reached</span>' : '<span style="color:#7c3aed">\u{1F3AF} Goal: grow to ' + money(s.goal.target) + (s.goal.maxMonthly ? ", adding " + money(s.goal.maxMonthly) + " a month or less" : "") + (s.goal.maxYears ? ", in " + s.goal.maxYears + " years or less" : "") + '</span>';
       }
       btn.disabled = !ok;
       return last;
@@ -451,7 +451,7 @@
     const plan = s.plan || "myMoney";
     const g = window.AIIStore.get(plan).goal || {};
     c.innerHTML = `<div class="ps-card"><div class="ps-badge">&#127919; SAVINGS GOAL PLANNER</div>
-      <div class="ps-q">${s.title || "Plan a savings goal!"}</div>${s.body ? `<div class="ps-hint">${s.body}</div>` : ""}
+      <div class="ps-q">${s.title || "Plan a savings goal"}</div>${s.body ? `<div class="ps-hint">${s.body}</div>` : ""}
       <div class="pd-label" style="text-align:left">What are you saving for?</div>
       <div class="ps-chips" id="glIdeas">${(s.ideas || []).map(x => `<button type="button" class="ps-chip" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>
       <input class="ps-input" id="glItem" maxlength="40" placeholder="e.g. New headphones" value="${esc(g.item || "")}">
@@ -484,7 +484,7 @@
       const v = upd(); isSaved = true; clearInterval(t);
       window.AIIStore.set("goal", { item: v.item.slice(0, 40), cost: v.cost, weekly: v.wk, weeks: v.weeks }, plan);
       if (window.AIISound && window.AIISound.correct) window.AIISound.correct();
-      $("#psSaved").textContent = "\u2705 Goal saved!"; btn.disabled = true;
+      $("#psSaved").textContent = "\u2705 Goal saved."; btn.disabled = true;
       setTimeout(api.next, 800);
     };
   }

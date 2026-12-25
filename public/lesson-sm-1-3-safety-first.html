@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Safety First Online | AI Innovators</title>
+<title>Staying Safe Online | AI Innovators</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lesson-shared.css">
@@ -23,13 +23,13 @@
     <div class="mascot" id="welcomeMascot"></div>
     <h1 class="welcome-title" id="welcome-title"></h1>
     <p class="welcome-subtitle" id="welcome-subtitle"></p>
-    <button class="btn go" id="startBtn">Stay Safe!</button>
+    <button class="btn go" id="startBtn">Start Lesson</button>
   </div>
   <div class="screen" id="screen-lesson"></div>
   <div class="screen" id="screen-complete">
     <div class="mascot" id="completeMascot"></div>
-    <h1 class="complete-title">Safety Star!</h1>
-    <p class="complete-subtitle">You know how to stay safe online. Here's what you earned:</p>
+    <h1 class="complete-title">Lesson Complete</h1>
+    <p class="complete-subtitle">Here's how you did:</p>
     <div class="stats-row">
       <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
       <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
@@ -42,8 +42,8 @@
   </div>
   <div class="screen" id="screen-gameover">
     <div class="mascot" id="gameoverMascot"></div>
-    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
-    <p class="complete-subtitle">Try again! Every great creator keeps learning.</p>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts</h1>
+    <p class="complete-subtitle">Try again. Every creator keeps learning.</p>
     <button class="btn danger" id="retryBtn">Try Again</button>
   </div>
 </div>
@@ -61,46 +61,46 @@ runLesson({
  "courseUrl": "course-social-media.html",
  "pro": true,
  "tag": "UNIT 1 · LESSON 3",
- "title": "Safety First Online",
- "subtitle": "Smart businesses keep their people safe. Let's learn the rules!",
+ "title": "Staying Safe Online",
+ "subtitle": "Protect your privacy and your brand while you grow online.",
  "steps": [
   {
    "type": "teach",
-   "title": "The Private Info List",
-   "body": "Never post: your <b>home address</b>, <b>school</b>, <b>phone number</b>, <b>full name</b>, <b>birthday</b>, or <b>where you are right now</b>. Check the background of photos too: house numbers and street signs give clues!",
+   "title": "What Never to Post",
+   "body": "Never post your <b>home address</b>, <b>school</b>, <b>personal phone number</b>, <b>birthday</b>, or <b>where you are right now</b>. Check photo backgrounds too: house numbers, street signs, and school logos give away clues.",
    "examples": [
-    "🏠 Address",
-    "🏫 School",
-    "📱 Phone",
-    "📍 Location"
+    "Address",
+    "School",
+    "Phone",
+    "Live location"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🔒</div>"
   },
   {
    "type": "teach",
    "title": "Faces and Permission",
-   "body": "Ask before you post anyone's photo, and get a parent's OK before posting younger kids. Many kid businesses show <b>hands, products, and logos</b> instead of faces. That's smart AND safe!",
+   "body": "Always ask before posting someone's photo, and get a parent's OK before posting younger kids. Many brands show <b>hands, products, and logos</b> instead of faces.",
    "examples": [
-    "✋ Hands",
-    "🎁 Products",
-    "🏷️ Logo"
+    "Hands",
+    "Products",
+    "Logo"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">📸</div>"
   },
   {
    "type": "teach",
-   "title": "When Something Feels Wrong",
-   "body": "If someone sends a mean comment, a weird message, or asks to meet up: <b>Don't reply. Screenshot it. Block and report it.</b> And tell someone you trust. You never have to handle it alone.",
+   "title": "When Something Feels Off",
+   "body": "If someone sends a creepy message, a mean comment, or asks to meet up: <b>don't reply, screenshot it, and block and report the account.</b> Tell someone you trust. You don't have to handle it alone.",
    "examples": [
-    "🙊 Don't reply",
-    "📸 Screenshot",
-    "🚫 Block & report"
+    "Don't reply",
+    "Screenshot",
+    "Block and report"
    ],
    "icon": "<div style=\"font-size:62px;line-height:80px;\">🛡️</div>"
   },
   {
    "type": "sort",
-   "question": "Post or Not? Sort each card!",
+   "question": "Post or not? Sort each card.",
    "items": [
     {
      "text": "A photo of your product on a table",
@@ -110,7 +110,7 @@ runLesson({
     {
      "text": "Your home address so people can pick up orders",
      "ok": false,
-     "why": "Never share your address. Use the store's checkout or a shipping service for orders."
+     "why": "Never share your address. Use the store's checkout or a shipping service."
     },
     {
      "text": "A video of your hands making a bracelet",
@@ -118,36 +118,36 @@ runLesson({
      "why": ""
     },
     {
-     "text": "A photo of you in your school uniform with the school name",
+     "text": "A photo of you in your school hoodie with the school name",
      "ok": false,
      "why": "Your school name shows where you are every day."
     },
     {
      "text": "\"We're at the park right now, come find us!\"",
      "ok": false,
-     "why": "Sharing where you are right now isn't safe. Post after you leave."
+     "why": "Sharing your live location isn't safe. Post after you leave."
     },
     {
-     "text": "A happy customer's photo, with their permission",
+     "text": "A customer's photo, posted with their permission",
      "ok": true,
      "why": ""
     },
     {
-     "text": "A screenshot of a mean comment, to make fun of the person",
+     "text": "A screenshot of a mean comment, posted to make fun of the person",
      "ok": false,
-     "why": "Making fun of people isn't kind, even if they were mean first."
+     "why": "Mocking people hurts your brand, even if they were rude first."
     }
    ],
-   "correctMsg": "Perfect sort! You're a safety pro.",
-   "wrongMsg": "Check the red cards to see why. Safety first, always!",
-   "hint": "Tap the green button if it's OK to post, or red if not."
+   "correctMsg": "Perfect sort.",
+   "wrongMsg": "Check the red cards to see why.",
+   "hint": "Green if it's OK to post, red if it's not."
   },
   {
    "type": "mc",
-   "question": "You want to post a photo of your new sticker on your front steps. What should you check first?",
+   "question": "You want to post your new product on your front steps. What should you check first?",
    "options": [
     {
-     "text": "That no house number or street sign shows in the background",
+     "text": "That no house number or street sign is in the background",
      "correct": true
     },
     {
@@ -155,7 +155,7 @@ runLesson({
      "correct": false
     },
     {
-     "text": "That the photo has 10 filters",
+     "text": "That you used 10 filters",
      "correct": false
     },
     {
@@ -163,16 +163,16 @@ runLesson({
      "correct": false
     }
    ],
-   "correctMsg": "Yes! Backgrounds can show where you live.",
-   "wrongMsg": "Always check the background for clues like house numbers and street signs."
+   "correctMsg": "Right. Backgrounds can reveal where you live.",
+   "wrongMsg": "Always check backgrounds for clues like house numbers and street signs."
   },
   {
    "type": "chat",
    "customer": "Unknown account",
    "avatar": "❔",
    "messages": [
-    "Hey, love your shop! 😊",
-    "How old are you? Wanna meet at the mall and I'll buy a bunch?"
+    "Hey, love your shop.",
+    "How old are you? Want to meet at the mall and I'll buy a bunch?"
    ],
    "options": [
     {
@@ -180,24 +180,24 @@ runLesson({
      "correct": true
     },
     {
-     "text": "Sure! See you Saturday!",
+     "text": "Sure, see you Saturday!",
      "correct": false
     },
     {
-     "text": "Let me send you my phone number",
+     "text": "Here's my phone number.",
      "correct": false
     },
     {
-     "text": "I'll come alone, it's fine",
+     "text": "I'll come alone, it's fine.",
      "correct": false
     }
    ],
-   "correctMsg": "Exactly right. Strangers asking your age or to meet up is a big red flag.",
-   "wrongMsg": "Never meet strangers from the internet or share your age. Don't reply, block and report, and tell someone you trust."
+   "correctMsg": "Right. A stranger asking your age or to meet up is a major red flag.",
+   "wrongMsg": "Never meet people from the internet or share your age. Don't reply, block and report, and tell someone you trust."
   },
   {
    "type": "mc",
-   "question": "Someone leaves a mean comment on your post. What's the BEST move?",
+   "question": "Someone leaves a mean comment on your post. What's the best move?",
    "options": [
     {
      "text": "Don't reply. Hide, block, or report it",
@@ -212,22 +212,22 @@ runLesson({
      "correct": false
     },
     {
-     "text": "Ask your friends to attack them",
+     "text": "Ask friends to go after them",
      "correct": false
     }
    ],
-   "correctMsg": "Right! Stay calm and don't give it attention.",
+   "correctMsg": "Right. Don't give it attention.",
    "wrongMsg": "Never fight back online. Hide, block, or report rude comments."
   },
   {
    "type": "build",
    "key": "safetyRule",
-   "question": "Write YOUR #1 safety rule for your business account.",
+   "question": "Write your #1 safety rule for your business account.",
    "choices": [
     "We never post our address or school",
     "We double-check every post before it goes up",
     "We show hands and products, not faces",
-    "We block and report weird messages"
+    "We block and report suspicious messages"
    ],
    "placeholder": "Type your own rule",
    "max": 80,
@@ -235,12 +235,12 @@ runLesson({
   }
  ],
  "badges": [
-    { icon: "crown", name: "Safety Star", earned: true },
+    { icon: "crown", name: "Safety Pro", earned: true },
     { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
     { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
     { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
     { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
-    { icon: "trophy", name: "Social Superstar", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+    { icon: "trophy", name: "Social Pro", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
   ]
 });
 </script>
