@@ -108,6 +108,27 @@
   .cal-day span { display: block; font-size: 13px; font-weight: 800; color: #1e293b; margin-top: 4px; line-height: 1.3; }
   .cal-day span.empty { color: #cbd5e1; }
   @media (max-width: 420px) { .cal-day { min-height: 104px; } .cal-day span { font-size: 12px; } }
+  
+  /* money growth simulator */
+  .gr-in { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; margin: 10px 0 6px; }
+  .gr-in label { font-size: 13px; font-weight: 900; color: #6d28d9; display: block; margin-bottom: 4px; }
+  .gr-rates { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
+  .gr-years { display: flex; align-items: center; gap: 10px; font-weight: 900; color: #1e1b4b; margin: 8px 0; }
+  .gr-years input { flex: 1; accent-color: #7c3aed; }
+  .gr-chart { display: flex; align-items: flex-end; gap: 2px; height: 150px; padding: 8px 4px 0; border-bottom: 2px solid #e2e8f0; margin-top: 6px; }
+  .gr-bar { flex: 1; display: flex; flex-direction: column-reverse; min-width: 2px; border-radius: 4px 4px 0 0; overflow: hidden; }
+  .gr-bar i { display: block; transition: height .25s; }
+  .gr-axis { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #94a3b8; margin-top: 3px; }
+  .gr-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .gr-sum div { background: #f8fafc; border-radius: 12px; padding: 8px 4px; }
+  .gr-sum b { display: block; font-size: 18px; color: #1e1b4b; }
+  .gr-sum span { font-size: 11px; font-weight: 900; color: #64748b; text-transform: uppercase; }
+  /* savings goal */
+  .gl-jar { height: 22px; background: #f1f5f9; border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
+  .gl-jar div { height: 100%; background: linear-gradient(90deg, #a855f7, #22c55e); border-radius: 99px; transition: width .3s; }
+  .gl-res { font-size: 20px; font-weight: 900; color: #1e1b4b; margin-top: 6px; }
+  .gl-sub { font-size: 14px; font-weight: 800; color: #64748b; }
+  @media (max-width: 420px) { .gr-sum b { font-size: 15px; } }
     @media (max-width: 480px) { .pc-grid { grid-template-columns: 1fr 1fr; } .ps-q { font-size: 19px; } }
   `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -124,7 +145,7 @@
     const field = s.multiline
       ? `<textarea class="ps-input" id="psIn" maxlength="${max}" placeholder="${esc(s.placeholder || "")}">${esc(saved)}</textarea>`
       : `<input class="ps-input" id="psIn" maxlength="${max}" placeholder="${esc(s.placeholder || "")}" value="${esc(saved)}" autocomplete="off">`;
-    c.innerHTML = `<div class="ps-card"><div style="margin-bottom:4px"><img src="icons/${s.plan === "mySocial" ? "social-media" : "online-store"}.svg" alt="" width="54" height="54"></div><div class="ps-badge">${s.plan === "mySocial" ? "MY SOCIAL PLAN" : "MY STORE BUILDER"}</div>
+    c.innerHTML = `<div class="ps-card"><div style="margin-bottom:4px"><img src="icons/${s.plan === "mySocial" ? "social-media" : s.plan === "myMoney" ? "investing" : "online-store"}.svg" alt="" width="54" height="54"></div><div class="ps-badge">${s.plan === "mySocial" ? "MY SOCIAL PLAN" : s.plan === "myMoney" ? "MY MONEY PLAN" : "MY STORE BUILDER"}</div>
       <div class="ps-q">${s.question}</div>${s.hint ? `<div class="ps-hint">${s.hint}</div>` : ""}
       ${chipHtml ? `<div class="ps-chips">${chipHtml}</div>${s.choicesOnly ? "" : `<div class="ps-hint" style="margin:0 0 6px;">...or type your own:</div>`}` : ""}
       ${s.choicesOnly ? `<input type="hidden" id="psIn" value="${esc(saved)}">` : field}
@@ -362,5 +383,111 @@
     };
   }
 
-  window.AIIProSteps = { build: build, calc: calc, chat: chat, post: post, sort: sort, calendar: calendar };
+
+  // ---- 7. Money Growth Simulator (compound interest, added to monthly) ----
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function grow(s, c, api) {
+    const plan = s.plan || "myMoney";
+    const saved = s.useSaved ? (window.AIIStore.get(plan).growth || {}) : {};
+    const rates = s.rates || [{ label: "Piggy bank 0%", rate: 0 }, { label: "Savings 4%", rate: 4 }, { label: "Stock market avg. 7%", rate: 7 }];
+    const st = { start: saved.start != null ? saved.start : s.start, monthly: saved.monthly != null ? saved.monthly : s.monthly, rate: saved.rate != null ? saved.rate : s.rate, years: saved.years || s.years || 10 };
+    const maxY = s.maxYears || 50;
+    c.innerHTML = `<div class="ps-card"><div class="ps-badge">&#128200; MONEY GROWTH SIMULATOR</div>
+      <div class="ps-q">${s.title}</div>${s.body ? `<div class="ps-hint">${s.body}</div>` : ""}
+      <div class="gr-in"><div><label>Start with</label><div class="pc-in"><span>$</span><input id="grStart" type="number" min="0" step="10" inputmode="decimal" value="${st.start}"></div></div>
+        <div><label>Add every month</label><div class="pc-in"><span>$</span><input id="grMonthly" type="number" min="0" step="5" inputmode="decimal" value="${st.monthly}"></div></div></div>
+      <div class="gr-rates" id="grRates">${rates.map(r => `<button type="button" class="ps-chip" data-r="${r.rate}">${esc(r.label)}</button>`).join("")}</div>
+      <div class="gr-years"><span>Years:</span><input id="grYears" type="range" min="1" max="${maxY}" value="${st.years}"><span id="grYv" style="min-width:28px">${st.years}</span></div>
+      <div class="gr-chart" id="grChart"></div><div class="gr-axis"><span>Year 1</span><span id="grEnd"></span></div>
+      <div class="pc-legend" style="margin-top:6px"><span><i style="background:#38bdf8"></i>Money you put in</span><span><i style="background:#22c55e"></i>Growth (interest)</span></div>
+      <div class="gr-sum"><div><b id="grTot"></b><span>Total</span></div><div><b id="grIn"></b><span>You put in</span></div><div><b id="grGrow" style="color:#16a34a"></b><span>Growth</span></div></div>
+      <div class="pc-goal" id="grGoal"></div>
+      <div class="ps-tip">&#128161; ${s.tip || "Rates here are examples, not promises. Real investments can go up AND down."}</div></div>
+      <div class="action-bar"><button class="btn go" id="psNext" ${s.goal ? "disabled" : ""}>${s.saveToPlan ? "Save My Plan" : "Continue"}</button></div>`;
+    const $ = q => c.querySelector(q), btn = $("#psNext");
+    let isSaved = false;
+    function sim() {
+      const r = st.rate / 100 / 12, out = [];
+      let bal = st.start, put = st.start;
+      for (let y = 1; y <= st.years; y++) {
+        for (let m = 0; m < 12; m++) { bal = bal * (1 + r) + st.monthly; put += st.monthly; }
+        out.push({ bal: bal, put: put });
+      }
+      return out;
+    }
+    function upd() {
+      if (isSaved) return;
+      st.start = Math.max(0, parseFloat($("#grStart").value) || 0);
+      st.monthly = Math.max(0, parseFloat($("#grMonthly").value) || 0);
+      st.years = +$("#grYears").value; $("#grYv").textContent = st.years;
+      c.querySelectorAll("#grRates .ps-chip").forEach(b => b.classList.toggle("on", +b.dataset.r === st.rate));
+      const d = sim(), last = d[d.length - 1], top = Math.max(1, last.bal);
+      $("#grChart").innerHTML = d.map(p => `<div class="gr-bar" style="height:${p.bal / top * 100}%"><i style="height:${p.put / p.bal * 100}%;background:#38bdf8"></i><i style="height:${(1 - p.put / p.bal) * 100}%;background:#22c55e"></i></div>`).join("");
+      $("#grEnd").textContent = "Year " + st.years;
+      $("#grTot").textContent = money(last.bal); $("#grIn").textContent = money(last.put); $("#grGrow").textContent = money(last.bal - last.put);
+      let ok = true;
+      if (s.goal) {
+        ok = last.bal >= s.goal.target && (!s.goal.maxMonthly || st.monthly <= s.goal.maxMonthly) && (!s.goal.maxYears || st.years <= s.goal.maxYears);
+        $("#grGoal").innerHTML = ok ? '<span style="color:#16a34a">\u2705 Goal reached!</span>' : '<span style="color:#7c3aed">\u{1F3AF} Goal: grow to ' + money(s.goal.target) + (s.goal.maxMonthly ? ", adding " + money(s.goal.maxMonthly) + " a month or less" : "") + (s.goal.maxYears ? ", in " + s.goal.maxYears + " years or less" : "") + '</span>';
+      }
+      btn.disabled = !ok;
+      return last;
+    }
+    c.querySelectorAll("#grRates .ps-chip").forEach(b => b.onclick = () => { st.rate = +b.dataset.r; upd(); });
+    $("#grStart").oninput = upd; $("#grMonthly").oninput = upd; $("#grYears").oninput = upd;
+    upd();
+    btn.onclick = () => {
+      if (isSaved) return;
+      const last = upd();
+      if (s.saveToPlan) window.AIIStore.set("growth", { start: st.start, monthly: st.monthly, rate: st.rate, years: st.years, total: Math.round(last.bal), put: Math.round(last.put) }, plan);
+      isSaved = true;
+      if ((s.goal || s.saveToPlan) && window.AIISound && window.AIISound.correct) window.AIISound.correct();
+      api.next();
+    };
+  }
+
+  // ---- 8. Savings Goal Planner ----
+  function goal(s, c, api) {
+    const plan = s.plan || "myMoney";
+    const g = window.AIIStore.get(plan).goal || {};
+    c.innerHTML = `<div class="ps-card"><div class="ps-badge">&#127919; SAVINGS GOAL PLANNER</div>
+      <div class="ps-q">${s.title || "Plan a savings goal!"}</div>${s.body ? `<div class="ps-hint">${s.body}</div>` : ""}
+      <div class="pd-label" style="text-align:left">What are you saving for?</div>
+      <div class="ps-chips" id="glIdeas">${(s.ideas || []).map(x => `<button type="button" class="ps-chip" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+      <input class="ps-input" id="glItem" maxlength="40" placeholder="e.g. New headphones" value="${esc(g.item || "")}">
+      <div class="gr-in"><div><label>It costs</label><div class="pc-in"><span>$</span><input id="glCost" type="number" min="1" step="1" inputmode="decimal" value="${g.cost || s.cost || 60}"></div></div>
+        <div><label>I'll save each week</label><div class="pc-in"><span>$</span><input id="glWeek" type="number" min="1" step="1" inputmode="decimal" value="${g.weekly || s.weekly || 5}"></div></div></div>
+      <div class="gl-jar"><div id="glBar"></div></div>
+      <div class="gl-res" id="glRes"></div><div class="gl-sub" id="glSub"></div>
+      ${s.tip ? `<div class="ps-tip">&#128161; ${s.tip}</div>` : ""}<div class="ps-saved" id="psSaved"></div></div>
+      <div class="action-bar"><button class="btn go" id="psNext" disabled>Save My Goal</button></div>`;
+    const $ = q => c.querySelector(q), btn = $("#psNext");
+    let isSaved = false, t = 0;
+    function upd() {
+      if (isSaved) return;
+      const item = $("#glItem").value.trim(), cost = Math.max(0, parseFloat($("#glCost").value) || 0), wk = Math.max(0, parseFloat($("#glWeek").value) || 0);
+      c.querySelectorAll("#glIdeas .ps-chip").forEach(b => b.classList.toggle("on", b.dataset.v === item));
+      const weeks = wk > 0 ? Math.ceil(cost / wk) : 0;
+      $("#glRes").innerHTML = wk > 0 && cost > 0 ? `<span style="color:#7c3aed">${weeks}</span> week${weeks === 1 ? "" : "s"} to reach your goal!` : "Type a cost and a weekly amount.";
+      const when = new Date(Date.now() + weeks * 7 * 864e5);
+      $("#glSub").textContent = wk > 0 && cost > 0 ? "That's about " + (weeks >= 9 ? Math.round(weeks / 4.3) + " months" : weeks + " weeks") + ", around " + when.toLocaleDateString("en-US", { month: "long", day: "numeric" }) + "." : "";
+      clearInterval(t); let w = 0; $("#glBar").style.width = "0%";
+      if (weeks > 0) t = setInterval(() => { w = Math.min(100, w + 100 / Math.min(weeks, 25)); $("#glBar").style.width = w + "%"; if (w >= 100) clearInterval(t); }, 60);
+      btn.disabled = !(item.length >= 2 && cost > 0 && wk > 0);
+      return { item, cost, wk, weeks };
+    }
+    c.querySelectorAll("#glIdeas .ps-chip").forEach(b => b.onclick = () => { $("#glItem").value = b.dataset.v; upd(); });
+    $("#glItem").oninput = upd; $("#glCost").oninput = upd; $("#glWeek").oninput = upd;
+    upd();
+    btn.onclick = () => {
+      if (isSaved) return;
+      const v = upd(); isSaved = true; clearInterval(t);
+      window.AIIStore.set("goal", { item: v.item.slice(0, 40), cost: v.cost, weekly: v.wk, weeks: v.weeks }, plan);
+      if (window.AIISound && window.AIISound.correct) window.AIISound.correct();
+      $("#psSaved").textContent = "\u2705 Goal saved!"; btn.disabled = true;
+      setTimeout(api.next, 800);
+    };
+  }
+
+  window.AIIProSteps = { build: build, calc: calc, chat: chat, post: post, sort: sort, calendar: calendar, grow: grow, goal: goal };
 })();

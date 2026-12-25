@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investing Challenge | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Start Challenge!</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">Investing Champion!</h1>
+    <p class="complete-subtitle">You're a smart saver and investor! Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "investing-challenge",
+ "courseUrl": "course-investing.html",
+ "pro": true,
+ "tag": "🏆 FINAL CHALLENGE",
+ "title": "Investing Challenge",
+ "subtitle": "Show everything you learned about saving and investing. Score 80% or more for your Certificate of Mastery!",
+ "steps": [
+  {
+   "type": "mc",
+   "question": "What does \"pay yourself first\" mean?",
+   "options": [
+    {
+     "text": "Save some money before spending",
+     "correct": true
+    },
+    {
+     "text": "Buy a treat first",
+     "correct": false
+    },
+    {
+     "text": "Spend it all",
+     "correct": false
+    },
+    {
+     "text": "Pay friends first",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes!",
+   "wrongMsg": "Save first, then spend."
+  },
+  {
+   "type": "math",
+   "question": "Savings goal",
+   "story": "A bike costs $120. You save $10 a week.",
+   "equation": "$120 ÷ $10 = ?",
+   "answer": 12,
+   "correctMsg": "Yes! 12 weeks.",
+   "wrongMsg": "Divide cost by weekly savings.",
+   "prefix": "",
+   "suffix": " weeks"
+  },
+  {
+   "type": "math",
+   "question": "Interest",
+   "story": "You save $300 at 4% interest for one year.",
+   "equation": "4% of $300 = ?",
+   "answer": 12,
+   "correctMsg": "Right! $12.",
+   "wrongMsg": "4 out of every 100. $300 × 0.04 = $12.",
+   "prefix": "$",
+   "suffix": ""
+  },
+  {
+   "type": "mc",
+   "question": "What is compound interest?",
+   "options": [
+    {
+     "text": "Earning interest on your money AND on past interest",
+     "correct": true
+    },
+    {
+     "text": "Interest that only grows once",
+     "correct": false
+    },
+    {
+     "text": "A fee the bank charges",
+     "correct": false
+    },
+    {
+     "text": "Money that disappears",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes!",
+   "wrongMsg": "Interest on interest = snowball."
+  },
+  {
+   "type": "math",
+   "question": "Rule of 72",
+   "story": "Money grows 9% a year. About how many years to double?",
+   "equation": "72 ÷ 9 = ?",
+   "answer": 8,
+   "correctMsg": "Yes! About 8 years.",
+   "wrongMsg": "72 ÷ 9 = 8.",
+   "prefix": "",
+   "suffix": " years"
+  },
+  {
+   "type": "mc",
+   "question": "What is a stock?",
+   "options": [
+    {
+     "text": "A tiny piece of ownership in a company",
+     "correct": true
+    },
+    {
+     "text": "A loan to the government",
+     "correct": false
+    },
+    {
+     "text": "A type of savings account",
+     "correct": false
+    },
+    {
+     "text": "A gift card",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Right!",
+   "wrongMsg": "A stock is a small piece of a company."
+  },
+  {
+   "type": "sort",
+   "question": "Lower or higher risk?",
+   "items": [
+    {
+     "text": "An index fund with many companies",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "text": "All your money in one new company",
+     "ok": false,
+     "why": "One company failing could wipe you out."
+    },
+    {
+     "text": "An insured savings account",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "text": "A \"can't lose\" coin from a stranger",
+     "ok": false,
+     "why": "That's a scam red flag."
+    }
+   ],
+   "correctMsg": "Perfect!",
+   "wrongMsg": "Check the red cards to see why.",
+   "badge": "LOWER OR HIGHER RISK?",
+   "yesLabel": "Lower risk",
+   "noLabel": "Higher risk"
+  },
+  {
+   "type": "mc",
+   "question": "Why does starting to invest early help so much?",
+   "options": [
+    {
+     "text": "Compounding has more years to work",
+     "correct": true
+    },
+    {
+     "text": "Young people get special prices",
+     "correct": false
+    },
+    {
+     "text": "Markets only go up for kids",
+     "correct": false
+    },
+    {
+     "text": "It doesn't matter when you start",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes!",
+   "wrongMsg": "More time = bigger snowball."
+  },
+  {
+   "type": "chat",
+   "customer": "Unknown account",
+   "avatar": "🤑",
+   "messages": [
+    "Guaranteed 10x profit in 3 days!! Send $200 in gift cards now, only 1 spot left 🔥"
+   ],
+   "options": [
+    {
+     "text": "No thanks. (Block and report the account.)",
+     "correct": true
+    },
+    {
+     "text": "Sending now!",
+     "correct": false
+    },
+    {
+     "text": "Can I pay with my mom's card?",
+     "correct": false
+    },
+    {
+     "text": "How about $500?",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Perfect!",
+   "wrongMsg": "Guarantees, gift cards, and pressure = scam."
+  },
+  {
+   "type": "mc",
+   "question": "You're 15 and want to start investing. What's the right move?",
+   "options": [
+    {
+     "text": "Ask a parent or guardian about a custodial account",
+     "correct": true
+    },
+    {
+     "text": "Use a fake birthday on an app",
+     "correct": false
+    },
+    {
+     "text": "Send money to an online stranger",
+     "correct": false
+    },
+    {
+     "text": "Borrow a friend's account",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Right!",
+   "wrongMsg": "Under 18, a parent or guardian can open a custodial account."
+  }
+ ],
+ "finishLink": {
+  "href": "money-plan.html",
+  "text": "&#128203; See My Money Plan"
+ },
+ "badges": [
+    { icon: "crown", name: "Money Champion", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budgets &amp; Savings Goals | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Make a Plan!</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">Budget Boss!</h1>
+    <p class="complete-subtitle">You have a budget and a goal! Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "investing-1-2",
+ "courseUrl": "course-investing.html",
+ "pro": true,
+ "tag": "UNIT 1 · LESSON 2",
+ "title": "Budgets & Savings Goals",
+ "subtitle": "A budget is a plan for your money. Let's make one, and set a goal!",
+ "steps": [
+  {
+   "type": "vocab",
+   "word": "Budget",
+   "pronounce": "say it: BUH-jit",
+   "definition": "A <b>budget</b> is a plan for how you'll use your money: how much to save, spend, and share.",
+   "example": "Out of $20: save $10, spend $8, share $2.",
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">📊</div>"
+  },
+  {
+   "type": "teach",
+   "title": "The 3 Jars",
+   "body": "Split money into 3 jars: <b>Save</b> (for later), <b>Spend</b> (for now), and <b>Share</b> (to give or help others). Many people save a big chunk first!",
+   "examples": [
+    "🐷 Save",
+    "🛍️ Spend",
+    "💝 Share"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🫙</div>"
+  },
+  {
+   "type": "teach",
+   "title": "SMART Goals",
+   "body": "A good savings goal is <b>specific</b> (what exactly?), has a <b>number</b> (how much?), and a <b>deadline</b> (by when?). \"Save $60 for headphones in 12 weeks\" beats \"save some money.\"",
+   "examples": [
+    "🎯 What",
+    "💲 How much",
+    "📅 By when"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">🎯</div>"
+  },
+  {
+   "type": "math",
+   "question": "Save 50%",
+   "story": "You earn $40 and save 50%.",
+   "equation": "50% of $40 = ?",
+   "answer": 20,
+   "correctMsg": "Yes! Half of $40 is $20.",
+   "wrongMsg": "50% means half. Half of 40 is 20.",
+   "prefix": "$",
+   "suffix": ""
+  },
+  {
+   "type": "math",
+   "question": "How many weeks?",
+   "story": "Headphones cost $60. You save $5 every week.",
+   "equation": "$60 ÷ $5 = ?",
+   "answer": 12,
+   "correctMsg": "Yes! 12 weeks.",
+   "wrongMsg": "Divide the cost by how much you save each week.",
+   "prefix": "",
+   "suffix": " weeks"
+  },
+  {
+   "type": "mc",
+   "question": "Which savings goal is BEST?",
+   "options": [
+    {
+     "text": "Save $80 for a bike helmet by June",
+     "correct": true
+    },
+    {
+     "text": "Save some money sometime",
+     "correct": false
+    },
+    {
+     "text": "Get rich",
+     "correct": false
+    },
+    {
+     "text": "Maybe save later",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Yes! It's specific, has a number, and a deadline.",
+   "wrongMsg": "Good goals say what, how much, and by when."
+  },
+  {
+   "type": "build",
+   "key": "jars",
+   "question": "How will YOU split your money?",
+   "choices": [
+    "Save 50%, Spend 40%, Share 10%",
+    "Save 60%, Spend 30%, Share 10%",
+    "Save 40%, Spend 50%, Share 10%",
+    "Save 70%, Spend 20%, Share 10%"
+   ],
+   "placeholder": "Type your own split",
+   "max": 60,
+   "plan": "myMoney"
+  },
+  {
+   "type": "goal",
+   "plan": "myMoney",
+   "title": "Plan YOUR savings goal!",
+   "body": "Pick something you want, type the cost, and choose how much you'll save each week.",
+   "ideas": [
+    "New headphones",
+    "A bike",
+    "Art supplies",
+    "Concert tickets",
+    "Starting my business",
+    "A gaming console"
+   ],
+   "tip": "Want it sooner? Try saving a little more each week and watch the weeks drop!"
+  }
+ ],
+ "badges": [
+    { icon: "crown", name: "Budget Boss", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>

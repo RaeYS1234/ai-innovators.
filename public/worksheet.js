@@ -92,7 +92,7 @@
     const vocab = STEPS.filter(s => s.type === "vocab");
     const quiz = STEPS.filter(s => s.type === "mc" || s.type === "mc-emoji" || s.type === "match" || s.type === "math" || s.type === "chat" || s.type === "sort")
       .map(s => s.type === "chat" ? Object.assign({}, s, { type: "mc", question: `<i>${s.customer || "A customer"} writes:</i> "${(s.messages || []).filter(m => !m.me).map(m => m.text || m).join(" ")}"<br>${s.question || "What's the best reply?"}` }) : s);
-    const builds = STEPS.filter(s => s.type === "build" || s.type === "calc" || s.type === "post" || s.type === "calendar");
+    const builds = STEPS.filter(s => s.type === "build" || s.type === "calc" || s.type === "post" || s.type === "calendar" || s.type === "grow" || s.type === "goal");
     let html = "";
     if (vocab.length) {
       html += `<div class="ws-section">Part 1 · Vocabulary</div><div class="ws-dir">Read each word and what it means. Then use it in your own sentence.</div>`;
@@ -137,7 +137,9 @@
       html += `<div class="ws-section">Part ${qPart + (quiz.length ? 1 : 0)} · Plan Your Store</div><div class="ws-dir">Write down YOUR plan. There are no wrong answers here.</div>`;
       builds.forEach(q => {
         n++;
-        if (q.type === "post") html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.title || "Design your post"}</b><br>Draw your post in the box, then write the caption and 1 to 5 hashtags.<div class="ws-work" style="height:150px"></div>Caption:<div class="ws-lines"><div></div><div></div></div>Hashtags:<div class="ws-lines"><div></div></div></div>`;
+        if (q.type === "grow") html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.title}</b><br>Start with $<span class="ws-blank"></span> &nbsp; Add each month $<span class="ws-blank"></span> &nbsp; Growth rate <span class="ws-blank"></span>% &nbsp; Years <span class="ws-blank"></span><br>My guess for the total: $<span class="ws-blank" style="width:80px"></span><div class="ws-work"></div></div>`;
+        else if (q.type === "goal") html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.title || "Plan a savings goal"}</b><br>I'm saving for: <span class="ws-blank" style="width:180px"></span><br>It costs $<span class="ws-blank"></span> ÷ I save $<span class="ws-blank"></span> each week = <span class="ws-blank"></span> weeks<div class="ws-work" style="height:60px"></div></div>`;
+        else if (q.type === "post") html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.title || "Design your post"}</b><br>Draw your post in the box, then write the caption and 1 to 5 hashtags.<div class="ws-work" style="height:150px"></div>Caption:<div class="ws-lines"><div></div><div></div></div>Hashtags:<div class="ws-lines"><div></div></div></div>`;
         else if (q.type === "calendar") html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.title || "Plan your posting week"}</b>${(q.days || ["Mon", "Wed", "Fri"]).map(d => `<div style="margin:6px 0;"><b>${d}:</b> <span class="ws-blank" style="width:70%"></span></div>`).join("")}</div>`;
         else if (q.type === "calc") html += `<div class="ws-q"><span class="num">${n}.</span> <b>${q.title}</b><br>Cost to make 1: $<span class="ws-blank"></span> + Shipping: $<span class="ws-blank"></span> + Site fee (${q.feePct == null ? 10 : q.feePct}% of price): $<span class="ws-blank"></span><br>My price: $<span class="ws-blank"></span> &nbsp; My profit: $<span class="ws-blank"></span><div class="ws-work"></div></div>`;
         else html += `<div class="ws-q"><span class="num">${n}.</span> ${q.question}<div class="ws-lines"><div></div>${q.multiline ? "<div></div><div></div>" : ""}</div></div>`;

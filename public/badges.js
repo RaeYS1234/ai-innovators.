@@ -134,6 +134,7 @@
     "money-math": ["money-math-1-1", "money-math-1-2", "money-math-1-3", "money-math-2-1", "money-math-2-2", "money-math-2-3", "money-math-2-4", "money-math-3-1", "money-math-3-2", "money-math-challenge"],
     "online-store": ["online-store-1-1", "online-store-1-2", "online-store-1-3", "online-store-2-1", "online-store-2-2", "online-store-2-3", "online-store-3-1", "online-store-3-2", "online-store-3-3", "online-store-challenge"],
     "social-media": ["social-media-1-1", "social-media-1-2", "social-media-1-3", "social-media-2-1", "social-media-2-2", "social-media-2-3", "social-media-3-1", "social-media-3-2", "social-media-3-3", "social-media-challenge"],
+    "investing": ["investing-1-1", "investing-1-2", "investing-1-3", "investing-2-1", "investing-2-2", "investing-2-3", "investing-3-1", "investing-3-2", "investing-3-3", "investing-challenge"],
     "pitching-investors": ["pitching-investors-1-1", "pitching-investors-1-2", "pitching-investors-1-3", "pitching-investors-2-1", "pitching-investors-2-2", "pitching-investors-challenge"],
     "pricing-strategy": ["pricing-strategy-1-1", "pricing-strategy-1-2", "pricing-strategy-1-3", "pricing-strategy-2-1", "pricing-strategy-2-2", "pricing-strategy-2-3", "pricing-strategy-challenge"],
     "prompt-engineering": ["prompt-engineering-1-1", "prompt-engineering-1-2", "prompt-engineering-1-3", "prompt-engineering-2-1", "prompt-engineering-2-2", "prompt-engineering-2-3", "prompt-engineering-2-4", "prompt-engineering-3-1", "prompt-engineering-3-2", "prompt-engineering-3-3", "prompt-engineering-challenge"],
@@ -162,10 +163,11 @@
     "financial-modeling": "Financial Modeling", "build-mvps": "Building MVPs with AI", "pitching-investors": "Pitching to Investors",
     "market-research": "Market Research with AI",
     "online-store": "Start an Online Store",
-    "social-media": "Social Media for Business"
+    "social-media": "Social Media for Business",
+    "investing": "Investing & Saving 101"
   };
   // Pro-only courses (not part of the free levels, so free kids can still finish every level)
-  window.AII_PRO_COURSES = ["online-store", "social-media"];
+  window.AII_PRO_COURSES = ["online-store", "social-media", "investing"];
   window.AII_COURSE_LESSONS = COURSE_LESSONS;
   window.AII_MASTERY_SCORE = MASTERY_SCORE;
   window.AII_courseMastery = courseMastery;

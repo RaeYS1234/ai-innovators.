@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Magic of Compound Interest | AI Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-shared.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar" id="topbar" style="display:none;">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hearts">
+      <svg class="heart-svg" viewBox="0 0 32 32"><path d="M16 28 C 6 20 2 14 2 10 C 2 6 5 3 9 3 C 12 3 14 5 16 8 C 18 5 20 3 23 3 C 27 3 30 6 30 10 C 30 14 26 20 16 28 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/></svg>
+      <span id="heartsCount">3</span>
+    </div>
+  </div>
+  <div class="screen active" id="screen-welcome">
+    <div class="lesson-tag" id="lesson-tag">LESSON</div>
+    <div class="mascot" id="welcomeMascot"></div>
+    <h1 class="welcome-title" id="welcome-title"></h1>
+    <p class="welcome-subtitle" id="welcome-subtitle"></p>
+    <button class="btn go" id="startBtn">Grow My Money!</button>
+  </div>
+  <div class="screen" id="screen-lesson"></div>
+  <div class="screen" id="screen-complete">
+    <div class="mascot" id="completeMascot"></div>
+    <h1 class="complete-title">Compound Champ!</h1>
+    <p class="complete-subtitle">You understand compound interest! Here's what you earned:</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-label">XP Earned</div><div class="stat-value xp" id="finalXP">0</div></div>
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-value score" id="finalScore">0%</div></div>
+      <div class="stat-box"><div class="stat-label">Hearts Left</div><div class="stat-value" style="color:#ef4444;" id="finalHearts">3</div></div>
+    </div>
+    <h3 style="margin: 28px 0 14px; color: #0c4a6e; font-weight: 900; font-family:'Nunito',sans-serif;">Badges You Earned:</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <button class="btn go" id="backToCourseBtn">Back to Course →</button>
+    <button class="btn ghost" style="margin-top:12px;" id="playAgainBtn">Play Again</button>
+  </div>
+  <div class="screen" id="screen-gameover">
+    <div class="mascot" id="gameoverMascot"></div>
+    <h1 class="complete-title" style="color:#b91c1c;">Out of Hearts!</h1>
+    <p class="complete-subtitle">Try again! Every great investor keeps learning.</p>
+    <button class="btn danger" id="retryBtn">Try Again</button>
+  </div>
+</div>
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div><div class="feedback-text" id="feedbackText"></div><div class="feedback-explain" id="feedbackExplain"></div></div>
+    <button class="btn go" onclick="window._lessonNext()">Continue</button>
+  </div>
+</div>
+<script src="pro-steps.js"></script>
+<script src="lesson-engine.js"></script>
+<script>
+runLesson({
+ "lessonId": "investing-2-1",
+ "courseUrl": "course-investing.html",
+ "pro": true,
+ "tag": "UNIT 2 · LESSON 1",
+ "title": "The Magic of Compound Interest",
+ "subtitle": "Money can grow on its own. Let's see the magic of compound interest!",
+ "steps": [
+  {
+   "type": "vocab",
+   "word": "Compound Interest",
+   "pronounce": "say it: KOM-pownd IN-trust",
+   "definition": "<b>Compound interest</b> means you earn interest on your money AND on the interest you already earned. Your money snowballs!",
+   "example": "$100 earns $10, then next year you earn interest on $110, not just $100.",
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">❄️</div>"
+  },
+  {
+   "type": "teach",
+   "title": "The Snowball Effect",
+   "body": "Like a snowball rolling downhill, it starts small and gets bigger <b>faster and faster</b>. The longer you wait, the bigger it gets!",
+   "examples": [
+    "Year 1: tiny",
+    "Year 10: bigger",
+    "Year 30: HUGE"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">⛄</div>"
+  },
+  {
+   "type": "math",
+   "question": "Compound it!",
+   "story": "You invest $100 and it grows 10% each year. Year 1: $110. What about year 2? (10% of $110 is $11.)",
+   "equation": "$110 + $11 = ?",
+   "answer": 121,
+   "correctMsg": "Yes! $121. You earned $11 in year 2, more than year 1!",
+   "wrongMsg": "Add 10% of $110 ($11) to $110.",
+   "prefix": "$",
+   "suffix": ""
+  },
+  {
+   "type": "teach",
+   "title": "The Rule of 72",
+   "body": "A shortcut: <b>72 ÷ the growth rate = about how many years to double</b>. At 6% a year, money doubles in about 72 ÷ 6 = 12 years!",
+   "examples": [
+    "72 ÷ 6% ≈ 12 years",
+    "72 ÷ 8% ≈ 9 years"
+   ],
+   "icon": "<div style=\"font-size:62px;line-height:80px;\">✨</div>"
+  },
+  {
+   "type": "math",
+   "question": "Rule of 72",
+   "story": "Your money grows 8% a year. About how many years until it doubles?",
+   "equation": "72 ÷ 8 = ?",
+   "answer": 9,
+   "correctMsg": "Right! About 9 years to double.",
+   "wrongMsg": "72 divided by 8 is 9.",
+   "prefix": "",
+   "suffix": " years"
+  },
+  {
+   "type": "grow",
+   "plan": "myMoney",
+   "title": "Watch money snowball!",
+   "body": "Start with $100 and add $20 every month. Pick a rate and slide the years. Reach $10,000!",
+   "start": 100,
+   "monthly": 20,
+   "rate": 7,
+   "years": 10,
+   "goal": {
+    "target": 10000
+   },
+   "tip": "Try sliding the years way up. See how the green part (growth) gets bigger than what you put in? That's compounding! (Rates are examples, not promises.)"
+  },
+  {
+   "type": "mc",
+   "question": "Why does compound interest grow faster over time?",
+   "options": [
+    {
+     "text": "You earn interest on your interest too",
+     "correct": true
+    },
+    {
+     "text": "Banks get tired of paying",
+     "correct": false
+    },
+    {
+     "text": "Money gets bored",
+     "correct": false
+    },
+    {
+     "text": "It doesn't, it stays the same",
+     "correct": false
+    }
+   ],
+   "correctMsg": "Exactly! Interest on interest = snowball.",
+   "wrongMsg": "Each year you earn interest on a bigger amount, including past interest."
+  }
+ ],
+ "badges": [
+    { icon: "crown", name: "Compound Champ", earned: true },
+    { icon: "star", name: "Quick Learner", earned: ({ correct }) => correct >= 2 },
+    { icon: "brain", name: "Sharp Thinker", earned: ({ correct }) => correct >= 4 },
+    { icon: "perfect", name: "Perfect Score", earned: ({ score }) => score === 100 },
+    { icon: "heart", name: "All Hearts", earned: ({ hearts }) => hearts === 3 },
+    { icon: "money", name: "Money Master", earned: ({ score, hearts }) => score >= 80 && hearts >= 2 }
+  ]
+});
+</script>
+</body>
+</html>
