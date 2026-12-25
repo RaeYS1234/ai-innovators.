@@ -77,7 +77,7 @@
   app.innerHTML = '<div class="actions"><button class="btn" onclick="window.aiiPrint ? window.aiiPrint() : window.print()">&#128424; Print My Plan</button><a class="btn gold" href="course-online-store.html">Keep Building</a></div>' +
     '<div class="poster"><div style="text-align:center"><img src="icons/online-store.svg" alt="" width="76" height="76"></div><div class="ribbon">MY STORE LAUNCH PLAN</div>' +
     '<div class="sname">' + (s.storeName ? esc(s.storeName) : "My Store") + '</div>' +
-    '<div class="owner">' + (owner ? "Founder: " + owner + " &middot; " : "") + (s.partner ? "Grown-up partner: " + esc(s.partner) : "Built with AI Innovators") + '</div>' +
+    '<div class="owner">' + (owner ? "Founder: " + owner + " &middot; " : "") + (s.partner ? "Team: " + esc(s.partner) : "Built with AI Innovators") + '</div>' +
     '<div class="grid">' +
       '<div class="box"><h3>&#127873; What I Sell</h3>' + val("product", "Pick Your Product", "lesson-os-1-2-pick-your-product.html") + (s.productType ? '<p class="empty" style="margin-top:2px">' + esc(s.productType) + ' product</p>' : "") + '</div>' +
       '<div class="box"><h3>&#127919; My Customer</h3>' + val("customer", "Know Your Customer", "lesson-os-1-3-know-your-customer.html") + '</div>' +
@@ -88,7 +88,7 @@
       '<div class="box"><h3>&#128640; Launch Deal</h3>' + val("launchIdea", "Your First Customers", "lesson-os-3-2-first-customers.html") + '</div>' +
       '<div class="box"><h3>&#11088; Customer Promise</h3>' + val("promise", "Reviews & Customer Service", "lesson-os-3-3-reviews-customer-service.html") + '</div>' +
       '<div class="box"><h3>&#10084;&#65039; Why I\'m Starting</h3>' + val("why", "What is an Online Store?", "lesson-os-1-1-what-is-online-store.html") + '</div>' +
-      '<div class="box"><h3>&#9989; Launch Checklist</h3><ul class="checklist"><li>Make 5 products</li><li>Take great photos</li><li>Grown-up sets up the account</li><li>Post my first listing</li><li>Tell 10 people!</li></ul></div>' +
+      '<div class="box"><h3>&#9989; Launch Checklist</h3><ul class="checklist"><li>Make 5 products</li><li>Take great photos</li><li>Set up the selling account</li><li>Post my first listing</li><li>Tell 10 people!</li></ul></div>' +
     '</div><div class="foot">AI Innovators Pro &middot; Start an Online Store</div></div>';
 })();
 </script>
